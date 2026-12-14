@@ -72,7 +72,7 @@ img { display: block; max-width: 100%; }
   width: 100%;
   height: 100%;
   pointer-events: none;
-  opacity: 0.9;
+  opacity: 0.75;
 }
 
 .app {
@@ -140,18 +140,50 @@ img { display: block; max-width: 100%; }
   transform: translateX(-1px);
 }
 
+/* ==================== LIQUID GOLD GLASS: LANGUAGE PILL ==================== */
 .langs {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 2px;
   padding: 3px;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(244, 226, 189, 0.22);
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.02);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.015) 46%, rgba(0, 0, 0, 0.2)),
+    rgba(12, 15, 12, 0.55);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+    0 8px 20px -12px rgba(0, 0, 0, 0.9);
   flex: none;
+  isolation: isolate;
+}
+.langs-lens {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  width: var(--lw, 0px);
+  border-radius: var(--radius-pill);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 52%),
+    linear-gradient(100deg, #c9a35a, #f4e2bd 46%, #d8b473);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1px 0 rgba(120, 88, 34, 0.5),
+    0 2px 8px -2px rgba(224, 191, 122, 0.55);
+  transform: translate3d(var(--lx, 0px), 0, 0);
+  transition: transform 0.42s cubic-bezier(0.22, 1.16, 0.3, 1), width 0.42s cubic-bezier(0.22, 1.16, 0.3, 1);
+  pointer-events: none;
+  z-index: 0;
 }
 .langs button {
   appearance: none;
+  position: relative;
+  z-index: 1;
   border: 0;
   background: transparent;
   cursor: pointer;
@@ -162,13 +194,13 @@ img { display: block; max-width: 100%; }
   font: 500 0.7rem/1 var(--sans);
   color: var(--ink-3);
   letter-spacing: 0.03em;
-  transition: color 0.2s ease, background 0.2s ease;
+  transition: color 0.24s ease;
 }
 .langs button:hover { color: var(--ink); }
 .langs button.is-on {
-  color: var(--bg);
-  background: var(--gold);
+  color: #17130a;
   font-weight: 600;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 /* ==================== UNIFIED BUTTON SYSTEM ==================== */
@@ -847,6 +879,247 @@ html[lang="en"] .hero-title {
   color: var(--ink-3);
 }
 
+/* ==================== ROOM 02: PURE-CODE REWARD POSTER ==================== */
+.reward-poster {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin: 0;
+  container-type: inline-size;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(224, 191, 122, 0.3);
+  background:
+    radial-gradient(120% 130% at 4% 106%, rgba(224, 191, 122, 0.15), transparent 58%),
+    radial-gradient(85% 110% at 94% -12%, rgba(224, 191, 122, 0.09), transparent 60%),
+    linear-gradient(158deg, #131109 0%, #0a0a09 46%, #060706 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 24px 60px -24px rgba(0, 0, 0, 0.95),
+    0 10px 34px -20px rgba(224, 191, 122, 0.24);
+  isolation: isolate;
+}
+.rp-sweep {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.rp-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(52% 46% at 16% 88%, rgba(224, 191, 122, 0.14), transparent 72%);
+}
+.rp-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 4.4cqw 4.6cqw 3.2cqw;
+  min-height: 100%;
+}
+.rp-logo {
+  height: 4.9cqw;
+  width: auto;
+  align-self: flex-start;
+  opacity: 0.96;
+}
+.rp-title {
+  margin: 1.4cqw 0 0;
+  font: 500 8.3cqw/1.08 var(--serif);
+  letter-spacing: 0.015em;
+  background: linear-gradient(96deg, #b8934f 0%, #f4e2bd 34%, #e8cd94 62%, #b8934f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-wrap: balance;
+}
+.rp-rule {
+  height: 1px;
+  margin: 1.9cqw 0 1.5cqw;
+  background: linear-gradient(90deg, rgba(224, 191, 122, 0.62), rgba(224, 191, 122, 0.16) 56%, transparent);
+}
+.rp-lock {
+  display: flex;
+  align-items: center;
+  gap: 1.5cqw;
+  margin: 0;
+  color: var(--gold);
+}
+.rp-lock svg { width: 2.5cqw; height: 2.5cqw; flex: none; }
+.rp-lock-sep {
+  width: 1px;
+  height: 2.6cqw;
+  background: rgba(224, 191, 122, 0.4);
+  flex: none;
+}
+.rp-lock b {
+  font: 500 2.55cqw/1.2 var(--sans);
+  letter-spacing: 0.06em;
+  color: var(--gold-hi);
+}
+
+.rp-tiers {
+  list-style: none;
+  margin: auto 0 2.4cqw;
+  padding: 2.6cqw 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.9cqw;
+}
+.rp-tier {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  align-items: center;
+  gap: 2.6cqw;
+  padding: 1.5cqw 3.2cqw 1.6cqw 2.8cqw;
+  border-radius: 1.1cqw;
+  isolation: isolate;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.rp-tier-1 { margin-right: 15cqw; }
+.rp-tier-2 { margin-right: 7.5cqw; }
+.rp-tier-3 { margin-right: 0; }
+.rp-tier::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 7px 30px 30px 7px / 7px 48% 48% 7px;
+  background-image: linear-gradient(99deg,
+    #4a3313 0%,
+    #a97f38 5%,
+    #e4c996 10%,
+    #f8e9c8 20%,
+    #fff4dc 36%,
+    #fdf0d2 54%,
+    #efd5a4 70%,
+    #d9b273 84%,
+    #9c7333 92%,
+    #3c2a12 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 242, 0.75),
+    inset 0 -1px 0 rgba(40, 26, 6, 0.42),
+    0 6px 16px -8px rgba(0, 0, 0, 0.85);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 11%, #000 89%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 11%, #000 89%, transparent 100%);
+  transform: skewX(-6deg) rotate(-0.5deg);
+}
+.rp-tier::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-image: linear-gradient(104deg, transparent 34%, rgba(255, 255, 255, 0.42) 46%, transparent 58%);
+  background-size: 240% 100%;
+  background-position: 118% 0;
+  animation: rpSheen 8.5s ease-in-out infinite;
+  transform: skewX(-6deg) rotate(-0.5deg);
+  pointer-events: none;
+}
+.rp-tier-1::after { animation-delay: -2.4s; }
+.rp-tier-2::after { animation-delay: -5s; }
+.rp-tier-3::before {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 242, 0.72),
+    inset 0 -1px 0 rgba(28, 18, 4, 0.6),
+    0 10px 26px -10px rgba(0, 0, 0, 0.9),
+    0 0 26px -6px rgba(224, 191, 122, 0.35);
+}
+.rp-tier-3::after { animation-delay: -7.6s; }
+@keyframes rpSheen {
+  0%, 46% { background-position: 122% 0; }
+  100% { background-position: -45% 0; }
+}
+.rp-tier:hover { transform: translateY(-2px) scale(1.008); }
+
+.rp-k,
+.rp-v {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25cqw;
+  min-width: 0;
+}
+.rp-k { align-items: flex-start; }
+.rp-v { align-items: flex-end; text-align: right; }
+.rp-k i,
+.rp-v i {
+  font: 700 2.3cqw/1.1 var(--sans);
+  letter-spacing: 0.16em;
+  color: rgba(38, 23, 2, 0.88);
+  text-shadow: 0 1px 0 rgba(255, 250, 232, 0.55);
+  font-style: normal;
+}
+.rp-k b,
+.rp-v b {
+  font-family: var(--serif);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #fffdf8;
+  text-shadow: 0 1px 2px rgba(46, 28, 6, 0.85), 0 0 14px rgba(255, 246, 224, 0.28);
+  white-space: nowrap;
+}
+.rp-k b { font-size: 3.15cqw; color: #fffdf8; }
+.rp-v b { font-size: 3.4cqw; }
+.rp-v em { font-style: normal; }
+.rp-tier-2 .rp-v b { font-size: 4cqw; }
+.rp-tier-3 .rp-k b { font-size: 3.4cqw; }
+.rp-tier-3 .rp-v b { font-size: 5.1cqw; }
+
+.rp-sep {
+  width: 1.5px;
+  height: 4.8cqw;
+  border-radius: 1px;
+  background: linear-gradient(180deg, transparent, rgba(46, 29, 6, 0.55) 14%, rgba(46, 29, 6, 0.55) 86%, transparent);
+}
+
+.rp-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2cqw;
+  margin-top: 1.4cqw;
+}
+.rp-terms {
+  font: 400 1.68cqw/1.35 var(--sans);
+  color: rgba(183, 177, 164, 0.86);
+  letter-spacing: 0.02em;
+}
+.rp-limit {
+  font: 500 1.9cqw/1.35 var(--sans);
+  color: rgba(244, 226, 189, 0.86);
+  letter-spacing: 0.02em;
+  text-align: right;
+}
+
+/* Small poster: lift the type so labels stay readable on phones */
+@container (max-width: 430px) {
+  .rp-k i,
+  .rp-v i { font-size: 2.85cqw; }
+  .rp-k b { font-size: 3.5cqw; }
+  .rp-v b { font-size: 3.9cqw; }
+  .rp-tier-2 .rp-v b { font-size: 4.5cqw; }
+  .rp-tier-3 .rp-k b { font-size: 3.9cqw; }
+  .rp-tier-3 .rp-v b { font-size: 5.7cqw; }
+  .rp-lock b { font-size: 3.2cqw; }
+  .rp-lock svg { width: 3.3cqw; height: 3.3cqw; }
+  .rp-lock-sep { height: 3.3cqw; }
+  .rp-terms { font-size: 2.3cqw; }
+  .rp-limit { font-size: 2.65cqw; }
+  .rp-tier-1 { margin-right: 11cqw; }
+  .rp-tier-2 { margin-right: 5.5cqw; }
+  .rp-tiers { gap: 1.8cqw; }
+  .rp-sep { height: 3.9cqw; }
+}
+
 /* ==================== ROOM 03: ARTi LANDING CARD (/12/v1#arti) ==================== */
 .landing {
   position: relative;
@@ -1116,29 +1389,127 @@ html[lang="en"] .hero-title {
   margin-bottom: 2px;
 }
 
-/* ==================== FLOATING BOTTOM DOCK (RAIL) ==================== */
+/* ==================== FLOATING BOTTOM DOCK (LIQUID GOLD GLASS) ==================== */
+.rail-veil {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 138px;
+  z-index: 3;
+  pointer-events: none;
+  display: none;
+}
+.app.is-open .rail-veil { display: block; }
+.rail-veil i {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.rail-veil i:nth-child(1) {
+  -webkit-backdrop-filter: blur(2px) saturate(115%);
+  backdrop-filter: blur(2px) saturate(115%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 4%, rgba(0, 0, 0, 0.55) 62%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 4%, rgba(0, 0, 0, 0.55) 62%, #000 100%);
+}
+.rail-veil i:nth-child(2) {
+  -webkit-backdrop-filter: blur(7px) saturate(120%);
+  backdrop-filter: blur(7px) saturate(120%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 38%, rgba(0, 0, 0, 0.7) 72%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 38%, rgba(0, 0, 0, 0.7) 72%, #000 100%);
+}
+.rail-veil i:nth-child(3) {
+  -webkit-backdrop-filter: blur(15px) saturate(125%);
+  backdrop-filter: blur(15px) saturate(125%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 62%, rgba(0, 0, 0, 0.78) 82%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 62%, rgba(0, 0, 0, 0.78) 82%, #000 100%);
+}
+
 .rail {
   flex: none;
   display: none;
   gap: 4px;
   align-items: center;
   height: 56px;
-  width: min(calc(100% - 2 * var(--pad)), 800px);
+  width: min(calc(100% - 2 * var(--pad)), 820px);
   margin: 0 auto 10px;
   padding: 5px;
-  border: 1px solid rgba(224, 191, 122, 0.2);
+  border: 1px solid rgba(244, 226, 189, 0.24);
   border-radius: var(--radius-pill);
-  background: rgba(12, 15, 12, 0.82);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
-  box-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.9);
+  background:
+    radial-gradient(120% 180% at 14% -40%, rgba(244, 226, 189, 0.17), transparent 58%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.012) 48%, rgba(0, 0, 0, 0.22)),
+    rgba(10, 13, 10, 0.62);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  backdrop-filter: blur(26px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.58),
+    inset 0 0 0 1px rgba(224, 191, 122, 0.045),
+    0 18px 44px -18px rgba(0, 0, 0, 0.92),
+    0 8px 22px -14px rgba(224, 191, 122, 0.26);
   position: relative;
   z-index: 4;
+  isolation: isolate;
 }
 .app.is-open .rail { display: flex; }
 
+/* specular gloss sweeping across the glass */
+.rail::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(104deg, transparent 18%, rgba(255, 255, 255, 0.1) 34%, rgba(255, 255, 255, 0.02) 46%, transparent 64%),
+    radial-gradient(80% 130% at 50% -60%, rgba(255, 255, 255, 0.16), transparent 62%);
+  z-index: 0;
+}
+/* thin gold rim light along the top arc */
+.rail::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 0;
+  height: 1px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, transparent, rgba(244, 226, 189, 0.7) 26%, rgba(255, 250, 238, 0.85) 50%, rgba(244, 226, 189, 0.7) 74%, transparent);
+  opacity: 0.75;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.rail-lens {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 0;
+  width: var(--lw, 0px);
+  border-radius: var(--radius-pill);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 56%),
+    radial-gradient(100% 140% at 50% 0%, rgba(244, 226, 189, 0.32), rgba(224, 191, 122, 0.16) 62%, rgba(224, 191, 122, 0.06));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 238, 0.55),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px rgba(224, 191, 122, 0.34),
+    0 4px 14px -6px rgba(224, 191, 122, 0.5);
+  -webkit-backdrop-filter: blur(4px) saturate(150%);
+  backdrop-filter: blur(4px) saturate(150%);
+  transform: translate3d(var(--lx, 0px), 0, 0);
+  transition: transform 0.5s cubic-bezier(0.2, 1.22, 0.28, 1), width 0.5s cubic-bezier(0.2, 1.22, 0.28, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+.langs:not(.lens-live) .langs-lens,
+.rail:not(.lens-live) .rail-lens { transition: none; }
+
 .rail button {
   appearance: none;
+  position: relative;
+  z-index: 1;
   flex: 1;
   min-width: 0;
   height: 44px;
@@ -1152,14 +1523,29 @@ html[lang="en"] .hero-title {
   background: transparent;
   color: var(--ink-2);
   cursor: pointer;
-  transition: color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  transition: color 0.24s ease;
 }
 .rail button b {
   font: 500 0.7rem/1 var(--mono);
   letter-spacing: 0.05em;
   color: var(--ink-3);
-  transition: color 0.2s ease;
+  transition: color 0.24s ease;
 }
+.rail button .rl-logo {
+  height: 20px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  opacity: 0.7;
+  filter: grayscale(0.1) brightness(1.02);
+  transition: opacity 0.24s ease, filter 0.24s ease, transform 0.34s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.rail button .rl-logo-nf { height: 14px; }
+.rail button .rl-logo-dls { height: 24px; }
+.rail button .rl-logo-arti { height: 19px; }
+.rail button .rl-logo-fo { height: 24px; }
+.rail button .rl-logo-df { height: 24px; }
+.rail button .rl-short { display: none; }
 .rail button span {
   font: 500 0.8rem/1 var(--sans);
   min-width: 0;
@@ -1167,17 +1553,17 @@ html[lang="en"] .hero-title {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.rail button .rl-short { display: none; }
-.rail button:hover {
-  color: var(--ink);
-  background: rgba(255, 255, 255, 0.045);
-}
+.rail button:hover { color: var(--ink); }
+.rail button:hover .rl-logo { opacity: 0.92; }
 .rail button.is-on {
   color: var(--gold-hi);
-  background: rgba(224, 191, 122, 0.14);
-  box-shadow: inset 0 0 0 1px rgba(224, 191, 122, 0.36);
 }
 .rail button.is-on b { color: var(--gold); }
+.rail button.is-on .rl-logo {
+  opacity: 1;
+  filter: brightness(1.1) drop-shadow(0 0 10px rgba(224, 191, 122, 0.35));
+  transform: translateY(-0.5px);
+}
 
 /* ==================== FOOTER ==================== */
 .foot {
@@ -1575,9 +1961,10 @@ dialog.modal::backdrop {
   .room-grid {
     flex: none;
     justify-content: flex-start;
-    gap: 16px;
+    gap: 18px;
   }
-  .room-side { order: -1; }
+  /* Mobile reading order: narrative first, then the visual card */
+  .room-side { order: 0; }
   .side-stage { gap: 8px; }
   .ad-shot { border-radius: 16px; }
   .side-caption { padding: 0 2px; }
@@ -1599,9 +1986,9 @@ dialog.modal::backdrop {
     line-height: 1.62;
   }
 
-  /* Move CTA button above the 3 detail bullets on mobile so users see primary action right away */
+  /* Keep the narrative together, CTA after the text, visual card last */
   .room-cta {
-    order: 2;
+    order: 4;
     width: 100%;
     height: 44px;
     margin-top: 2px;
@@ -1687,30 +2074,39 @@ dialog.modal::backdrop {
       linear-gradient(0deg, #0b0d0a 0%, rgba(11, 13, 10, 0.72) 32%, transparent 68%);
   }
 
-  /* Bottom Floating Rail Dock: zero truncation, clean single bottom bar with iOS safe-area */
+  /* Bottom Floating Rail Dock: compact text labels on phones, glass lens still slides */
   .rail {
     height: 48px;
     width: calc(100% - 24px);
     gap: 2px;
     padding: 4px;
     margin: 2px auto calc(10px + env(safe-area-inset-bottom, 0px));
-    background: rgba(11, 14, 11, 0.9);
+    background:
+      radial-gradient(120% 180% at 14% -40%, rgba(244, 226, 189, 0.17), transparent 58%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.01) 48%, rgba(0, 0, 0, 0.24)),
+      rgba(10, 13, 10, 0.7);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(20px) saturate(160%);
   }
+  .rail-lens { top: 4px; bottom: 4px; }
   .rail button {
     height: 38px;
     gap: 0;
     padding: 0 4px;
   }
   .rail button b { display: none; }
-  .rail button .rl-full { display: none; }
+  .rail button .rl-logo { display: none; }
   .rail button .rl-short {
     display: inline;
     font-size: 0.74rem;
     letter-spacing: 0.01em;
   }
+  .rail-veil { height: 112px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .btn-gold::after { animation: none; }
   .card, .btn, .mcard-art img { transition: none; }
+  .rp-tier::after { animation: none; opacity: 0; }
+  .langs-lens, .rail-lens { transition: none; }
 }

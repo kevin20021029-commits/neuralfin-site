@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/aigeneration/styles.css?v=20261214w" />
+  <link rel="stylesheet" href="/aigeneration/styles.css?v=20261214x" />
 </head>
 <body>
 <div class="app" id="app">
@@ -32,6 +32,7 @@
         <span data-i18n="nav.back">返回总览</span>
       </button>
       <div class="langs" role="group" aria-label="Language">
+        <span class="langs-lens" aria-hidden="true"></span>
         <button type="button" data-lang="zh-Hans" class="is-on" aria-pressed="true">简</button>
         <button type="button" data-lang="zh-Hant" aria-pressed="false">繁</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -231,8 +232,52 @@
           </div>
           <div class="room-side">
             <div class="side-stage">
-              <figure class="ad-shot">
-                <img src="/aigeneration/assets/ads/ad-securities.jpg?v=20261214u" alt="DL Securities campaign visual" loading="lazy" />
+              <figure class="reward-poster" aria-labelledby="rpTitle">
+                <svg class="rp-sweep" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="rpSweep" x1="0" y1="1" x2="1" y2="0">
+                      <stop offset="0" stop-color="#c9a35a" stop-opacity="0" />
+                      <stop offset=".34" stop-color="#f4e2bd" stop-opacity=".13" />
+                      <stop offset=".62" stop-color="#e0bf7a" stop-opacity=".085" />
+                      <stop offset="1" stop-color="#c9a35a" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M-60 520 C 180 452, 336 300, 430 20" stroke="url(#rpSweep)" stroke-width="132" fill="none" />
+                  <path d="M 210 620 C 430 512, 588 386, 960 214" stroke="url(#rpSweep)" stroke-width="84" fill="none" />
+                  <path d="M 470 660 C 620 470, 700 250, 940 -40" stroke="url(#rpSweep)" stroke-width="54" fill="none" opacity="0.72" />
+                </svg>
+                <div class="rp-glow" aria-hidden="true"></div>
+                <div class="rp-inner">
+                  <img class="rp-logo" src="/aigeneration/assets/brand/logo-dls-group.png" alt="DL Securities" loading="lazy" />
+                  <h3 class="rp-title" id="rpTitle" data-i18n="dls.poster.title">三檔現金獎賞</h3>
+                  <div class="rp-rule" aria-hidden="true"></div>
+                  <p class="rp-lock">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/><path d="M8 10.5V7.2a4 4 0 018 0v3.3"/><path d="M12 14.4v2.4"/></svg>
+                    <span class="rp-lock-sep" aria-hidden="true"></span>
+                    <b data-i18n="dls.poster.lock">鎖定期：2 個月</b>
+                  </p>
+                  <ul class="rp-tiers">
+                    <li class="rp-tier rp-tier-1">
+                      <span class="rp-k"><i data-i18n="dls.poster.deposit">入金</i><b>HK$10,000</b></span>
+                      <span class="rp-sep" aria-hidden="true"></span>
+                      <span class="rp-v"><i data-i18n="dls.poster.reward">獎賞</i><b>HK$<em data-count="888">888</em></b></span>
+                    </li>
+                    <li class="rp-tier rp-tier-2">
+                      <span class="rp-k"><i data-i18n="dls.poster.deposit">入金</i><b>HK$50,000</b></span>
+                      <span class="rp-sep" aria-hidden="true"></span>
+                      <span class="rp-v"><i data-i18n="dls.poster.reward">獎賞</i><b>HK$<em data-count="1588">1,588</em></b></span>
+                    </li>
+                    <li class="rp-tier rp-tier-3">
+                      <span class="rp-k"><i data-i18n="dls.poster.deposit">入金</i><b>HK$100,000</b></span>
+                      <span class="rp-sep" aria-hidden="true"></span>
+                      <span class="rp-v"><i data-i18n="dls.poster.reward">獎賞</i><b>HK$<em data-count="2288">2,288</em></b></span>
+                    </li>
+                  </ul>
+                  <div class="rp-foot">
+                    <span class="rp-terms" data-i18n="dls.poster.terms">活動受條款及細則約束。</span>
+                    <span class="rp-limit" data-i18n="dls.poster.limit">僅限前 1,000 個入金客戶</span>
+                  </div>
+                </div>
               </figure>
             </div>
           </div>
@@ -400,12 +445,15 @@
     </div>
   </main>
 
+  <div class="rail-veil" aria-hidden="true"><i></i><i></i><i></i></div>
+
   <nav class="rail" id="rail" role="group" aria-label="Stations">
-    <button type="button" data-room="neuralfin" aria-controls="room-neuralfin" aria-pressed="true"><b>01</b><span class="rl-full" data-i18n="rail.nf">NeuralFin</span><span class="rl-short" data-i18n="rail.s.nf">NeuralFin</span></button>
-    <button type="button" data-room="securities" aria-controls="room-securities" aria-pressed="false"><b>02</b><span class="rl-full" data-i18n="rail.dls">德林证券</span><span class="rl-short" data-i18n="rail.s.dls">证券</span></button>
-    <button type="button" data-room="arti" aria-controls="room-arti" aria-pressed="false"><b>03</b><span class="rl-full">ARTi</span><span class="rl-short">ARTi</span></button>
-    <button type="button" data-room="family" aria-controls="room-family" aria-pressed="false"><b>04</b><span class="rl-full" data-i18n="rail.fo">德林家族办公室</span><span class="rl-short" data-i18n="rail.s.fo">家办</span></button>
-    <button type="button" data-room="digital" aria-controls="room-digital" aria-pressed="false"><b>05</b><span class="rl-full" data-i18n="rail.df">德林数字金融</span><span class="rl-short" data-i18n="rail.s.df">数字金融</span></button>
+    <span class="rail-lens" aria-hidden="true"></span>
+    <button type="button" data-room="neuralfin" aria-controls="room-neuralfin" aria-pressed="true"><b>01</b><img class="rl-logo rl-logo-nf" src="/aigeneration/assets/brand/dock-nf.png?v=20261214x" alt="NeuralFin" /><span class="rl-short" data-i18n="rail.s.nf">NeuralFin</span></button>
+    <button type="button" data-room="securities" aria-controls="room-securities" aria-pressed="false"><b>02</b><img class="rl-logo rl-logo-dls" src="/aigeneration/assets/brand/dock-dls.png?v=20261214x" alt="DL Securities 德林證券" /><span class="rl-short" data-i18n="rail.s.dls">证券</span></button>
+    <button type="button" data-room="arti" aria-controls="room-arti" aria-pressed="false"><b>03</b><img class="rl-logo rl-logo-arti" src="/aigeneration/assets/brand/dock-arti.png?v=20261214x" alt="ARTi" /><span class="rl-short">ARTi</span></button>
+    <button type="button" data-room="family" aria-controls="room-family" aria-pressed="false"><b>04</b><img class="rl-logo rl-logo-fo" src="/aigeneration/assets/brand/dock-fo.png?v=20261214x" alt="DL Family Office 德林家族辦公室" /><span class="rl-short" data-i18n="rail.s.fo">家办</span></button>
+    <button type="button" data-room="digital" aria-controls="room-digital" aria-pressed="false"><b>05</b><img class="rl-logo rl-logo-df" src="/aigeneration/assets/brand/dock-df.png?v=20261214x" alt="DL Digital Finance 德林數字金融" /><span class="rl-short" data-i18n="rail.s.df">数字金融</span></button>
   </nav>
 
   <footer class="foot">
@@ -457,8 +505,8 @@
   </div>
 </dialog>
 
-<script src="/aigeneration/i18n.js?v=20261214w"></script>
-<script src="/aigeneration/app.js?v=20261214w"></script>
+<script src="/aigeneration/i18n.js?v=20261214x"></script>
+<script src="/aigeneration/app.js?v=20261214x"></script>
 <script src="/aigeneration/track.js?v=20261214q" defer></script>
 </body>
 </html>

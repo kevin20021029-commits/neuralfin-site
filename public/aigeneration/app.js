@@ -135,6 +135,8 @@
 
     renderHybridStages();
 
+    window.setTimeout(syncLenses, 30);
+
     try {
       localStorage.setItem(LANG_KEY, lang);
     } catch (e) {}
@@ -151,6 +153,60 @@
       var on = k === key;
       btn.classList.toggle("is-on", on);
       btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    syncLenses();
+  }
+
+  /* ------------------------------------- liquid-glass lens + reward count-up */
+
+  var lensRail = document.getElementById("rail");
+  var lensLangs = document.querySelector(".langs");
+
+  function placeLens(container, btn) {
+    if (!container || !btn) return;
+    var cr = container.getBoundingClientRect();
+    var br = btn.getBoundingClientRect();
+    if (!br.width || !cr.width) return;
+    var bl = parseFloat(window.getComputedStyle(container).borderLeftWidth) || 0;
+    container.style.setProperty("--lx", (br.left - cr.left - bl).toFixed(2) + "px");
+    container.style.setProperty("--lw", br.width.toFixed(2) + "px");
+  }
+
+  function syncLenses() {
+    if (lensLangs) {
+      placeLens(lensLangs, lensLangs.querySelector("button.is-on"));
+      lensLangs.classList.add("lens-live");
+    }
+    if (lensRail && active && app.classList.contains("is-open")) {
+      placeLens(lensRail, railBtns[active]);
+      lensRail.classList.add("lens-live");
+    }
+  }
+
+  function fmtNum(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+
+  function runCounts(root) {
+    if (!root) return;
+    root.querySelectorAll("[data-count]").forEach(function (el) {
+      var target = parseInt(el.getAttribute("data-count"), 10);
+      if (!isFinite(target)) return;
+      if (reduceMotion) {
+        el.textContent = fmtNum(target);
+        return;
+      }
+      el.textContent = "0";
+      var t0 = 0;
+      var dur = 950;
+      function step(now) {
+        if (!t0) t0 = now;
+        var p = Math.min(1, (now - t0) / dur);
+        var e = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmtNum(Math.round(target * e));
+        if (p < 1) window.requestAnimationFrame(step);
+      }
+      window.requestAnimationFrame(step);
     });
   }
 
@@ -220,6 +276,8 @@
     var room = rooms[key];
     room.scrollTop = 0;
     scheduleRoomFit(80);
+    window.setTimeout(syncLenses, 40);
+    window.setTimeout(function () { runCounts(room); }, 140);
     var animate = opts.animate !== false && !reduceMotion && savedRect && firstOpen && savedRect.width > 0;
 
     if (animate && room.animate) {
@@ -472,13 +530,12 @@
       return {
         x: Math.random() * w,
         y: anywhere ? Math.random() * h : h + 12,
-        r: 0.7 + Math.random() * 1.6,
-        vy: -(0.08 + Math.random() * 0.32),
-        vx: (Math.random() - 0.5) * 0.12,
-        a: 0.18 + Math.random() * 0.48,
+        r: 0.5 + Math.random() * 1.5,
+        vy: -(0.07 + Math.random() * 0.3),
+        vx: (Math.random() - 0.5) * 0.1,
+        a: 0.1 + Math.random() * 0.4,
         tw: Math.random() * Math.PI * 2,
-        ts: 0.005 + Math.random() * 0.013,
-        hi: Math.random() > 0.65
+        ts: 0.004 + Math.random() * 0.012
       };
     }
 
@@ -490,7 +547,7 @@
       canvas.style.width = w + "px";
       canvas.style.height = h + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var count = Math.round(Math.min(64, Math.max(26, (w * h) / 22000)));
+      var count = Math.round(Math.min(52, Math.max(20, (w * h) / 28000)));
       dots = [];
       for (var i = 0; i < count; i++) dots.push(spawn(true));
     }
@@ -507,16 +564,8 @@
           dots[i] = spawn(false);
           continue;
         }
-        var alpha = d.a * (0.45 + 0.55 * Math.sin(d.tw));
-        if (d.r > 1.45) {
-          ctx.globalAlpha = alpha * 0.28;
-          ctx.fillStyle = "#e0bf7a";
-          ctx.beginPath();
-          ctx.arc(d.x, d.y, d.r * 2.4, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = d.hi ? "#f4e2bd" : "#e0bf7a";
+        ctx.globalAlpha = d.a * (0.5 + 0.5 * Math.sin(d.tw));
+        ctx.fillStyle = "#e0bf7a";
         ctx.beginPath();
         ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
         ctx.fill();
@@ -584,6 +633,7 @@
       if (rooms[k] && !rooms[k].classList.contains("is-open")) resetInline(rooms[k]);
     });
     scheduleRoomFit(120);
+    window.setTimeout(syncLenses, 130);
   });
 
   window.addEventListener("hashchange", function () {
