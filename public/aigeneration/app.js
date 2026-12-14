@@ -1,4 +1,4 @@
-/* NeuralFin /aigeneration — Interactive Controller (v20261214p) */
+/* NeuralFin /aigeneration — Interactive Controller (v20261214q) */
 (function () {
   "use strict";
 
@@ -285,23 +285,6 @@
       applyLang(btn.getAttribute("data-lang"));
     });
   });
-
-  /* Room 05: Visual switcher between campaign poster and brushed metal debit card */
-  var dfStage = document.querySelector(".df-stage");
-  if (dfStage) {
-    var dfTabs = dfStage.querySelectorAll("[data-df-tab]");
-    dfTabs.forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        var mode = tab.getAttribute("data-df-tab");
-        dfStage.setAttribute("data-df-view", mode);
-        dfTabs.forEach(function (t) {
-          var on = t === tab;
-          t.classList.toggle("is-on", on);
-          t.setAttribute("aria-selected", on ? "true" : "false");
-        });
-      });
-    });
-  }
 
   /* Keyboard navigation: Esc closes room, Left/Right switches stations */
   window.addEventListener("keydown", function (e) {

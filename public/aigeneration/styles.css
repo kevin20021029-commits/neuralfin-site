@@ -1,9 +1,8 @@
-/* NeuralFin /aigeneration — Modern Editorial Fintech Luxury (v20261214p) */
+/* NeuralFin /aigeneration — Modern Editorial Fintech Luxury (v20261214q) */
 :root {
   --bg: #070709;
   --surface: #101115;
   --surface-2: #15171d;
-  --surface-glass: rgba(16, 17, 21, 0.78);
   --ink: #f6f4ef;
   --ink-2: #b5b2a8;
   --ink-3: #838078;
@@ -271,51 +270,20 @@ img { display: block; max-width: 100%; }
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 12px 0 20px;
-}
-
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(228, 197, 134, 0.24);
-  background: rgba(228, 197, 134, 0.055);
-  font: 500 0.72rem/1 var(--mono);
-  letter-spacing: 0.08em;
-  color: var(--gold-hi);
-  margin-bottom: 18px;
-}
-html[lang="zh-Hans"] .hero-badge,
-html[lang="zh-Hant"] .hero-badge {
-  font-family: var(--sans);
-  letter-spacing: 0.05em;
-}
-.badge-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 10px rgba(228, 197, 134, 0.85);
-  animation: pulse 2.8s ease-in-out infinite;
-}
-@keyframes pulse {
-  0%, 100% { opacity: 0.55; transform: scale(0.92); }
-  50% { opacity: 1; transform: scale(1.12); }
+  padding: 16px 0 22px;
 }
 
 .hero-title {
   margin: 0;
   font-family: var(--serif);
   font-weight: 500;
-  font-size: clamp(2.5rem, 1.8rem + 3.2vw, 4.75rem);
+  font-size: clamp(2.8rem, 2rem + 3.6vw, 5.4rem);
   line-height: 1.06;
   letter-spacing: -0.02em;
   color: var(--ink);
 }
 html[lang="en"] .hero-title {
-  font-size: clamp(2.35rem, 1.6rem + 2.8vw, 4.35rem);
+  font-size: clamp(2.5rem, 1.7rem + 3vw, 4.75rem);
   line-height: 1.03;
 }
 .hero-title .hl { display: block; }
@@ -326,58 +294,13 @@ html[lang="en"] .hero-title {
   color: transparent;
 }
 
-.hero-desc {
-  margin: 16px 0 0;
-  max-width: 34ch;
-  font: 400 clamp(0.9rem, 0.82rem + 0.35vw, 1.02rem)/1.65 var(--sans);
-  color: var(--ink-2);
-  text-wrap: pretty;
-}
-
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  margin-top: 24px;
+  gap: 12px;
+  margin-top: 28px;
   width: 100%;
-}
-
-.hero-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, auto));
-  gap: 16px 24px;
-  margin: 28px 0 0;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
-  width: 100%;
-  max-width: 420px;
-}
-.hstat {
-  display: flex;
-  flex-direction: column-reverse;
-  gap: 5px;
-  min-width: 0;
-}
-.hstat dd {
-  margin: 0;
-  font: 600 clamp(0.95rem, 0.85rem + 0.4vw, 1.15rem)/1.15 var(--sans);
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
-  letter-spacing: -0.01em;
-}
-.hstat dt {
-  margin: 0;
-  font: 400 0.7rem/1.3 var(--mono);
-  color: var(--ink-3);
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-html[lang="zh-Hans"] .hstat dt,
-html[lang="zh-Hant"] .hstat dt {
-  font-family: var(--sans);
 }
 
 /* ==================== BENTO PANEL ==================== */
@@ -493,23 +416,13 @@ html[lang="zh-Hant"] .hstat dt {
 .nf-mark { width: 26px; height: 26px; flex: none; border-radius: 6px; }
 .nf-word { height: 15px; width: auto; flex: none; opacity: 0.95; }
 
-.mcard-pill {
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(228, 197, 134, 0.24);
-  background: rgba(228, 197, 134, 0.08);
-  font: 500 0.68rem/1 var(--sans);
-  letter-spacing: 0.06em;
-  color: var(--gold-hi);
-}
-
 .mcard-nf .mcard-copy {
-  gap: 7px;
+  gap: 8px;
 }
 .mcard-nf .mcard-title {
   font-size: clamp(1.5rem, 1.15rem + 1.4dvh, 2.25rem);
   font-weight: 500;
-  line-height: 1.16;
+  line-height: 1.18;
   background: linear-gradient(96deg var(--in-oklab), #d1ae68 0%, #f7e8ca 38%, #e4c586 72%, #c9a35a 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -518,6 +431,7 @@ html[lang="zh-Hant"] .hstat dt {
 .mcard-nf .mcard-sub {
   max-width: 38ch;
   color: var(--ink-2);
+  font-size: clamp(0.86rem, 0.8rem + 0.3dvh, 0.98rem);
 }
 
 .mcard-art {
@@ -567,9 +481,9 @@ html[lang="zh-Hant"] .hstat dt {
 .mcard-sub-item {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 20px 22px 17px;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 20px 22px 18px;
 }
 
 .mcard-head {
@@ -614,18 +528,12 @@ html[lang="zh-Hant"] .hstat dt {
   color: var(--ink-3);
 }
 .mcard-tag {
-  font: 500 0.74rem/1.15 var(--sans);
-  letter-spacing: 0.04em;
+  font: 500 0.8rem/1.15 var(--sans);
+  letter-spacing: 0.03em;
   color: var(--gold);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-html[lang="en"] .mcard-tag {
-  font-family: var(--mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .mcard-go {
@@ -651,17 +559,18 @@ html[lang="en"] .mcard-tag {
 .mcard-copy {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
   min-width: 0;
+  margin: auto 0;
 }
 .mcard-title {
-  font: 500 clamp(1.18rem, 0.95rem + 0.95dvh, 1.56rem)/1.22 var(--serif);
+  font: 500 clamp(1.22rem, 0.96rem + 1dvh, 1.62rem)/1.22 var(--serif);
   letter-spacing: -0.01em;
   color: var(--ink);
   text-wrap: balance;
 }
 .mcard-sub {
-  font: 400 clamp(0.78rem, 0.72rem + 0.28dvh, 0.875rem)/1.55 var(--sans);
+  font: 400 clamp(0.8rem, 0.74rem + 0.28dvh, 0.9rem)/1.55 var(--sans);
   color: var(--ink-2);
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -675,23 +584,14 @@ html[lang="en"] .mcard-tag {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding-top: 11px;
+  padding-top: 10px;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
   min-width: 0;
 }
-.mcard-meta {
-  font: 400 0.72rem/1.2 var(--mono);
-  letter-spacing: 0.04em;
-  color: var(--ink-3);
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-html[lang="zh-Hans"] .mcard-meta,
-html[lang="zh-Hant"] .mcard-meta {
-  font-family: var(--sans);
-  letter-spacing: 0.02em;
+.mcard-foot.is-end {
+  justify-content: flex-end;
+  border-top: 0;
+  padding-top: 2px;
 }
 
 .mcard-cta-inline {
@@ -708,20 +608,19 @@ html[lang="zh-Hant"] .mcard-meta {
 
 .mcard-reward {
   flex: none;
-  padding: 4px 9px;
+  padding: 5px 11px;
   border-radius: var(--radius-pill);
   background: rgba(228, 197, 134, 0.12);
   border: 1px solid rgba(228, 197, 134, 0.34);
-  font: 500 0.68rem/1 var(--sans);
+  font: 500 0.72rem/1 var(--sans);
   color: var(--gold-hi);
   white-space: nowrap;
 }
 
 @container (max-width: 310px) {
   .mcard-sub-item { padding: 16px 16px 14px; }
-  .mcard-logo-box { height: 32px; padding: 4px 8px; }
-  .mcard-logo-box img { height: 20px; }
-  .mcard-reward { display: none; }
+  .mcard-logo-box { height: 34px; padding: 4px 8px; }
+  .mcard-logo-box img { height: 24px; }
 }
 
 /* ==================== DETAIL ROOMS ==================== */
@@ -789,16 +688,9 @@ html[lang="zh-Hant"] .mcard-meta {
   font-variant-numeric: tabular-nums;
 }
 .rk-text {
-  font: 500 0.74rem/1 var(--mono);
-  letter-spacing: 0.08em;
-  color: var(--ink-2);
-  text-transform: uppercase;
-}
-html[lang="zh-Hans"] .rk-text,
-html[lang="zh-Hant"] .rk-text {
-  font-family: var(--sans);
+  font: 500 0.76rem/1 var(--sans);
   letter-spacing: 0.04em;
-  text-transform: none;
+  color: var(--ink-2);
 }
 
 .room h2 {
@@ -975,139 +867,9 @@ html[lang="zh-Hant"] .rk-text {
   letter-spacing: 0.14em;
   color: var(--ink-3);
 }
-
-.license-strip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 14px;
-  border: 1px solid rgba(228, 197, 134, 0.24);
-  border-radius: var(--radius-pill);
-  background: rgba(228, 197, 134, 0.045);
-  font: 500 0.68rem/1 var(--mono);
-  letter-spacing: 0.14em;
-  color: var(--gold-hi);
-  white-space: nowrap;
-}
-.license-strip i { font-style: normal; color: rgba(228, 197, 134, 0.4); }
-
-/* Room 05: Visual Switcher (Campaign Poster <-> Brushed Metal Debit Card) */
-.df-visual-slot {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  aspect-ratio: 3 / 2;
-}
-.df-pane-ad,
-.df-pane-card {
-  position: absolute;
-  inset: 0;
-  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.35s;
-}
-.df-stage[data-df-view="ad"] .df-pane-ad { opacity: 1; visibility: visible; transform: scale(1); }
-.df-stage[data-df-view="ad"] .df-pane-card { opacity: 0; visibility: hidden; transform: scale(0.97); pointer-events: none; }
-.df-stage[data-df-view="card"] .df-pane-ad { opacity: 0; visibility: hidden; transform: scale(0.97); pointer-events: none; }
-.df-stage[data-df-view="card"] .df-pane-card { opacity: 1; visibility: visible; transform: scale(1); }
-
-.df-pane-card {
-  display: grid;
-  place-items: center;
-  border-radius: 20px;
-  border: 1px solid rgba(228, 197, 134, 0.22);
-  background:
-    radial-gradient(75% 80% at 50% 42% var(--in-oklab), rgba(228, 197, 134, 0.14), transparent 70%),
-    linear-gradient(160deg var(--in-oklab), #131318, #09090b);
-  padding: 24px;
-  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.95);
-}
-
-.debit-card {
-  position: relative;
-  width: min(100%, 380px);
-  aspect-ratio: 1.586;
-  padding: clamp(20px, 3dvh, 28px);
-  border-radius: 18px;
-  border: 1px solid rgba(244, 226, 189, 0.34);
-  background:
-    radial-gradient(110% 140% at 96% 4% var(--in-oklab), rgba(228, 197, 134, 0.24), transparent 48%),
-    linear-gradient(130deg var(--in-oklab), #1f1b14 0%, #0d0c0a 48%, #221c13 100%);
-  box-shadow:
-    0 28px 60px -26px rgba(0, 0, 0, 0.95),
-    0 12px 32px -18px rgba(228, 197, 134, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-.debit-card::before {
-  content: "";
-  position: absolute;
-  inset: -30% -10%;
-  background: linear-gradient(112deg, transparent 39%, rgba(244, 226, 189, 0.14) 48%, transparent 57%);
-  transform: translateX(-14%);
-  pointer-events: none;
-}
-.debit-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(118deg, rgba(244, 226, 189, 0.045) 0 1px, transparent 1px 12px);
-  opacity: 0.6;
-  mask-image: radial-gradient(125% 125% at 100% 0%, #000, transparent 74%);
-  pointer-events: none;
-}
-.dc-top { display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 1; }
-.dc-brand { font: 500 0.72rem/1 var(--mono); letter-spacing: 0.22em; color: rgba(244, 226, 189, 0.86); }
-.dc-wave { color: rgba(244, 226, 189, 0.58); flex: none; }
-.dc-chip {
-  position: relative;
-  z-index: 1;
-  width: 44px;
-  height: 32px;
-  border-radius: 6px;
-  background: linear-gradient(135deg var(--in-oklab), #f7e8ca, #cca458 55%, #8f6b2e);
-  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.55);
-  overflow: hidden;
-}
-.dc-chip::before, .dc-chip::after { content: ""; position: absolute; background: rgba(0, 0, 0, 0.28); }
-.dc-chip::before { left: 0; right: 0; top: 50%; height: 1px; }
-.dc-chip::after { top: 0; bottom: 0; left: 50%; width: 1px; }
-.dc-num { position: relative; z-index: 1; font: 400 0.85rem/1 var(--mono); letter-spacing: 0.16em; color: rgba(246, 244, 239, 0.66); }
-.dc-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; position: relative; z-index: 1; }
-.dc-bottom b { font: 500 0.78rem/1 var(--mono); letter-spacing: 0.24em; color: var(--gold-hi); }
-.dc-bottom em { font: 400 0.62rem/1 var(--mono); font-style: normal; letter-spacing: 0.14em; color: rgba(244, 226, 189, 0.52); text-align: right; }
-
-.df-caption { flex-wrap: wrap; }
-.df-switcher {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  padding: 3px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.03);
-}
-.df-switcher button {
-  appearance: none;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  padding: 6px 12px;
-  font: 500 0.74rem/1 var(--sans);
-  color: var(--ink-2);
-  cursor: pointer;
-  transition: color 0.2s ease, background 0.2s ease;
-}
-.df-switcher button:hover { color: var(--ink); }
-.df-switcher button.is-on {
-  background: rgba(228, 197, 134, 0.18);
-  color: var(--gold-hi);
-  box-shadow: inset 0 0 0 1px rgba(228, 197, 134, 0.35);
-}
 .room-note {
   margin: 0;
-  font: 400 0.74rem/1.4 var(--sans);
+  font: 400 0.76rem/1.4 var(--sans);
   color: var(--ink-3);
 }
 
@@ -1118,7 +880,7 @@ html[lang="zh-Hant"] .rk-text {
   gap: 4px;
   align-items: center;
   height: 56px;
-  width: min(calc(100% - 2 * var(--pad)), 760px);
+  width: min(calc(100% - 2 * var(--pad)), 800px);
   margin: 0 auto 10px;
   padding: 5px;
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -1141,6 +903,7 @@ html[lang="zh-Hant"] .rk-text {
   align-items: center;
   justify-content: center;
   gap: 7px;
+  padding: 0 8px;
   border: 0;
   border-radius: var(--radius-pill);
   background: transparent;
@@ -1155,7 +918,7 @@ html[lang="zh-Hant"] .rk-text {
   transition: color 0.2s ease;
 }
 .rail button span {
-  font: 500 0.82rem/1 var(--sans);
+  font: 500 0.8rem/1 var(--sans);
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1205,12 +968,6 @@ html[lang="zh-Hant"] .rk-text {
   transition: color 0.2s ease;
 }
 .foot-disc:hover { color: var(--gold-hi); }
-.foot-code {
-  flex: none;
-  font: 500 0.68rem/1 var(--mono);
-  letter-spacing: 0.12em;
-  color: var(--ink-3);
-}
 
 /* ==================== NATIVE <dialog> MODALS ==================== */
 dialog.modal {
@@ -1325,7 +1082,7 @@ dialog.modal::backdrop {
 
   .hero {
     justify-content: center;
-    padding: 0 0 2dvh clamp(4px, 0.8vw, 18px);
+    padding: 0 0 4dvh clamp(8px, 1.2vw, 24px);
   }
   .hero-dl { height: 50px; padding: 0 26px; font-size: 0.94rem; }
   .btn-promo { height: 50px; padding: 0 20px; font-size: 0.86rem; }
@@ -1340,7 +1097,6 @@ dialog.modal::backdrop {
     padding-left: clamp(4px, 0.8vw, 18px);
   }
 
-  /* Safety net: if a desktop room overflows, scroll smoothly inside it */
   .room.is-scroll {
     justify-content: flex-start;
     overflow-y: auto;
@@ -1352,25 +1108,21 @@ dialog.modal::backdrop {
   .room.is-scroll .room-grid { flex: none; }
 }
 
-/* Short desktop screens (<= 780px tall): tighten vertical rhythm without ever cropping posters */
+/* Short desktop screens (<= 780px tall) */
 @media (min-width: 900px) and (max-height: 780px) {
   .nav { height: 54px; }
-  .hero-badge { margin-bottom: 12px; padding: 5px 10px; }
-  .hero-title { font-size: clamp(2.2rem, 1.5rem + 2.6vw, 3.6rem); }
-  .hero-desc { margin-top: 10px; font-size: 0.88rem; }
-  .hero-actions { margin-top: 16px; }
+  .hero-title { font-size: clamp(2.4rem, 1.6rem + 2.8vw, 4rem); }
+  .hero-actions { margin-top: 20px; }
   .hero-dl, .btn-promo { height: 42px; font-size: 0.82rem; }
-  .hero-stats { margin-top: 18px; padding-top: 14px; gap: 12px 18px; }
 
   .map { gap: 10px; }
   .mcard-nf-left { padding: 14px 14px 12px 20px; gap: 6px; }
   .mcard-nf .mcard-title { font-size: clamp(1.35rem, 1.1rem + 1dvh, 1.75rem); }
   .mcard-sub-item { padding: 14px 16px 12px; gap: 6px; }
-  .mcard-logo-box { height: 30px; padding: 4px 8px; }
-  .mcard-logo-box img { height: 19px; }
-  .mcard-title { font-size: clamp(1.05rem, 0.9rem + 0.6dvh, 1.3rem); }
-  .mcard-sub { font-size: 0.76rem; -webkit-line-clamp: 2; }
-  .mcard-foot { padding-top: 8px; }
+  .mcard-logo-box { height: 34px; padding: 4px 8px; }
+  .mcard-logo-box img { height: 24px; }
+  .mcard-title { font-size: clamp(1.08rem, 0.9rem + 0.6dvh, 1.35rem); }
+  .mcard-sub { font-size: 0.78rem; -webkit-line-clamp: 2; }
 
   .room-main { gap: 10px; }
   .room h2 { font-size: clamp(1.8rem, 1.2rem + 2.4dvh, 2.75rem); }
@@ -1401,33 +1153,19 @@ dialog.modal::backdrop {
   .stage::-webkit-scrollbar { display: none; }
 
   .hero {
-    padding: 14px 0 22px;
-  }
-  .hero-badge {
-    font-size: 0.68rem;
-    margin-bottom: 14px;
+    padding: 18px 0 24px;
   }
   .hero-title {
-    font-size: clamp(2.35rem, 1.6rem + 5.2vw, 3.25rem);
-  }
-  .hero-desc {
-    margin-top: 12px;
-    font-size: 0.92rem;
+    font-size: clamp(2.5rem, 1.7rem + 5.5vw, 3.5rem);
   }
   .hero-actions {
-    margin-top: 20px;
+    margin-top: 22px;
     flex-direction: column;
     align-items: stretch;
   }
   .hero-actions .btn {
     width: 100%;
     height: 48px;
-  }
-  .hero-stats {
-    margin-top: 22px;
-    padding-top: 16px;
-    max-width: none;
-    gap: 10px;
   }
 
   .panel { flex: none; overflow: visible; }
@@ -1438,7 +1176,6 @@ dialog.modal::backdrop {
     gap: 12px;
   }
 
-  /* On mobile, flagship card stacks nicely with a crisp 16:9 top visual */
   .mcard-nf {
     grid-template-columns: 1fr;
     grid-template-rows: auto auto;
@@ -1459,11 +1196,10 @@ dialog.modal::backdrop {
     gap: 10px;
   }
   .mcard-sub-item {
-    padding: 18px 18px 15px;
-    gap: 10px;
+    padding: 18px 18px 16px;
+    gap: 12px;
   }
 
-  /* Open room fills stage cleanly and scrolls internally */
   .app.is-open .stage {
     overflow: hidden;
     padding-bottom: 0;
@@ -1486,7 +1222,6 @@ dialog.modal::backdrop {
     justify-content: flex-start;
     gap: 20px;
   }
-  /* Mobile detail: put visual right under header or cleanly accessible */
   .room-side { order: -1; }
   .room-cta { width: 100%; }
 
@@ -1502,13 +1237,10 @@ dialog.modal::backdrop {
     padding: 0 4px;
   }
   .rail button b { display: none; }
-  .rail button span { font-size: 0.74rem; }
-
-  .foot-code { display: none; }
+  .rail button span { font-size: 0.72rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .badge-dot,
   .btn-gold::after {
     animation: none;
   }
