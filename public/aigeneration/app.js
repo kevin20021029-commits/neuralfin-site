@@ -466,12 +466,13 @@
       return {
         x: Math.random() * w,
         y: anywhere ? Math.random() * h : h + 12,
-        r: 0.5 + Math.random() * 1.15,
-        vy: -(0.05 + Math.random() * 0.2),
-        vx: (Math.random() - 0.5) * 0.08,
-        a: 0.08 + Math.random() * 0.28,
+        r: 0.7 + Math.random() * 1.6,
+        vy: -(0.08 + Math.random() * 0.32),
+        vx: (Math.random() - 0.5) * 0.12,
+        a: 0.18 + Math.random() * 0.48,
         tw: Math.random() * Math.PI * 2,
-        ts: 0.004 + Math.random() * 0.009
+        ts: 0.005 + Math.random() * 0.013,
+        hi: Math.random() > 0.65
       };
     }
 
@@ -483,7 +484,7 @@
       canvas.style.width = w + "px";
       canvas.style.height = h + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var count = Math.round(Math.min(34, Math.max(14, (w * h) / 48000)));
+      var count = Math.round(Math.min(64, Math.max(26, (w * h) / 22000)));
       dots = [];
       for (var i = 0; i < count; i++) dots.push(spawn(true));
     }
@@ -500,8 +501,16 @@
           dots[i] = spawn(false);
           continue;
         }
-        ctx.globalAlpha = d.a * (0.5 + 0.5 * Math.sin(d.tw));
-        ctx.fillStyle = "#e0bf7a";
+        var alpha = d.a * (0.45 + 0.55 * Math.sin(d.tw));
+        if (d.r > 1.45) {
+          ctx.globalAlpha = alpha * 0.28;
+          ctx.fillStyle = "#e0bf7a";
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r * 2.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = d.hi ? "#f4e2bd" : "#e0bf7a";
         ctx.beginPath();
         ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
         ctx.fill();
