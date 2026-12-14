@@ -308,6 +308,8 @@
   var discBtn = document.getElementById("discBtn");
   var dlm = document.getElementById("dlm");
   var dlmIos = document.getElementById("dlmIos");
+  var dlmPlay = document.getElementById("dlmPlay");
+  var dlmBody = dlm ? dlm.querySelector(".modal-text") : null;
   var DL_IOS = "https://apps.apple.com/app/id6751037382";
 
   /* Fallback for browsers without native closedby="any" (e.g. Safari) */
@@ -342,13 +344,29 @@
   }
 
   function isAndroid() {
-    return /Android/i.test(navigator.userAgent);
+    return /Android|HarmonyOS|OpenHarmony/i.test(navigator.userAgent);
   }
 
   function openDlm() {
-    if (!dlm || typeof dlm.showModal !== "function") return;
-    if (dlmIos) dlmIos.hidden = isAndroid();
-    dlm.showModal();
+    if (!dlm) return;
+    var android = isAndroid();
+    if (dlmIos) dlmIos.hidden = android;
+    if (dlmPlay) {
+      dlmPlay.classList.toggle("btn-gold", android);
+      dlmPlay.classList.toggle("btn-ghost", !android);
+    }
+    if (dlmBody && I18N[currentLang] && I18N[currentLang].s) {
+      var key = android ? "dlm.bodyAndroid" : "dlm.body";
+      if (I18N[currentLang].s[key]) dlmBody.textContent = I18N[currentLang].s[key];
+    }
+    if (typeof dlm.showModal === "function") {
+      dlm.showModal();
+    } else {
+      dlm.setAttribute("open", "");
+    }
+    if (android && dlmPlay && dlmPlay.focus) {
+      try { dlmPlay.focus({ preventScroll: true }); } catch (e) {}
+    }
   }
 
   document.querySelectorAll("[data-download]").forEach(function (link) {
