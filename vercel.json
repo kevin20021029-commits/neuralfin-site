@@ -1,6 +1,22 @@
 {
   "rewrites": [
     {
+      "source": "/aigeneration",
+      "destination": "/aigeneration/index.html"
+    },
+    {
+      "source": "/aigeneration/",
+      "destination": "/aigeneration/index.html"
+    },
+    {
+      "source": "/aigeneration-admin",
+      "destination": "/aigeneration-admin/index.html"
+    },
+    {
+      "source": "/aigeneration-admin/",
+      "destination": "/aigeneration-admin/index.html"
+    },
+    {
       "source": "/12/v1/",
       "destination": "/12/v1/index.html"
     },

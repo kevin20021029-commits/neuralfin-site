@@ -30,8 +30,25 @@ export type RoomKey = (typeof ROOMS)[number];
 
 export const TARGETS = ["arti", "bazi", "nbti", "download", "home", "other"] as const;
 
-export const PAGES = ["12-one", "12-two", "12-v1"] as const;
+export const PAGES = ["12-one", "12-two", "12-v1", "aigeneration"] as const;
 export type TargetKey = (typeof TARGETS)[number];
+
+/**
+ * /aigeneration uses its own event family so its volume never lands inside the
+ * 12/one dashboard, which selects every `nf2027_*` row.
+ */
+export const AIG_EVENTS = [
+  "nfaig_view",
+  "nfaig_scroll",
+  "nfaig_heartbeat",
+  "nfaig_room_open",
+  "nfaig_room_close",
+  "nfaig_cta_click",
+  "nfaig_qr_view",
+  "nfaig_leave",
+  "nfaig_lead",
+] as const;
+export type AigEventName = (typeof AIG_EVENTS)[number];
 
 const SUPABASE_URL = (process.env.SUPABASE_URL ?? "").replace(/\/+$/, "");
 const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY ?? "";
@@ -50,7 +67,7 @@ function headers(extra: Record<string, string> = {}) {
 }
 
 export type InsertRow = {
-  event_name: CampaignEventName;
+  event_name: string;
   lang?: string;
   page: string;
   url?: string;
