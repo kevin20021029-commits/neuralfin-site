@@ -205,6 +205,8 @@
       if (u.pathname.indexOf("/arti") === 0) return "arti";
       return "download";
     }
+    if (/(^|\.)dl-holdings\.com$/.test(host)) return "dl";
+    if (/(^|\.)dl-holdings\.cn$/.test(host)) return "download";
     return "other";
   }
 
@@ -214,6 +216,16 @@
       var node = e.target;
       if (node && node.nodeType !== 1) node = node.parentElement;
       if (!node || !node.closest) return;
+
+      var dl = node.closest("[data-download]");
+      if (dl) {
+        send("nfaig_cta_click", {
+          target: "download",
+          label: (dl.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60),
+          href: "app-download",
+        });
+        return;
+      }
 
       var link = node.closest("a[href]");
       if (!link) return;

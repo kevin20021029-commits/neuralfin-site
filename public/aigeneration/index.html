@@ -3,250 +3,425 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>以 AI 为镜，明投资得失｜NeuralFin</title>
-  <meta name="description" content="ARTi 九个分析师交叉验证一只股票，NBTI 和五行财格测你是什么投资者，12.07 交易系统升级。免费下载 NeuralFin。" />
-  <meta name="theme-color" content="#070907" />
-  <meta property="og:title" content="以 AI 为镜，明投资得失｜NeuralFin" />
-  <meta property="og:description" content="ARTi 九个分析师交叉验证一只股票，NBTI 和五行财格测你是什么投资者，12.07 交易系统升级。免费下载 NeuralFin。" />
+  <title>新世代 AI 券商｜NeuralFin</title>
+  <meta name="description" content="NeuralFin 一个 App 看全市场，德林证券持牌执行，ARTi 九个分析师交叉验证，DL Family Office 家族传承，DL Digital Finance 连接数字资产。" />
+  <meta name="theme-color" content="#070709" />
+  <meta property="og:title" content="新世代 AI 券商｜NeuralFin" />
+  <meta property="og:description" content="NeuralFin 一个 App 看全市场，德林证券持牌执行，ARTi 九个分析师交叉验证，DL Family Office 家族传承，DL Digital Finance 连接数字资产。" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://www.neuralfin.ai/aigeneration/assets/upgrade.jpg" />
+  <meta property="og:image" content="https://www.neuralfin.ai/aigeneration/assets/ads/ad-neuralfin.jpg" />
   <link rel="canonical" href="https://www.neuralfin.ai/aigeneration" />
   <meta property="og:url" content="https://www.neuralfin.ai/aigeneration" />
   <link rel="icon" href="/aigeneration/assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Noto+Serif+SC:wght@300;400;500;600&family=Noto+Serif+TC:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/aigeneration/styles.css?v=20261214b" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/aigeneration/styles.css?v=20261214p" />
 </head>
 <body>
 <div class="app" id="app">
   <canvas class="dust" id="dust" aria-hidden="true"></canvas>
 
   <header class="nav">
-    <a class="brand" href="https://neuralfin.ai" target="_blank" rel="noopener" aria-label="NeuralFin">
-      <img class="brand-mark" src="/aigeneration/assets/mark.png" alt="" width="22" height="22" />
-      <img class="brand-word" src="/aigeneration/assets/word-white.png" alt="NeuralFin" />
+    <a class="group-lock" href="https://www.dl-holdings.com/en/our-services-dls" target="_blank" rel="noopener" aria-label="DL Securities — DL Holdings group company, stock code 1709.HK">
+      <img src="/aigeneration/assets/brand/logo-dls-group.png" alt="DL Securities · 德林證券 · 德林控股集團企業（股票代碼：1709.HK）" />
     </a>
     <div class="nav-right">
+      <button class="nav-back" id="navClose" type="button" hidden>
+        <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-i18n="nav.back">返回总览</span>
+      </button>
       <div class="langs" role="group" aria-label="Language">
-        <button type="button" data-lang="zh-Hans" class="is-on">简</button>
-        <button type="button" data-lang="zh-Hant">繁</button>
-        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="zh-Hans" class="is-on" aria-pressed="true">简</button>
+        <button type="button" data-lang="zh-Hant" aria-pressed="false">繁</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
-      <a class="nav-dl" href="https://neuralfin.ai" target="_blank" rel="noopener">
-        <svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path d="M10 2.5v9m0 0l3.4-3.4M10 11.5L6.6 8.1M4 13.5v2.2c0 .7.5 1.3 1.2 1.3h9.6c.7 0 1.2-.6 1.2-1.3v-2.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span data-i18n="year.dl">下载 App</span>
-      </a>
     </div>
   </header>
 
   <main class="stage" id="stage">
 
     <section class="hero" id="hero">
-      <h1 class="hero-title">
-        <span class="hl"><span data-i18n="play.l1">以 AI 为镜</span></span>
-        <span class="hl"><span class="gold" data-i18n="play.l2">明投资得失</span></span>
-      </h1>
-      <a class="dl-btn" href="https://neuralfin.ai" target="_blank" rel="noopener">
-        <span data-i18n="hero.dl">下载 NeuralFin 重新定义投研</span>
-        <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M10 2.5v9m0 0l3.4-3.4M10 11.5L6.6 8.1M4 13.5v2.2c0 .7.5 1.3 1.2 1.3h9.6c.7 0 1.2-.6 1.2-1.3v-2.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+      <div class="hero-badge">
+        <span class="badge-dot" aria-hidden="true"></span>
+        <span data-i18n="hero.badge">香港上市 1709.HK · SFC 持牌法团</span>
+      </div>
 
+      <h1 class="hero-title">
+        <span class="hl" data-i18n="hero.l1">新世代</span>
+        <span class="hl gold" data-i18n="hero.l2">AI 券商</span>
+      </h1>
+
+      <p class="hero-desc" data-i18n="hero.desc">把全球行情、机构级 AI 投研与香港持牌交易，收进同一个 App。</p>
+
+      <div class="hero-actions">
+        <button class="btn btn-gold hero-dl" type="button" data-download aria-haspopup="dialog" aria-controls="dlm">
+          <span data-i18n="hero.dl">下载 NeuralFin</span>
+          <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M10 3v9m0 0l3.4-3.4M10 12L6.6 8.6M4 14v1.8c0 .7.5 1.2 1.2 1.2h9.6c.7 0 1.2-.5 1.2-1.2V14" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="btn btn-promo" type="button" data-open-room="securities">
+          <span class="promo-spark" aria-hidden="true">✦</span>
+          <span data-i18n="hero.promo">开户入金最高赏 HK$2,288</span>
+          <span class="arr" aria-hidden="true">↗</span>
+        </button>
+      </div>
+
+      <dl class="hero-stats" aria-label="Key highlights">
+        <div class="hstat">
+          <dt data-i18n="hero.stat1k">美 · 港 · A · 日 · 加密</dt>
+          <dd data-i18n="hero.stat1v">5 大市场</dd>
+        </div>
+        <div class="hstat">
+          <dt data-i18n="hero.stat2k">独立研判 · 交叉验证</dt>
+          <dd data-i18n="hero.stat2v">9 位 AI</dd>
+        </div>
+        <div class="hstat">
+          <dt data-i18n="hero.stat3k">Type 1 · 4 · 6 · 9</dt>
+          <dd data-i18n="hero.stat3v">SFC 持牌</dd>
+        </div>
+      </dl>
     </section>
 
     <div class="panel" id="panel">
-      <div class="aura" aria-hidden="true"></div>
-
       <div class="map" id="map">
-        <button class="card stop stop-arti" type="button" data-room="arti" aria-expanded="false" aria-controls="room-arti">
-          <span class="stop-num" aria-hidden="true">01</span>
-          <span class="stop-main">
-            <span class="stop-k">
-              <span data-i18n="arti.kicker">AI 智能投研</span>
+        <!-- 01 Flagship: NeuralFin -->
+        <button class="card mcard mcard-nf" type="button" data-room="neuralfin" aria-expanded="false" aria-controls="room-neuralfin">
+          <span class="mcard-nf-left">
+            <span class="mcard-top">
+              <span class="nf-lockup">
+                <img class="nf-mark" src="/aigeneration/assets/mark.png" alt="" />
+                <img class="nf-word" src="/aigeneration/assets/word-white.png" alt="NeuralFin" />
+              </span>
+              <span class="mcard-pill" data-i18n="card.nf.tag">AI 全球投资</span>
             </span>
-            <span class="stop-title" data-i18n="arti.mock.title">和 NeuralFin 聊一只股票</span>
-            <span class="stop-sub" data-i18n="arti.mock.sub">ARTi 研究引擎现场出报告。行情、估值、事件，一次说清。</span>
-            <span class="stop-meta"><span data-i18n="stop.arti.meta">行情 · 估值 · 事件 · 财报</span></span>
-          </span>
-          <span class="stop-go" aria-hidden="true">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 10.8 10.8 5.2M6 5.2h4.8V10" /></svg>
-          </span>
-          <span class="stop-pv" aria-hidden="true">
-            <span class="pv pv-arti">
-              <span class="pv-top"><i></i>NEURALFIN <em>ARTi</em></span>
-              <span class="pv-h" data-i18n="arti.mock.title">和 NeuralFin 聊一只股票</span>
-              <span class="pv-chips"><i>9988.HK</i><i>AAPL</i><i>NVDA</i><i>0700.HK</i></span>
-              <span class="pv-field"><span data-i18n="arti.mock.ph">问一只股票，例如 AAPL 现在贵不贵</span><b>↑</b></span>
+            <span class="mcard-copy">
+              <span class="mcard-title" data-i18n="nf.title">一个 App，看全市场</span>
+              <span class="mcard-sub" data-i18n="nf.sub">行情、下单、研报、社区，与 AI 分析收进同一个 App。</span>
             </span>
+            <span class="mcard-foot">
+              <span class="mcard-meta" data-i18n="nf.meta">美股 · 港股 · A股 · 日股 · 加密资产</span>
+              <span class="mcard-cta-inline"><span data-i18n="stop.open">探索详情</span><i aria-hidden="true">↗</i></span>
+            </span>
+          </span>
+          <span class="mcard-art" aria-hidden="true">
+            <img src="/aigeneration/assets/ads/ad-neuralfin-card.jpg" alt="" loading="eager" />
+            <span class="mcard-art-index">01</span>
           </span>
         </button>
 
-        <button class="card stop stop-play" type="button" data-room="play" aria-expanded="false" aria-controls="room-play">
-          <span class="stop-num" aria-hidden="true">02</span>
-          <span class="stop-main">
-            <span class="stop-k">
-              <span data-i18n="play.kicker">趣玩投资</span>
+        <!-- 02 DL Securities -->
+        <button class="card mcard mcard-sub-item" type="button" data-room="securities" aria-expanded="false" aria-controls="room-securities">
+          <span class="mcard-head">
+            <span class="mcard-logo-box">
+              <img src="/aigeneration/assets/brand/logo-dls.png" alt="DL Securities" />
             </span>
-            <span class="stop-title" data-i18n="tile.play.h">NBTI · 五行财格</span>
-            <span class="stop-sub" data-i18n="play.body">你的投资风格，写在性格里，还是藏在生辰里？测测 NBTI，再探探五行财格。</span>
-            <span class="stop-meta"><span data-i18n="stop.play.meta">人格 · 财格 · 财运</span></span>
-          </span>
-          <span class="stop-go" aria-hidden="true">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 10.8 10.8 5.2M6 5.2h4.8V10" /></svg>
-          </span>
-          <span class="stop-pv" aria-hidden="true">
-            <span class="pv pv-play">
-              <span class="pv-tile">
-                <img src="/aigeneration/assets/nbti.jpg" alt="" loading="lazy" />
-                <i data-i18n="play.nbti.badge">16 题 · 5 分钟</i>
-              </span>
-              <span class="pv-tile pv-bazi">
-                <span class="pv-seal"><b>五</b><b>行</b></span>
-                <i data-i18n="play.bazi.badgeLive">在线测算</i>
-              </span>
+            <span class="mcard-head-meta">
+              <span class="mcard-num">02</span>
+              <span class="mcard-tag" data-i18n="card.dls.tag">SFC 持牌证券</span>
             </span>
+            <span class="mcard-go" aria-hidden="true">↗</span>
+          </span>
+          <span class="mcard-copy">
+            <span class="mcard-title" data-i18n="dls.title">全球市场，一张交易台</span>
+            <span class="mcard-sub" data-i18n="dls.sub">香港证监会持牌法团，全球证券经纪、企业融资与投资研究。</span>
+          </span>
+          <span class="mcard-foot">
+            <span class="mcard-meta" data-i18n="dls.meta">Type 1 · 4 · 6 受规管活动</span>
+            <span class="mcard-reward" data-i18n="card.dls.badge">入金最高赏 HK$2,288</span>
           </span>
         </button>
 
-        <button class="card stop stop-up" type="button" data-room="up" aria-expanded="false" aria-controls="room-up">
-          <span class="stop-num" aria-hidden="true">03</span>
-          <span class="stop-main">
-            <span class="stop-k">
-              <span data-i18n="up.kicker">系统升级</span>
+        <!-- 03 ARTi -->
+        <button class="card mcard mcard-sub-item" type="button" data-room="arti" aria-expanded="false" aria-controls="room-arti">
+          <span class="mcard-head">
+            <span class="mcard-logo-box is-wide">
+              <img src="/aigeneration/assets/brand/logo-arti.png" alt="ARTi" />
             </span>
-            <span class="stop-title"><span data-i18n="up.l1">12 月 7 日</span><span class="gold" data-i18n="up.l2"> 交易系统升级</span></span>
-            <span class="stop-sub" data-i18n="up.body">行情、下单、研报、社区，收进同一个 App。快的不只是成交速度，是你按下买入前那几秒。</span>
-            <span class="stop-meta">
-              <span data-i18n="stop.up.meta">行情 · 研报 · 社区</span>
-              <span class="stop-cd"><em>12.07</em><span class="cd-div" aria-hidden="true"></span><b data-cd="d">--</b><i data-i18n="cd.days">天</i></span>
+            <span class="mcard-head-meta">
+              <span class="mcard-num">03</span>
+              <span class="mcard-tag" data-i18n="card.arti.tag">AI 智能投研</span>
             </span>
+            <span class="mcard-go" aria-hidden="true">↗</span>
           </span>
-          <span class="stop-go" aria-hidden="true">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 10.8 10.8 5.2M6 5.2h4.8V10" /></svg>
+          <span class="mcard-copy">
+            <span class="mcard-title" data-i18n="arti.stop.title">九个分析师，交叉验证</span>
+            <span class="mcard-sub" data-i18n="arti.mock.sub">ARTi 研究引擎现场出报告。行情、估值、事件，一次说清。</span>
           </span>
-          <span class="stop-pv" aria-hidden="true">
-            <span class="pv pv-up"><img src="/aigeneration/assets/upgrade.jpg" alt="" loading="lazy" /></span>
+          <span class="mcard-foot">
+            <span class="mcard-meta" data-i18n="stop.arti.meta">行情 · 估值 · 事件 · 财报</span>
+          </span>
+        </button>
+
+        <!-- 04 DL Family Office -->
+        <button class="card mcard mcard-sub-item" type="button" data-room="family" aria-expanded="false" aria-controls="room-family">
+          <span class="mcard-head">
+            <span class="mcard-logo-box">
+              <img src="/aigeneration/assets/brand/logo-fo.png" alt="DL Family Office" />
+            </span>
+            <span class="mcard-head-meta">
+              <span class="mcard-num">04</span>
+              <span class="mcard-tag" data-i18n="card.fo.tag">家族办公室</span>
+            </span>
+            <span class="mcard-go" aria-hidden="true">↗</span>
+          </span>
+          <span class="mcard-copy">
+            <span class="mcard-title" data-i18n="fo.title">财富传承，全球配置</span>
+            <span class="mcard-sub" data-i18n="fo.sub">家族治理、传承架构、投资管理与慈善规划，一站式服务。</span>
+          </span>
+          <span class="mcard-foot">
+            <span class="mcard-meta" data-i18n="fo.meta">SFC Type 4 · 9 受规管活动</span>
+          </span>
+        </button>
+
+        <!-- 05 DL Digital Finance -->
+        <button class="card mcard mcard-sub-item" type="button" data-room="digital" aria-expanded="false" aria-controls="room-digital">
+          <span class="mcard-head">
+            <span class="mcard-logo-box">
+              <img src="/aigeneration/assets/brand/logo-df.png" alt="DL Digital Finance" />
+            </span>
+            <span class="mcard-head-meta">
+              <span class="mcard-num">05</span>
+              <span class="mcard-tag" data-i18n="card.df.tag">数字金融 · RWA</span>
+            </span>
+            <span class="mcard-go" aria-hidden="true">↗</span>
+          </span>
+          <span class="mcard-copy">
+            <span class="mcard-title" data-i18n="df.title">数字资产，一张卡连接</span>
+            <span class="mcard-sub" data-i18n="df.sub">RWA 代币化、数字黄金与比特币资产管理。</span>
+          </span>
+          <span class="mcard-foot">
+            <span class="mcard-meta" data-i18n="df.meta">专业投资者 · Debit Card</span>
           </span>
         </button>
       </div>
 
-      <article class="room" id="room-arti" data-room="arti" role="region" aria-labelledby="h-arti" tabindex="-1">
-        <span class="room-ghost" aria-hidden="true">01</span>
-        <button class="room-x" type="button" data-close aria-label="关闭">
-          <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-        </button>
+      <!-- ==================== ROOM 01: NEURALFIN ==================== -->
+      <article class="room" id="room-neuralfin" data-room="neuralfin" role="region" aria-labelledby="h-neuralfin" tabindex="-1">
         <div class="room-grid">
           <div class="room-main">
             <header class="room-head">
-              <div class="stop"><span class="stop-n">01</span><span class="stop-tag" data-i18n="arti.kicker">AI 智能投研</span></div>
-              <h2 id="h-arti"><span data-i18n="arti.l1">以 ARTi 为引擎 </span><span class="gold" data-i18n="arti.l2">重新定义投研</span></h2>
+              <div class="room-kicker"><span class="rk-num">01</span><span class="rk-text" data-i18n="nf.kicker">NeuralFin · AI 全球投资</span></div>
+              <h2 id="h-neuralfin"><span data-i18n="nf.h1">一个 App，</span><span class="gold" data-i18n="nf.h2">看全市场</span></h2>
+            </header>
+            <p class="room-lede" data-i18n="nf.lede">NeuralFin 把行情、下单、研报、社区和 AI 分析收进同一个 App。快的不只是成交速度，是你按下买入前那几秒。</p>
+            <p class="camp"><span class="camp-k" data-i18n="camp.label">CAMPAIGN</span><span class="camp-v" data-i18n="nf.camp">全球投资视野，汇聚于此</span></p>
+            <ul class="feats">
+              <li>
+                <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 3 6-7"/><path d="M14 8h4v4"/><path d="M3 21h18"/></svg></span>
+                <div class="feat-body"><b data-i18n="nf.f1t">即时行情交易</b><span data-i18n="nf.f1d">美股、港股、A股、日股和加密资产，一个界面看全。</span></div>
+              </li>
+              <li>
+                <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></span>
+                <div class="feat-body"><b data-i18n="nf.f2t">AI 投资研报</b><span data-i18n="nf.f2d">多维分析，机构级洞察，一起讲清楚。</span></div>
+              </li>
+              <li>
+                <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3"/><path d="M3.5 20c.6-3.1 2.8-5 5.5-5s4.9 1.9 5.5 5"/><circle cx="17" cy="10" r="2.4"/><path d="M15.5 15.2c2.4.2 4.2 2 4.7 4.6"/></svg></span>
+                <div class="feat-body"><b data-i18n="nf.f3t">投资社区交流</b><span data-i18n="nf.f3d">分享观点，讨论策略，和认真看盘的人待在一起。</span></div>
+              </li>
+            </ul>
+            <button class="btn btn-gold room-cta" type="button" data-download aria-haspopup="dialog" aria-controls="dlm">
+              <span data-i18n="nf.cta">下载 NeuralFin</span><span class="arr" aria-hidden="true">→</span>
+            </button>
+          </div>
+          <div class="room-side">
+            <div class="side-stage">
+              <figure class="ad-shot">
+                <img src="/aigeneration/assets/ads/ad-neuralfin.jpg" alt="NeuralFin campaign visual" loading="lazy" />
+              </figure>
+              <div class="side-caption">
+                <span class="side-quote" data-i18n="nf.quote">不止交易，更懂投资判断。</span>
+                <span class="side-meta">NEURALFIN · 01</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== ROOM 02: DL SECURITIES ==================== -->
+      <article class="room" id="room-securities" data-room="securities" role="region" aria-labelledby="h-securities" tabindex="-1">
+        <div class="room-grid">
+          <div class="room-main">
+            <header class="room-head">
+              <div class="room-kicker"><span class="rk-num">02</span><span class="rk-text" data-i18n="dls.kicker">DL Securities · 持牌证券</span></div>
+              <h2 id="h-securities"><span data-i18n="dls.h1">持牌执行，</span><span class="gold" data-i18n="dls.h2">全球配置</span></h2>
+            </header>
+            <p class="room-lede" data-i18n="dls.lede">德林证券为亚洲高净值客户与企业提供全球证券经纪、投行顾问与投资研究服务，持牌开展第 1、4、6 类受规管活动。</p>
+            <p class="camp is-highlight"><span class="camp-k" data-i18n="camp.label">CAMPAIGN</span><span class="camp-v" data-i18n="dls.camp">三档现金奖赏 · 入金最高送 HK$2,288</span></p>
+            <ul class="feats">
+              <li>
+                <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9M10 20V4M16 20v-7M22 20H2"/></svg></span>
+                <div class="feat-body"><b data-i18n="dls.f1t">全球证券经纪</b><span data-i18n="dls.f1d">股票、债券、基金与结构性产品，一站接入全球市场。</span></div>
+              </li>
+              <li>
+                <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 16V8M12 16V4M18 16v-6"/><path d="M3 8l4-4 5 3 6-5"/></svg></span>
+                <div class="feat-body"><b data-i18n="dls.f2t">企业融资与顾问</b><span data-i18n="dls.f2d">IPO、并购、重组与独立财务顾问服务。</span></div>
+              </li>
+              <li>
+                <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.4-2.9 7.6-7 9-4.1-1.4-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+                <div class="feat-body"><b data-i18n="dls.f3t">专业投资者虚拟资产</b><span data-i18n="dls.f3d">在证监会框架下，经合资格平台提供虚拟资产交易。</span></div>
+              </li>
+            </ul>
+            <a class="btn btn-gold room-cta" href="https://www.dl-holdings.com/en/our-services-dls?utm_source=aigeneration&amp;utm_medium=h5&amp;utm_campaign=2027" target="_blank" rel="noopener">
+              <span data-i18n="dls.cta">了解 DL Securities</span><span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+          <div class="room-side">
+            <div class="side-stage">
+              <figure class="ad-shot">
+                <img src="/aigeneration/assets/ads/ad-securities.jpg" alt="DL Securities campaign visual" loading="lazy" />
+              </figure>
+              <div class="side-caption is-center">
+                <div class="license-strip" aria-label="SFC Type 1, 4, 6">
+                  <span>SFC LICENSED</span><i>·</i><span>TYPE 1</span><i>·</i><span>TYPE 4</span><i>·</i><span>TYPE 6</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== ROOM 03: ARTi ==================== -->
+      <article class="room" id="room-arti" data-room="arti" role="region" aria-labelledby="h-arti" tabindex="-1">
+        <div class="room-grid">
+          <div class="room-main">
+            <header class="room-head">
+              <div class="room-kicker"><span class="rk-num">03</span><span class="rk-text" data-i18n="arti.kicker">ARTi · AI 智能投研</span></div>
+              <h2 id="h-arti"><span data-i18n="arti.l1">以 ARTi 为引擎</span><span class="gold" data-i18n="arti.l2">重新定义投研</span></h2>
             </header>
             <p class="room-lede" data-i18n="arti.body">NeuralFin 推出 AI 智能投研平台。九个分析师各自出结论，再交叉验证——分歧不藏，错的那次也留着。</p>
-            <a class="btn btn-gold room-cta" href="https://neuralfin.ai/arti?utm_source=12v1&utm_medium=h5&utm_campaign=2027" target="_blank" rel="noopener">
+            <p class="camp"><span class="camp-k" data-i18n="camp.label">CAMPAIGN</span><span class="camp-v" data-i18n="arti.camp">AI 投研 · 先看 ARTi</span></p>
+            <ul class="feats">
+              <li>
+                <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3"/><path d="M3.5 20c.6-3.1 2.8-5 5.5-5s4.9 1.9 5.5 5"/><circle cx="17" cy="10" r="2.4"/><path d="M15.5 15.2c2.4.2 4.2 2 4.7 4.6"/></svg></span>
+                <div class="feat-body"><b data-i18n="arti.p1t">九个分析师，不是一个</b><span data-i18n="arti.p1d">宏观、基本面、技术面、风险各自独立判断，再交叉验证。</span></div>
+              </li>
+              <li>
+                <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 3 6-7"/><path d="M14 8h4v4"/><path d="M3 21h18"/></svg></span>
+                <div class="feat-body"><b data-i18n="arti.p2t">每条判断都带前提</b><span data-i18n="arti.p2d">依赖哪条逻辑、什么情况下会失效，全部写在报告里。</span></div>
+              </li>
+              <li>
+                <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h3"/></svg></span>
+                <div class="feat-body"><b data-i18n="arti.p3t">判断会被验证</b><span data-i18n="arti.p3d">前提被证伪时，系统会标记出来，包括它自己错的那次。</span></div>
+              </li>
+            </ul>
+            <a class="btn btn-gold room-cta" href="https://neuralfin.ai/arti?utm_source=aigeneration&amp;utm_medium=h5&amp;utm_campaign=2027" target="_blank" rel="noopener">
               <span data-i18n="arti.cta">问 ARTi</span><span class="arr" aria-hidden="true">→</span>
             </a>
           </div>
           <div class="room-side">
-            <div class="landing">
-              <div class="landing-top">
-                <span class="win-brand"><img src="/aigeneration/assets/mark.png" alt="" /> NeuralFin <em>ARTi</em></span>
-                <span class="win-live"><i></i><span data-i18n="arti.mock.live">在线</span></span>
+            <div class="side-stage">
+              <figure class="ad-shot">
+                <img src="/aigeneration/assets/ads/ad-arti.jpg" alt="ARTi campaign visual" loading="lazy" />
+              </figure>
+              <div class="side-caption">
+                <span class="side-quote" data-i18n="arti.camp">AI 投研 · 先看 ARTi</span>
+                <span class="side-meta">ARTi ENGINE · 03</span>
               </div>
-              <h3 class="landing-h" data-i18n="arti.mock.title">和 NeuralFin 聊一只股票</h3>
-              <p class="landing-sub" data-i18n="arti.mock.sub">ARTi 研究引擎现场出报告。行情、估值、事件，一次说清。</p>
-              <div class="chips landing-chips">
-                <a class="chip" href="https://neuralfin.ai/arti?utm_source=12v1&utm_medium=h5&utm_campaign=2027" target="_blank" rel="noopener" data-i18n="arti.mock.q1">9988.HK 现在有哪些风险</a>
-                <a class="chip" href="https://neuralfin.ai/arti?utm_source=12v1&utm_medium=h5&utm_campaign=2027" target="_blank" rel="noopener" data-i18n="arti.mock.q2">帮我体检 AAPL</a>
-                <a class="chip" href="https://neuralfin.ai/arti?utm_source=12v1&utm_medium=h5&utm_campaign=2027" target="_blank" rel="noopener" data-i18n="arti.mock.q3">NVDA 的估值贵不贵</a>
-                <a class="chip" href="https://neuralfin.ai/arti?utm_source=12v1&utm_medium=h5&utm_campaign=2027" target="_blank" rel="noopener" data-i18n="arti.mock.q4">0700.HK 值不值得拿</a>
-              </div>
-              <a class="landing-input" href="https://neuralfin.ai/arti?utm_source=12v1&utm_medium=h5&utm_campaign=2027" target="_blank" rel="noopener">
-                <span data-i18n="arti.mock.ph">问一只股票，例如 AAPL 现在贵不贵</span>
-                <b aria-hidden="true">↑</b>
-              </a>
-              <p class="room-note" data-i18n="arti.mock.note">教育性信息整理，不构成投资建议。</p>
             </div>
           </div>
         </div>
       </article>
 
-      <article class="room" id="room-play" data-room="play" role="region" aria-labelledby="h-play" tabindex="-1">
-        <span class="room-ghost" aria-hidden="true">02</span>
-        <button class="room-x" type="button" data-close aria-label="关闭">
-          <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-        </button>
+      <!-- ==================== ROOM 04: DL FAMILY OFFICE ==================== -->
+      <article class="room" id="room-family" data-room="family" role="region" aria-labelledby="h-family" tabindex="-1">
         <div class="room-grid">
           <div class="room-main">
             <header class="room-head">
-              <div class="stop"><span class="stop-n">02</span><span class="stop-tag" data-i18n="play.kicker">趣玩投资</span></div>
-              <h2 id="h-play" class="h2-slogan"><span data-i18n="hero.l1">懂自己 </span><span class="gold" data-i18n="hero.l2">才敢投</span></h2>
+              <div class="room-kicker"><span class="rk-num">04</span><span class="rk-text" data-i18n="fo.kicker">DL Family Office · 家族办公室</span></div>
+              <h2 id="h-family"><span data-i18n="fo.h1">守得住，</span><span class="gold" data-i18n="fo.h2">传得下去</span></h2>
             </header>
-            <p class="room-lede" data-i18n="play.body">你的投资风格，写在性格里，还是藏在生辰里？测测 NBTI，再探探五行财格。</p>
-          </div>
-          <div class="room-side play-cards">
-            <a class="pcard" href="https://nbti.neuralfin.ai/?utm_source=12v1&utm_medium=h5&utm_campaign=2027" target="_blank" rel="noopener">
-              <span class="pcard-art"><img src="/aigeneration/assets/nbti.jpg" alt="" loading="lazy" /></span>
-              <span class="pcard-main">
-                <span class="pcard-k"><span data-i18n="play.nbti.label">人格测试</span><i class="pcard-badge" data-i18n="play.nbti.badge">16 题 · 5 分钟</i></span>
-                <strong data-i18n="play.nbti.title">NBTI 投资人格测试</strong>
-                <span class="pcard-d" data-i18n="play.nbti.desc">16 种投资人格，测你在贪婪与恐惧之间的真实坐标。</span>
-              </span>
-              <span class="pcard-go" aria-hidden="true">→</span>
-            </a>
-            <a class="pcard" href="https://nbti.neuralfin.ai/bazi?utm_source=12v1&utm_medium=h5&utm_campaign=2027" target="_blank" rel="noopener">
-              <span class="pcard-art pcard-art-bazi" aria-hidden="true"><span>五</span><span>行</span></span>
-              <span class="pcard-main">
-                <span class="pcard-k"><span data-i18n="play.bazi.label">五行财格</span><i class="pcard-badge is-live" data-i18n="play.bazi.badgeLive">在线测算</i></span>
-                <strong data-i18n="play.bazi.title">测你的财富人格</strong>
-                <span class="pcard-d" data-i18n="play.bazi.desc">排出四柱，看你的财从哪里来、该怎么守。信不信由你，看懂自己不吃亏。</span>
-              </span>
-              <span class="pcard-go" aria-hidden="true">→</span>
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <article class="room" id="room-up" data-room="up" role="region" aria-labelledby="h-up" tabindex="-1">
-        <span class="room-ghost" aria-hidden="true">03</span>
-        <button class="room-x" type="button" data-close aria-label="关闭">
-          <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-        </button>
-        <div class="room-grid">
-          <div class="room-main">
-            <header class="room-head">
-              <div class="stop"><span class="stop-n">03</span><span class="stop-tag" data-i18n="up.kicker">系统升级</span></div>
-              <h2 id="h-up"><span data-i18n="up.l1">12 月 7 日</span><span class="gold" data-i18n="up.l2"> 交易系统升级</span></h2>
-            </header>
-            <p class="room-lede" data-i18n="up.body">行情、下单、研报、社区，收进同一个 App。快的不只是成交速度，是你按下买入前那几秒。</p>
+            <p class="room-lede" data-i18n="fo.lede">DL Family Office 为家族提供海外财富传承架构、身份规划、资产管理、保险与慈善等一站式服务，持有香港证监会第 4 类及第 9 类受规管活动牌照。</p>
+            <p class="camp"><span class="camp-k" data-i18n="camp.label">CAMPAIGN</span><span class="camp-v" data-i18n="fo.camp">AI 财富管理 · 多元配置，洞察全局</span></p>
             <ul class="feats">
               <li>
-                <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 3 6-7"/><path d="M14 8h4v4"/><path d="M3 21h18"/></svg></span>
-                <b data-i18n="up.f1t">即时行情交易</b><span data-i18n="up.f1d">美股、港股、A股、日股和加密资产，一个界面看全。</span>
+                <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9M12 9L6 4M12 9l6-5M4 21h16"/><circle cx="6" cy="3" r="1.6"/><circle cx="18" cy="3" r="1.6"/></svg></span>
+                <div class="feat-body"><b data-i18n="fo.f1t">家族治理与传承</b><span data-i18n="fo.f1d">家族宪章、家族会议与信托架构，安排跨代传承。</span></div>
               </li>
               <li>
-                <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></span>
-                <b data-i18n="up.f2t">AI 投资研报</b><span data-i18n="up.f2d">多维分析，机构级洞察，一起讲清楚。</span>
+                <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></span>
+                <div class="feat-body"><b data-i18n="fo.f2t">全球资产配置</b><span data-i18n="fo.f2d">全权或非全权委托，定制组合与统一收益报告。</span></div>
               </li>
               <li>
-                <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3"/><path d="M3.5 20c.6-3.1 2.8-5 5.5-5s4.9 1.9 5.5 5"/><circle cx="17" cy="10" r="2.4"/><path d="M15.5 15.2c2.4.2 4.2 2 4.7 4.6"/></svg></span>
-                <b data-i18n="up.f3t">投资社区交流</b><span data-i18n="up.f3d">分享观点，讨论策略，和认真看盘的人待在一起。</span>
+                <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c5-2 8-5.6 8-10V5l-8-2-8 2v6c0 4.4 3 8 8 10z"/><path d="M8.5 11.5l2.3 2.3 4.7-4.7"/></svg></span>
+                <div class="feat-body"><b data-i18n="fo.f3t">企业融资与可持续发展</b><span data-i18n="fo.f3d">家族企业融资顾问、下一代教育与 ESG 慈善规划。</span></div>
               </li>
             </ul>
+            <a class="btn btn-gold room-cta" href="https://www.dl-holdings.com/en/our-services-dlfo?utm_source=aigeneration&amp;utm_medium=h5&amp;utm_campaign=2027" target="_blank" rel="noopener">
+              <span data-i18n="fo.cta">了解 DL Family Office</span><span class="arr" aria-hidden="true">→</span>
+            </a>
           </div>
-          <div class="room-side up-side">
-            <div class="cd">
-              <div class="cd-top"><span data-i18n="up.cdlabel">距离升级</span><b>2026.12.07</b></div>
-              <div class="cd-units">
-                <span class="cd-u"><b data-cd="d">--</b><em data-i18n="cd.days">天</em></span>
-                <span class="cd-u"><b data-cd="h">--</b><em data-i18n="cd.hours">时</em></span>
-                <span class="cd-u"><b data-cd="m">--</b><em data-i18n="cd.mins">分</em></span>
-                <span class="cd-u"><b data-cd="s">--</b><em data-i18n="cd.secs">秒</em></span>
+          <div class="room-side">
+            <div class="side-stage">
+              <figure class="ad-shot">
+                <img src="/aigeneration/assets/ads/ad-family.jpg" alt="DL Family Office campaign visual" loading="lazy" />
+              </figure>
+              <div class="side-caption is-center">
+                <div class="license-strip" aria-label="SFC Type 4, 9">
+                  <span>SFC LICENSED</span><i>·</i><span>TYPE 4</span><i>·</i><span>TYPE 9</span>
+                </div>
               </div>
             </div>
-            <figure class="up-shot">
-              <img src="/aigeneration/assets/upgrade.jpg" alt="" loading="lazy" />
-            </figure>
-            <p class="up-quote" data-i18n="up.quote">不止交易，更懂投资判断。</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== ROOM 05: DL DIGITAL FINANCE ==================== -->
+      <article class="room" id="room-digital" data-room="digital" role="region" aria-labelledby="h-digital" tabindex="-1">
+        <div class="room-grid">
+          <div class="room-main">
+            <header class="room-head">
+              <div class="room-kicker"><span class="rk-num">05</span><span class="rk-text" data-i18n="df.kicker">DL Digital Finance · 数字金融</span></div>
+              <h2 id="h-digital"><span data-i18n="df.h1">传统金融，</span><span class="gold" data-i18n="df.h2">连接 Web3</span></h2>
+            </header>
+            <p class="room-lede" data-i18n="df.lede">DL Digital Finance 以香港为枢纽，连接传统金融与虚拟资产：RWA 代币化、数字黄金 XAUt 投资，以及比特币挖矿与资产管理。</p>
+            <p class="camp"><span class="camp-k" data-i18n="camp.label">CAMPAIGN</span><span class="camp-v" data-i18n="df.camp">AI 数字资产 · 探索数字资产新视野</span></p>
+            <ul class="feats">
+              <li>
+                <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/></svg></span>
+                <div class="feat-body"><b data-i18n="df.f1t">RWA 代币化</b><span data-i18n="df.f1d">在证监会框架下，推进 DLTower、私募股权等资产代币化。</span></div>
+              </li>
+              <li>
+                <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7v10M9.6 9.2h3.6a1.8 1.8 0 010 3.6h-2.4a1.8 1.8 0 000 3.6h4.2"/></svg></span>
+                <div class="feat-body"><b data-i18n="df.f2t">数字黄金 XAUt</b><span data-i18n="df.f2d">与 Tether、Antalpha 合作，投资与分销 Tether Gold。</span></div>
+              </li>
+              <li>
+                <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h4M7 14h2M15 10l3 4M18 10l-3 4"/></svg></span>
+                <div class="feat-body"><b data-i18n="df.f3t">比特币挖矿与资管</b><span data-i18n="df.f3d">矿机部署于美国、阿曼与巴拉圭，构建数字资产组合。</span></div>
+              </li>
+            </ul>
+            <a class="btn btn-gold room-cta" href="https://www.dl-holdings.com/en/our-services-dldf?utm_source=aigeneration&amp;utm_medium=h5&amp;utm_campaign=2027#Introduction" target="_blank" rel="noopener">
+              <span data-i18n="df.cta">了解 DL Digital Finance</span><span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+          <div class="room-side">
+            <div class="side-stage df-stage" data-df-view="ad">
+              <div class="df-visual-slot">
+                <figure class="ad-shot df-pane-ad">
+                  <img src="/aigeneration/assets/ads/ad-digital.jpg" alt="DL Digital Finance campaign visual" loading="lazy" />
+                </figure>
+                <div class="df-pane-card" aria-hidden="true">
+                  <div class="debit-card">
+                    <span class="dc-top">
+                      <span class="dc-brand" data-i18n="df.cardTop">DIGITAL FINANCE</span>
+                      <svg class="dc-wave" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><path d="M7 9a8 8 0 0 1 0 6"/><path d="M11 6.8a12 12 0 0 1 0 10.4"/><path d="M15 4.6a16 16 0 0 1 0 14.8"/></svg>
+                    </span>
+                    <span class="dc-chip" aria-hidden="true"></span>
+                    <span class="dc-num">•••• &nbsp;•••• &nbsp;•••• &nbsp;••••</span>
+                    <span class="dc-bottom">
+                      <b data-i18n="df.cardBottom">DEBIT</b>
+                      <em data-i18n="df.cardSub">PROFESSIONAL INVESTOR</em>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="side-caption df-caption">
+                <div class="df-switcher" role="tablist" aria-label="Digital Finance visuals">
+                  <button type="button" role="tab" aria-selected="true" data-df-tab="ad" class="is-on" data-i18n="df.tab.ad">品牌视觉</button>
+                  <button type="button" role="tab" aria-selected="false" data-df-tab="card" data-i18n="df.tab.card">黑金借记卡</button>
+                </div>
+                <p class="room-note" data-i18n="df.note">虚拟资产服务仅限专业投资者。</p>
+              </div>
+            </div>
           </div>
         </div>
       </article>
@@ -255,31 +430,65 @@
   </main>
 
   <nav class="rail" id="rail" role="group" aria-label="Stations">
-    <button type="button" data-room="arti" aria-controls="room-arti" aria-pressed="true"><b>01</b><span>ARTi</span></button>
-    <button type="button" data-room="play" aria-controls="room-play" aria-pressed="false"><b>02</b><span data-i18n="rail.play">趣玩</span></button>
-    <button type="button" data-room="up" aria-controls="room-up" aria-pressed="false"><b>03</b><span data-i18n="rail.up">升级</span></button>
+    <button type="button" data-room="neuralfin" aria-controls="room-neuralfin" aria-pressed="true"><b>01</b><span data-i18n="rail.nf">NeuralFin</span></button>
+    <button type="button" data-room="securities" aria-controls="room-securities" aria-pressed="false"><b>02</b><span data-i18n="rail.dls">德林证券</span></button>
+    <button type="button" data-room="arti" aria-controls="room-arti" aria-pressed="false"><b>03</b><span>ARTi</span></button>
+    <button type="button" data-room="family" aria-controls="room-family" aria-pressed="false"><b>04</b><span data-i18n="rail.fo">家族办公室</span></button>
+    <button type="button" data-room="digital" aria-controls="room-digital" aria-pressed="false"><b>05</b><span data-i18n="rail.df">数字金融</span></button>
   </nav>
 
   <footer class="foot">
-    <span data-i18n="foot.rights">© 2026 NeuralFin. 保留所有权利。</span>
-    <span class="foot-dot" aria-hidden="true">·</span>
-    <button class="foot-disc" id="discBtn" type="button" data-i18n="disc.btn">免责声明</button>
+    <div class="foot-left">
+      <span data-i18n="foot.rights">© 2026 NeuralFin. 保留所有权利。</span>
+      <span class="foot-dot" aria-hidden="true">·</span>
+      <button class="foot-disc" id="discBtn" type="button" data-i18n="disc.btn">免责声明</button>
+    </div>
+    <span class="foot-code" aria-hidden="true">HKEX 1709.HK</span>
   </footer>
 
 </div>
 
-<div class="disc" id="disc" hidden>
-  <div class="disc-box" role="dialog" aria-modal="true" aria-labelledby="discTitle">
-    <button class="disc-x" id="discClose" type="button" aria-label="关闭">
-      <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-    </button>
-    <h2 id="discTitle" data-i18n="disc.btn">免责声明</h2>
-    <p data-i18n="foot.disc">本页面内容为教育性信息整理与风险提示，不构成任何证券、虚拟资产或其他投资产品的要约、招揽或投资建议。市场有风险，投资需谨慎。交易服务由香港证监会持牌机构德林证券提供；虚拟资产服务仅限专业投资者。</p>
+<!-- Native modal dialog: Disclaimer -->
+<dialog class="modal" id="disc" closedby="any" aria-labelledby="discTitle">
+  <div class="modal-inner">
+    <form method="dialog" class="modal-close-form">
+      <button class="modal-x" id="discClose" type="submit" aria-label="关闭" autofocus>
+        <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </form>
+    <h1 class="modal-title" id="discTitle" data-i18n="disc.btn">免责声明</h1>
+    <p class="modal-text" data-i18n="foot.disc">本页面内容为教育性信息整理与风险提示，不构成任何证券、虚拟资产或其他投资产品的要约、招揽或投资建议。市场有风险，投资需谨慎。交易服务由香港证监会持牌机构德林证券提供；家族办公室服务由 DL Family Office 提供；数字金融服务由 DL Digital Finance 提供；虚拟资产服务仅限专业投资者。</p>
   </div>
-</div>
+</dialog>
 
-<script src="/aigeneration/i18n.js?v=20261214b"></script>
-<script src="/aigeneration/app.js?v=20261214b"></script>
-<script src="/aigeneration/track.js?v=20261214b" defer></script>
+<!-- Native modal dialog: Download -->
+<dialog class="modal modal-dl" id="dlm" closedby="any" aria-labelledby="dlmTitle">
+  <div class="modal-inner">
+    <form method="dialog" class="modal-close-form">
+      <button class="modal-x" id="dlmClose" type="submit" aria-label="关闭">
+        <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </form>
+    <span class="dlm-kicker" data-i18n="dlm.kicker">DOWNLOAD NEURALFIN</span>
+    <h1 class="modal-title" id="dlmTitle" data-i18n="dlm.title">选择下载方式</h1>
+    <p class="modal-text" data-i18n="dlm.body">iPhone / iPad 前往 App Store；Android 可选择 Google Play 或 APK。桌面端也可先选商店，再用手机完成安装。</p>
+    <div class="dlm-actions">
+      <a class="btn btn-gold" id="dlmIos" href="https://apps.apple.com/app/id6751037382" target="_blank" rel="noopener" autofocus>
+        <span data-i18n="dlm.ios">App Store</span><span class="arr" aria-hidden="true">→</span>
+      </a>
+      <a class="btn btn-ghost" id="dlmPlay" href="https://play.google.com/store/apps/details?id=com.dlzq.rongmai" target="_blank" rel="noopener">
+        <span data-i18n="dlm.play">Google Play</span><span class="arr" aria-hidden="true">→</span>
+      </a>
+      <a class="btn btn-ghost" id="dlmApk" href="https://global-assets.neuralfin.dl-holdings.cn/prod/app/Neuralfin-OFFICIAL_H5_HK.apk" download>
+        <span data-i18n="dlm.apk">下载 APK 安装包</span><span class="arr" aria-hidden="true">↓</span>
+      </a>
+    </div>
+    <p class="dlm-note" data-i18n="dlm.note">微信等内置浏览器可能无法下载，请点右上角「···」选择「在浏览器打开」。</p>
+  </div>
+</dialog>
+
+<script src="/aigeneration/i18n.js?v=20261214p"></script>
+<script src="/aigeneration/app.js?v=20261214p"></script>
+<script src="/aigeneration/track.js?v=20261214p" defer></script>
 </body>
 </html>

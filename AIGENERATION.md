@@ -1,7 +1,66 @@
 # /aigeneration — 活动落地页 + 匿名行为监控
 
+> 完整交接（当前线上/本地版本、部署步骤、已知问题）见 `AIGENERATION-HANDOFF-20261214.md`。
+
 线上页面：**https://www.neuralfin.ai/aigeneration**
 看板：**https://nbti.neuralfin.ai/dashboard → 左侧「站点 → AI Generation」**
+
+---
+
+## 0. 页面结构（2026-12-14）
+
+右侧是五个产品模块，官方 logo 作为第一识别物：NeuralFin 独占一张横卡，
+其余四个按 2×2 排列。每张产品卡把 logo 放在左侧品牌栏，标题、说明和监管标签排在右侧；
+900–1120px 窄桌面把 logo 移到卡片顶部，避免文案被挤成省略号。点击展开详情；
+手机上五张卡纵向排列，详情页内部可滚动。短屏桌面（高度 ≤780px）会收紧详情页，
+781–960px 适度缩小字号与间距；仍然放不下时只有详情页内部滚动，CTA 和广告不会被裁掉。
+
+左侧 Hero 只保留一行主标语「新世代AI券商」和「下载NeuralFin」按钮，
+不再有眉标、总述和设备提示；下载按钮本身按设备分流，不把用户送到 `/download`。
+
+| # | 模块 | 卡片标识 | 展开后 CTA |
+|---|---|---|---|
+| 01 | NeuralFin | NeuralFin mark + wordmark | 下载分流（App Store / Google Play / APK） |
+| 02 | DL Securities | `logo-dls.png` | `dl-holdings.com/en/our-services-dls` |
+| 03 | ARTi | `logo-arti.png` | `neuralfin.ai/arti` |
+| 04 | DL Family Office | `logo-fo.png` | `dl-holdings.com/en/our-services-dlfo` |
+| 05 | DL Digital Finance | `logo-df.png` | `dl-holdings.com/en/our-services-dldf` |
+
+页面左上角是 **DL Securities 集团版完整 lockup**（含「德林控股集團企業（股票代碼：1709.HK）」），
+取代原来的 NeuralFin 标识；右上角不再重复放同一个 lockup。
+语言切换仍在页脚，导航栏不放下载按钮；下载入口保留在 Hero 与 NeuralFin 详情页。
+
+五个详情页都放入了对应的线下广告素材，并把广告主文案做成 `CAMPAIGN` 条：
+
+| 模块 | 广告图 | 页面文案 |
+|---|---|---|
+| NeuralFin | `ads/ad-neuralfin.jpg` | 全球投资视野，汇聚于此 |
+| DL Securities | `ads/ad-securities.jpg` | 三档现金奖赏 · 入金最高送 HK$2,288 |
+| ARTi | `ads/ad-arti.jpg` | AI 投研 · 先睇 ARTi |
+| DL Family Office | `ads/ad-family.jpg` | AI 财富管理 · 多元配置，洞察全局 |
+| DL Digital Finance | `ads/ad-digital.jpg` | AI 数字资产 · 探索数字资产新视野 |
+
+广告源文件是上下翻转的，`assets/ads/` 里已用垂直翻转校正；页面直接用校正后的文件。
+每个详情页的广告上方有一行「产品 logo + CAMPAIGN」，五个板块用同一套视觉结构；
+ARTi 详情页不再放对话面板和底部广告条，改为三条研究能力 + 整张广告图。
+NeuralFin 卡片右侧用的是广告海报的局部裁切（手机屏幕 + 金色丝带），不是整张海报，
+避免把海报文字裁成半截。
+DL Digital Finance 的借记卡视觉仍是 CSS 绘制（芯片、闪付、`DEBIT`），不含品牌 logo；
+广告图本身带有德林证券集团标识，这是集团投放素材，内部 review 阶段先保留。
+
+配色：广告底色约 `#090607`，站点 `--bg` 是 `#080706`；广告金色高光落在
+`#b8934f → #f4e2bd` 区间，站点 `--gold: #e0bf7a`、渐变用同一组色，属于同一套黑金体系，
+没有单独改色号。
+
+下载按钮（Hero、NeuralFin 详情）按设备分流，页面里已经没有任何 `/download` 链接：
+
+- iPhone / iPad → 直接跳 `https://apps.apple.com/app/id6751037382`
+- Android → 弹窗二选一：Google Play（`com.dlzq.rongmai`）或 APK
+  （`global-assets.neuralfin.dl-holdings.cn/prod/app/Neuralfin-OFFICIAL_H5_HK.apk`）
+- 桌面 / 其他 → 同一个弹窗，显示 App Store、Google Play、APK 三个入口，
+  不会跳到 `/download`
+
+弹窗里带微信等内置浏览器的提示：APK 下不动时，点右上角「···」→ 在浏览器打开。
 
 ---
 
@@ -114,6 +173,8 @@ curl -s "https://nbti.neuralfin.ai/api/stats?mode=aig&from=2026-12-01&to=2026-12
 
 ```
 public/aigeneration/            落地页 + 图片素材
+public/aigeneration/assets/brand/  五个产品的深色版官方 logo
+public/aigeneration/assets/ads/    线下广告素材（已校正翻转）
 public/aigeneration/track.js    匿名埋点（cookieless，DNT 短路）
 app/api/track/route.ts          埋点写入入口（nfaig_* 与 nf2027_* 共用）
 lib/campaign/events.ts          nfaig_* 事件白名单

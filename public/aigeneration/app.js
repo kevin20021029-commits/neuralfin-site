@@ -1,17 +1,14 @@
-/* NeuralFin 2027 · one-screen edition */
+/* NeuralFin /aigeneration — Interactive Controller (v20261214p) */
 (function () {
   "use strict";
 
   var I18N = window.NF_I18N || {};
   var LANG_KEY = "nf-campaign-lang";
 
-  var CONFIG = {
-    upgradeAt: "2026-12-07T00:00:00+08:00",
-  };
-
-  var ROOMS = ["arti", "play", "up"];
+  var ROOMS = ["neuralfin", "securities", "arti", "family", "digital"];
   var root = document.documentElement;
   var app = document.getElementById("app");
+  var navClose = document.getElementById("navClose");
   var rooms = {};
   var tiles = {};
   var railBtns = {};
@@ -50,34 +47,6 @@
     return "zh-Hans";
   }
 
-  function t(key) {
-    var dict = I18N[currentLang] || I18N["zh-Hans"];
-    return dict && dict.s[key] != null ? dict.s[key] : "";
-  }
-
-  /* The slogan must read as exactly two lines: pick the largest size that fits. */
-  function fitHero() {
-    var title = document.querySelector(".hero-title");
-    if (!title || !title.offsetParent) return;
-    var hero = title.parentElement;
-    var avail = hero ? hero.clientWidth : 0;
-    if (!avail) return;
-    var lines = title.querySelectorAll(".hl > span");
-    if (!lines.length) return;
-
-    for (var pass = 0; pass < 4; pass++) {
-      var widest = 0;
-      for (var i = 0; i < lines.length; i++) {
-        widest = Math.max(widest, lines[i].getBoundingClientRect().width);
-      }
-      if (!widest) return;
-      var fs = parseFloat(getComputedStyle(title).fontSize);
-      var next = Math.min(76, Math.max(14, (fs * avail * 0.99) / widest));
-      if (Math.abs(next - fs) < 0.5) break;
-      title.style.fontSize = next.toFixed(1) + "px";
-    }
-  }
-
   function applyLang(lang) {
     if (!I18N[lang]) lang = "zh-Hans";
     currentLang = lang;
@@ -99,18 +68,13 @@
       if (v != null) el.textContent = v;
     });
 
-    document.querySelectorAll("[data-i18n-ph]").forEach(function (el) {
-      var v = dict.s[el.getAttribute("data-i18n-ph")];
-      if (v != null) el.setAttribute("placeholder", v);
-    });
-
     document.querySelectorAll(".langs button").forEach(function (btn) {
       var on = btn.getAttribute("data-lang") === lang;
       btn.classList.toggle("is-on", on);
       btn.setAttribute("aria-pressed", on ? "true" : "false");
     });
 
-    document.querySelectorAll("[data-close], #navClose, #discClose").forEach(function (btn) {
+    document.querySelectorAll("#discClose, #dlmClose").forEach(function (btn) {
       btn.setAttribute("aria-label", dict.s["a11y.close"] || "Close");
     });
 
@@ -118,31 +82,7 @@
       localStorage.setItem(LANG_KEY, lang);
     } catch (e) {}
 
-    fitHero();
-  }
-
-  /* ---------------------------------------------------------- countdown */
-
-  var target = new Date(CONFIG.upgradeAt).getTime();
-
-  function pad(n) {
-    return n < 10 ? "0" + n : String(n);
-  }
-
-  function tickCountdown() {
-    var left = Math.max(0, target - Date.now());
-    var total = Math.floor(left / 1000);
-    var values = {
-      d: pad(Math.floor(total / 86400)),
-      h: pad(Math.floor((total % 86400) / 3600)),
-      m: pad(Math.floor((total % 3600) / 60)),
-      s: pad(total % 60),
-    };
-    Object.keys(values).forEach(function (unit) {
-      document.querySelectorAll('[data-cd="' + unit + '"]').forEach(function (el) {
-        el.textContent = values[unit];
-      });
-    });
+    scheduleRoomFit(60);
   }
 
   /* ------------------------------------------------------------- rooms */
@@ -161,6 +101,21 @@
     room.style.transition = "";
     room.style.transform = "";
     room.style.opacity = "";
+  }
+
+  var fitTimer = 0;
+
+  function syncRoomFit() {
+    var room = rooms[active];
+    if (!room) return;
+    room.classList.remove("is-scroll");
+    if (window.innerWidth < 900) return;
+    if (room.scrollHeight > room.clientHeight + 2) room.classList.add("is-scroll");
+  }
+
+  function scheduleRoomFit(delay) {
+    window.clearTimeout(fitTimer);
+    fitTimer = window.setTimeout(syncRoomFit, delay || 0);
   }
 
   function killAnims(el) {
@@ -187,7 +142,6 @@
       savedRect = tiles[key] ? tiles[key].getBoundingClientRect() : null;
       if (tiles[key]) tiles[key].style.transform = "";
       app.classList.add("is-open");
-      var navClose = document.getElementById("navClose");
       if (navClose) navClose.hidden = false;
     }
 
@@ -204,13 +158,13 @@
       if (tiles[k]) tiles[k].setAttribute("aria-expanded", k === key ? "true" : "false");
     });
 
-    if (firstOpen) {
-      try {
-        history.replaceState(null, "", "#" + key);
-      } catch (e) {}
-    }
+    try {
+      history.replaceState(null, "", "#" + key);
+    } catch (e) {}
 
     var room = rooms[key];
+    room.scrollTop = 0;
+    scheduleRoomFit(80);
     var animate = opts.animate !== false && !reduceMotion && savedRect && firstOpen && savedRect.width > 0;
 
     if (animate && room.animate) {
@@ -225,7 +179,7 @@
             { transform: "translate(" + dx + "px," + dy + "px) scale(" + sx + "," + sy + ")", opacity: 0 },
             { transform: "none", opacity: 1 }
           ],
-          { duration: 520, easing: "cubic-bezier(.2,.9,.24,1)", fill: "both" }
+          { duration: 480, easing: "cubic-bezier(.2,.9,.24,1)", fill: "both" }
         );
         window.clearTimeout(openResetTimer);
         openResetTimer = window.setTimeout(function () {
@@ -233,7 +187,7 @@
             flip.cancel();
           } catch (e) {}
           resetInline(room);
-        }, 540);
+        }, 500);
       }
     }
 
@@ -257,7 +211,6 @@
           resetInline(rooms[k]);
         }
       });
-      var navClose = document.getElementById("navClose");
       if (navClose) navClose.hidden = true;
       active = null;
       ROOMS.forEach(function (k) {
@@ -282,16 +235,16 @@
         room.animate(
           [
             { opacity: 1, transform: "none" },
-            { opacity: 0, transform: "scale(.96) translateY(6px)" }
+            { opacity: 0, transform: "scale(.97) translateY(6px)" }
           ],
-          { duration: 240, easing: "ease", fill: "forwards" }
+          { duration: 220, easing: "ease", fill: "forwards" }
         );
       } catch (e) {}
       closeTimer = window.setTimeout(function () {
         if (seq !== closeSeq) return;
         finish();
         killAnims(room);
-      }, 250);
+      }, 230);
     } else {
       finish();
       if (room) killAnims(room);
@@ -299,14 +252,8 @@
   }
 
   function switchRoom(key) {
-    if (key === active) {
-      closeRoom();
-      return;
-    }
+    if (key === active) return;
     openRoom(key, { animate: false });
-    try {
-      history.replaceState(null, "", "#" + key);
-    } catch (e) {}
   }
 
   /* ------------------------------------------------------------- wiring */
@@ -318,17 +265,20 @@
     });
   });
 
+  document.querySelectorAll("[data-open-room]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var target = btn.getAttribute("data-open-room");
+      if (target) openRoom(target);
+    });
+  });
+
   Object.keys(railBtns).forEach(function (key) {
     railBtns[key].addEventListener("click", function () {
       switchRoom(key);
     });
   });
 
-  document.querySelectorAll("[data-close]").forEach(function (btn) {
-    btn.addEventListener("click", closeRoom);
-  });
-  var navCloseBtn = document.getElementById("navClose");
-  if (navCloseBtn) navCloseBtn.addEventListener("click", closeRoom);
+  if (navClose) navClose.addEventListener("click", closeRoom);
 
   document.querySelectorAll(".langs button").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -336,41 +286,114 @@
     });
   });
 
+  /* Room 05: Visual switcher between campaign poster and brushed metal debit card */
+  var dfStage = document.querySelector(".df-stage");
+  if (dfStage) {
+    var dfTabs = dfStage.querySelectorAll("[data-df-tab]");
+    dfTabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var mode = tab.getAttribute("data-df-tab");
+        dfStage.setAttribute("data-df-view", mode);
+        dfTabs.forEach(function (t) {
+          var on = t === tab;
+          t.classList.toggle("is-on", on);
+          t.setAttribute("aria-selected", on ? "true" : "false");
+        });
+      });
+    });
+  }
+
+  /* Keyboard navigation: Esc closes room, Left/Right switches stations */
   window.addEventListener("keydown", function (e) {
+    if ((dlm && dlm.open) || (disc && disc.open)) return;
+    if (!app.classList.contains("is-open")) return;
+
     if (e.key === "Escape") {
-      if (!disc.hidden) {
-        closeDisc();
-      } else if (app.classList.contains("is-open")) {
-        closeRoom();
-      }
+      closeRoom();
+    } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      var idx = ROOMS.indexOf(active);
+      if (idx === -1) return;
+      var delta = e.key === "ArrowRight" ? 1 : -1;
+      var next = ROOMS[(idx + delta + ROOMS.length) % ROOMS.length];
+      switchRoom(next);
     }
   });
 
-  /* --------------------------------------------------------- disclaimer */
+  /* --------------------------------------------------- native <dialog> */
 
   var disc = document.getElementById("disc");
   var discBtn = document.getElementById("discBtn");
-  var discClose = document.getElementById("discClose");
-  var lastModalFocus = null;
+  var dlm = document.getElementById("dlm");
+  var dlmIos = document.getElementById("dlmIos");
+  var DL_IOS = "https://apps.apple.com/app/id6751037382";
 
-  function openDisc() {
-    lastModalFocus = document.activeElement;
-    disc.hidden = false;
-    if (discClose) discClose.focus();
-  }
-
-  function closeDisc() {
-    disc.hidden = true;
-    if (lastModalFocus && lastModalFocus.focus) lastModalFocus.focus();
-  }
-
-  if (discBtn) discBtn.addEventListener("click", openDisc);
-  if (discClose) discClose.addEventListener("click", closeDisc);
-  if (disc) {
-    disc.addEventListener("click", function (e) {
-      if (e.target === disc) closeDisc();
+  /* Fallback for browsers without native closedby="any" (e.g. Safari) */
+  if (typeof HTMLDialogElement !== "undefined" && !("closedBy" in HTMLDialogElement.prototype)) {
+    var isOutside = function (e, dialog) {
+      var r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    document.querySelectorAll('dialog[closedby="any"]').forEach(function (dialog) {
+      var pressedOutside = false;
+      dialog.addEventListener("pointerdown", function (e) {
+        pressedOutside = isOutside(e, dialog);
+      });
+      dialog.addEventListener("pointerup", function (e) {
+        if (pressedOutside && isOutside(e, dialog)) dialog.close();
+      });
     });
   }
+
+  if (discBtn && disc) {
+    discBtn.addEventListener("click", function () {
+      if (typeof disc.showModal === "function") disc.showModal();
+    });
+    disc.addEventListener("close", function () {
+      disc.returnValue = "";
+    });
+  }
+
+  function isIOS() {
+    if (/iPad|iPhone|iPod/.test(navigator.userAgent)) return true;
+    return navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+  }
+
+  function isAndroid() {
+    return /Android/i.test(navigator.userAgent);
+  }
+
+  function openDlm() {
+    if (!dlm || typeof dlm.showModal !== "function") return;
+    if (dlmIos) dlmIos.hidden = isAndroid();
+    dlm.showModal();
+  }
+
+  document.querySelectorAll("[data-download]").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (isIOS()) {
+        window.location.href = DL_IOS;
+        return;
+      }
+      openDlm();
+    });
+  });
+
+  if (dlm) {
+    dlm.addEventListener("close", function () {
+      dlm.returnValue = "";
+    });
+  }
+
+  ["dlmIos", "dlmPlay", "dlmApk"].forEach(function (id) {
+    var link = document.getElementById(id);
+    if (!link) return;
+    link.addEventListener("click", function () {
+      window.setTimeout(function () {
+        if (dlm && dlm.open) dlm.close();
+      }, 300);
+    });
+  });
 
   /* ------------------------------------------------------------ effects */
 
@@ -387,12 +410,12 @@
       return {
         x: Math.random() * w,
         y: anywhere ? Math.random() * h : h + 12,
-        r: 0.5 + Math.random() * 1.5,
-        vy: -(0.07 + Math.random() * 0.3),
-        vx: (Math.random() - 0.5) * 0.1,
-        a: 0.1 + Math.random() * 0.38,
+        r: 0.5 + Math.random() * 1.15,
+        vy: -(0.05 + Math.random() * 0.2),
+        vx: (Math.random() - 0.5) * 0.08,
+        a: 0.08 + Math.random() * 0.28,
         tw: Math.random() * Math.PI * 2,
-        ts: 0.004 + Math.random() * 0.012,
+        ts: 0.004 + Math.random() * 0.009
       };
     }
 
@@ -404,7 +427,7 @@
       canvas.style.width = w + "px";
       canvas.style.height = h + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var count = Math.round(Math.min(52, Math.max(20, (w * h) / 28000)));
+      var count = Math.round(Math.min(34, Math.max(14, (w * h) / 48000)));
       dots = [];
       for (var i = 0; i < count; i++) dots.push(spawn(true));
     }
@@ -422,7 +445,7 @@
           continue;
         }
         ctx.globalAlpha = d.a * (0.5 + 0.5 * Math.sin(d.tw));
-        ctx.fillStyle = "#e0bf7a";
+        ctx.fillStyle = "#e4c586";
         ctx.beginPath();
         ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
         ctx.fill();
@@ -463,7 +486,7 @@
     } catch (e) {}
     if (!fine) return;
 
-    var max = 3.2;
+    var max = 2.4;
     document.querySelectorAll(".card").forEach(function (card) {
       card.addEventListener("pointermove", function (e) {
         if (app.classList.contains("is-open")) return;
@@ -476,7 +499,7 @@
         var ry = (px - 0.5) * 2 * max;
         var rx = (py - 0.5) * -2 * max;
         card.style.transform =
-          "perspective(900px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)";
+          "perspective(960px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)";
       });
       card.addEventListener("pointerleave", function () {
         card.style.transform = "";
@@ -490,14 +513,6 @@
   /* -------------------------------------------------------------- boot */
 
   applyLang(detectLang());
-  window.requestAnimationFrame(fitHero);
-  window.addEventListener("load", fitHero);
-  if (document.fonts) {
-    document.fonts.ready.then(fitHero);
-    if (document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", fitHero);
-  }
-  tickCountdown();
-  window.setInterval(tickCountdown, 1000);
 
   var hash = (location.hash || "").replace("#", "");
   if (ROOMS.indexOf(hash) !== -1) {
@@ -506,12 +521,11 @@
     }, 30);
   }
 
-  // Recalculate rail visibility on rotation without leaving a stale transform.
   window.addEventListener("resize", function () {
-    fitHero();
     ROOMS.forEach(function (k) {
       if (rooms[k] && !rooms[k].classList.contains("is-open")) resetInline(rooms[k]);
     });
+    scheduleRoomFit(120);
   });
 
   window.addEventListener("hashchange", function () {
