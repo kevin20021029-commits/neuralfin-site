@@ -1,0 +1,1655 @@
+<!doctype html>
+<html lang="zh-Hans" data-lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>NeuralFin 代码化视觉分层策略演示</title>
+  <meta name="theme-color" content="#0b0906" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0906;
+      --surface: #16120c;
+      --surface-2: #1e1810;
+      --ink: #f7f3ea;
+      --ink-2: #c5bcac;
+      --ink-3: #8f8676;
+      --gold: #e4c586;
+      --gold-hi: #f8e8c8;
+      --gold-lo: #a98646;
+      --line: rgba(228, 197, 134, 0.18);
+      --line-hi: rgba(228, 197, 134, 0.48);
+      --green: #6ee7b7;
+      --amber: #fbbf24;
+      --rose: #fda4af;
+      --serif: "Cormorant Garamond", "Noto Serif SC", "Noto Serif TC", Georgia, serif;
+      --sans: "Inter", "Noto Sans SC", "Noto Sans TC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    body {
+      background:
+        radial-gradient(108% 78% at 86% -6%, rgba(228, 197, 134, 0.22), rgba(186, 146, 74, 0.06) 35%, transparent 62%),
+        radial-gradient(90% 72% at -8% 106%, rgba(214, 173, 98, 0.16), rgba(154, 118, 56, 0.04) 38%, transparent 64%),
+        radial-gradient(60% 50% at 50% 42%, rgba(228, 197, 134, 0.06), transparent 72%),
+        linear-gradient(155deg, #141009 0%, #0c0a07 52%, #090705 100%);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: radial-gradient(rgba(228, 197, 134, 0.12) 0.7px, transparent 0.7px);
+      background-size: 26px 26px;
+      opacity: 0.38;
+      -webkit-mask-image: radial-gradient(120% 90% at 55% 40%, #000 18%, transparent 86%);
+      mask-image: radial-gradient(120% 90% at 55% 40%, #000 18%, transparent 86%);
+    }
+    button { font-family: inherit; color: inherit; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    .dust { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.72; }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px clamp(16px, 3.6vw, 40px) 48px;
+    }
+
+    /* Top Header */
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark { width: 32px; height: 32px; flex: none; }
+    .brand-text h1 {
+      margin: 0;
+      font: 500 clamp(1.1rem, 0.95rem + 0.7vw, 1.45rem)/1.2 var(--serif);
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+    .brand-text p {
+      margin: 2px 0 0;
+      font: 400 0.76rem/1.3 var(--sans);
+      color: var(--ink-3);
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(228, 197, 134, 0.07);
+      color: var(--gold-hi);
+      font: 500 0.76rem/1 var(--sans);
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .pill-link:hover { background: rgba(228, 197, 134, 0.16); border-color: var(--line-hi); }
+
+    .langs {
+      display: inline-flex;
+      padding: 3px;
+      gap: 2px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(20, 16, 10, 0.7);
+    }
+    .langs button {
+      border: 0;
+      background: transparent;
+      min-width: 30px;
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 999px;
+      font: 500 0.72rem/1 var(--sans);
+      color: var(--ink-3);
+      transition: all 0.2s;
+    }
+    .langs button.is-on {
+      background: var(--gold);
+      color: #0b0906;
+      font-weight: 600;
+    }
+
+    /* Station Switcher */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0 18px;
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(24, 20, 13, 0.72);
+      color: var(--ink-2);
+      font: 500 0.82rem/1 var(--sans);
+      transition: all 0.22s ease;
+    }
+    .tab-btn b {
+      font: 500 0.72rem/1 var(--mono);
+      color: var(--gold-lo);
+    }
+    .tab-btn .chip-tag {
+      font: 500 0.64rem/1 var(--sans);
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(228, 197, 134, 0.1);
+      color: var(--gold);
+    }
+    .tab-btn:hover { border-color: var(--line-hi); color: var(--ink); }
+    .tab-btn.is-on {
+      background: linear-gradient(180deg, rgba(228, 197, 134, 0.22), rgba(228, 197, 134, 0.1));
+      border-color: var(--gold);
+      color: var(--gold-hi);
+      box-shadow: 0 8px 24px -14px rgba(228, 197, 134, 0.6);
+    }
+    .tab-btn.is-on b { color: var(--gold-hi); }
+
+    /* Main Showcase Layout */
+    .showcase {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+    @media (min-width: 960px) {
+      .showcase {
+        grid-template-columns: minmax(0, 1.38fr) minmax(280px, 0.62fr);
+        align-items: start;
+      }
+    }
+
+    /* 3:2 Interactive Visual Canvas */
+    .canvas-shell {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(228, 197, 134, 0.34);
+      background:
+        radial-gradient(80% 90% at 80% 10%, rgba(228, 197, 134, 0.16), transparent 62%),
+        linear-gradient(145deg, #1a150d 0%, #0d0b08 58%, #090806 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(248, 232, 200, 0.16),
+        0 28px 70px -28px rgba(0, 0, 0, 0.92),
+        0 14px 40px -24px rgba(228, 197, 134, 0.28);
+    }
+    @media (max-width: 680px) {
+      .canvas-shell { aspect-ratio: auto; min-height: 460px; }
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      display: none;
+      padding: clamp(18px, 3%, 30px);
+      overflow: hidden;
+    }
+    .scene.is-on { display: flex; flex-direction: column; }
+    @media (max-width: 680px) {
+      .scene { position: relative; inset: auto; }
+    }
+
+    /* Right Inspector Panel */
+    .inspector {
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(95% 110% at 100% 0%, rgba(228, 197, 134, 0.1), transparent 60%),
+        linear-gradient(180deg, rgba(28, 23, 16, 0.88), rgba(15, 12, 8, 0.94));
+      padding: 20px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .insp-badge {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(228, 197, 134, 0.35);
+      background: rgba(228, 197, 134, 0.12);
+      color: var(--gold-hi);
+      font: 600 0.72rem/1 var(--sans);
+    }
+    .insp-title {
+      margin: 0;
+      font: 500 1.38rem/1.25 var(--serif);
+      color: var(--ink);
+    }
+    .insp-desc {
+      margin: 0;
+      font: 400 0.85rem/1.65 var(--sans);
+      color: var(--ink-2);
+    }
+    .insp-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .metric {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(228, 197, 134, 0.14);
+      background: rgba(228, 197, 134, 0.045);
+    }
+    .metric b {
+      display: block;
+      font: 600 0.94rem/1.2 var(--mono);
+      color: var(--gold-hi);
+    }
+    .metric span {
+      display: block;
+      margin-top: 3px;
+      font: 400 0.7rem/1.25 var(--sans);
+      color: var(--ink-3);
+    }
+    .insp-tips {
+      margin: 0;
+      padding: 12px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font: 400 0.78rem/1.5 var(--sans);
+      color: var(--ink-2);
+    }
+    .insp-tips li::before {
+      content: "✦ ";
+      color: var(--gold);
+    }
+
+    /* Mode toggle for hybrid scenes 04 & 05 */
+    .mode-switch {
+      display: inline-flex;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid rgba(228, 197, 134, 0.3);
+      background: rgba(12, 10, 7, 0.76);
+      backdrop-filter: blur(10px);
+    }
+    .mode-switch button {
+      border: 0;
+      background: transparent;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font: 500 0.68rem/1 var(--sans);
+      color: var(--ink-2);
+      transition: all 0.2s;
+    }
+    .mode-switch button.is-on {
+      background: var(--gold);
+      color: #0b0906;
+      font-weight: 600;
+    }
+
+    /* ==================== SCENE 01: NEURALFIN APP UI ==================== */
+    .s1-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 20px;
+      align-items: center;
+      min-height: 0;
+    }
+    @media (max-width: 680px) { .s1-grid { grid-template-columns: 1fr; } }
+
+    .s1-left {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 2;
+    }
+    .scene-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font: 600 0.76rem/1 var(--mono);
+      letter-spacing: 0.12em;
+      color: var(--gold);
+    }
+    .scene-h {
+      margin: 0;
+      font: 500 clamp(1.5rem, 1.1rem + 1.5vw, 2.3rem)/1.18 var(--serif);
+      background: linear-gradient(96deg, #d0ac64 0%, #faecd0 45%, #e4c586 80%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .scene-p {
+      margin: 0;
+      font: 400 0.84rem/1.6 var(--sans);
+      color: var(--ink-2);
+    }
+    .market-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .market-pills button {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(228, 197, 134, 0.06);
+      color: var(--ink-2);
+      font: 500 0.74rem/1 var(--sans);
+      transition: all 0.18s;
+    }
+    .market-pills button.is-on {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #0b0906;
+      font-weight: 600;
+    }
+
+    .phone-frame {
+      position: relative;
+      border-radius: 26px;
+      padding: 12px 14px 14px;
+      border: 1.5px solid rgba(228, 197, 134, 0.44);
+      background:
+        radial-gradient(85% 65% at 85% 0%, rgba(228, 197, 134, 0.15), transparent 60%),
+        linear-gradient(175deg, #1b160f 0%, #0e0c08 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 245, 224, 0.28),
+        0 20px 50px -18px rgba(0, 0, 0, 0.9),
+        0 0 0 4px rgba(228, 197, 134, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .phone-notch {
+      width: 64px;
+      height: 10px;
+      margin: 0 auto 2px;
+      border-radius: 999px;
+      background: #070604;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .phone-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ticker-sym { font: 600 0.98rem/1 var(--mono); color: var(--ink); }
+    .ticker-name { font: 400 0.72rem/1 var(--sans); color: var(--ink-3); margin-left: 6px; }
+    .ticker-price { font: 600 1.25rem/1 var(--mono); color: var(--gold-hi); }
+    .ticker-chg {
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: rgba(110, 231, 183, 0.14);
+      color: var(--green);
+      font: 600 0.72rem/1 var(--mono);
+    }
+    .chart-box {
+      height: 92px;
+      border-radius: 12px;
+      border: 1px solid rgba(228, 197, 134, 0.14);
+      background: rgba(8, 7, 5, 0.55);
+      padding: 6px 8px;
+      position: relative;
+      overflow: hidden;
+    }
+    .chart-box svg { width: 100%; height: 100%; display: block; }
+    .comm-card {
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1px solid rgba(228, 197, 134, 0.16);
+      background: rgba(228, 197, 134, 0.055);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .comm-top {
+      display: flex;
+      justify-content: space-between;
+      font: 500 0.68rem/1 var(--sans);
+      color: var(--gold);
+    }
+    .comm-body {
+      font: 400 0.74rem/1.45 var(--sans);
+      color: var(--ink-2);
+    }
+    .phone-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 4px;
+    }
+    .ai-pill {
+      font: 500 0.68rem/1 var(--sans);
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(228, 197, 134, 0.14);
+      border: 1px solid rgba(228, 197, 134, 0.3);
+      color: var(--gold-hi);
+    }
+    .buy-pill {
+      font: 600 0.7rem/1 var(--sans);
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #f2ddb5, #dec082);
+      color: #0b0906;
+    }
+
+    /* ==================== SCENE 02: REWARD TIERS ==================== */
+    .s2-wrap {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 2;
+      gap: 12px;
+    }
+    .s2-ribbon {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.72;
+    }
+    .s2-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      z-index: 2;
+    }
+    .lock-badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(228, 197, 134, 0.35);
+      background: rgba(14, 11, 7, 0.72);
+      backdrop-filter: blur(8px);
+      font: 500 0.72rem/1 var(--sans);
+      color: var(--gold-hi);
+      white-space: nowrap;
+    }
+    .tiers {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+    @media (max-width: 680px) { .tiers { grid-template-columns: 1fr; } }
+
+    .tier {
+      text-align: left;
+      padding: 16px 15px 15px;
+      border-radius: 16px;
+      border: 1px solid rgba(228, 197, 134, 0.24);
+      background: linear-gradient(180deg, rgba(32, 26, 17, 0.86), rgba(14, 11, 8, 0.92));
+      backdrop-filter: blur(10px);
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tier:hover { transform: translateY(-3px); border-color: rgba(228, 197, 134, 0.55); }
+    .tier.is-active {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, rgba(56, 44, 24, 0.92), rgba(20, 15, 9, 0.96));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 245, 224, 0.35),
+        0 18px 40px -16px rgba(228, 197, 134, 0.45);
+      transform: translateY(-4px);
+    }
+    .tier-lv {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font: 500 0.68rem/1 var(--mono);
+      letter-spacing: 0.1em;
+      color: var(--ink-3);
+    }
+    .tier.is-active .tier-lv { color: var(--gold); }
+    .tier-crown {
+      font: 600 0.62rem/1 var(--sans);
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #0b0906;
+    }
+    .tier-dep {
+      font: 400 0.76rem/1.3 var(--sans);
+      color: var(--ink-2);
+    }
+    .tier-dep b { font-family: var(--mono); color: var(--ink); font-weight: 500; }
+    .tier-amt {
+      font: 600 clamp(1.35rem, 1rem + 1.2vw, 1.85rem)/1.05 var(--serif);
+      background: linear-gradient(95deg, #d7b46a, #fff0cf 50%, #e4c586);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-variant-numeric: tabular-nums;
+    }
+    .s2-foot {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(228, 197, 134, 0.22);
+      background: rgba(14, 11, 7, 0.78);
+      font: 400 0.76rem/1.4 var(--sans);
+      color: var(--ink-2);
+    }
+    .s2-foot strong { color: var(--gold-hi); font-weight: 600; }
+
+    /* ==================== SCENE 03: ARTi 9-ANALYST TERMINAL ==================== */
+    .s3-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      min-height: 0;
+    }
+    .s3-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .s3-tickers { display: flex; gap: 6px; flex-wrap: wrap; }
+    .s3-tickers button {
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: rgba(228, 197, 134, 0.05);
+      font: 500 0.72rem/1 var(--mono);
+      color: var(--ink-2);
+      transition: all 0.18s;
+    }
+    .s3-tickers button.is-on {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #0b0906;
+      font-weight: 600;
+    }
+    .s3-consensus {
+      font: 500 0.74rem/1 var(--sans);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(228, 197, 134, 0.34);
+      background: rgba(228, 197, 134, 0.1);
+      color: var(--gold-hi);
+    }
+    .analysts {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      min-height: 0;
+    }
+    @media (max-width: 680px) { .analysts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .agent-card {
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1px solid rgba(228, 197, 134, 0.16);
+      background: rgba(22, 18, 12, 0.8);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      transition: border-color 0.2s, background 0.2s, transform 0.18s;
+    }
+    .agent-card:hover { border-color: rgba(228, 197, 134, 0.44); transform: translateY(-1px); }
+    .agent-card.is-on {
+      border-color: var(--gold);
+      background: rgba(46, 36, 20, 0.88);
+      box-shadow: 0 8px 22px -12px rgba(228, 197, 134, 0.5);
+    }
+    .ag-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .ag-name { font: 600 0.76rem/1.1 var(--sans); color: var(--ink); }
+    .ag-stance {
+      font: 600 0.62rem/1 var(--sans);
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+    .st-bull { background: rgba(110, 231, 183, 0.14); color: var(--green); }
+    .st-neu  { background: rgba(251, 191, 36, 0.14); color: var(--amber); }
+    .st-bear { background: rgba(253, 164, 175, 0.14); color: var(--rose); }
+    .ag-bar {
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .ag-bar i {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #b69049, #f4e1ba);
+    }
+    .ag-mini {
+      font: 400 0.68rem/1.3 var(--sans);
+      color: var(--ink-3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .premise-box {
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(228, 197, 134, 0.3);
+      border-left: 3px solid var(--gold);
+      background: rgba(18, 14, 9, 0.88);
+      font: 400 0.76rem/1.5 var(--sans);
+      color: var(--ink-2);
+    }
+    .premise-box b { color: var(--gold-hi); }
+
+    /* ==================== SCENE 04 & 05: HYBRID 3D + CODE LAYER ==================== */
+    .hybrid-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .hybrid-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 86% center;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      filter: brightness(0.92) contrast(1.06);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 38%, rgba(0,0,0,0.85) 58%, #000 72%, #000 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, transparent 38%, rgba(0,0,0,0.85) 58%, #000 72%, #000 100%);
+    }
+    .scene.is-hybrid .hybrid-photo { opacity: 1; }
+    .hybrid-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(92deg, #100d08 0%, #100d08 42%, rgba(16, 13, 8, 0.72) 54%, rgba(16, 13, 8, 0.14) 72%, transparent 100%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .scene.is-hybrid .hybrid-scrim { opacity: 1; }
+
+    /* Pure CSS/SVG 3D Optical Sculpture (Scene 04) */
+    .pure-3d-fo {
+      position: absolute;
+      inset: 0;
+      transition: opacity 0.4s ease;
+      background:
+        radial-gradient(52% 68% at 74% 52%, rgba(228, 197, 134, 0.28), rgba(164, 124, 52, 0.08) 46%, transparent 72%),
+        linear-gradient(125deg, #120e08 0%, #0b0906 100%);
+    }
+    .scene.is-hybrid .pure-3d-fo { opacity: 0; }
+    .fo-orb {
+      position: absolute;
+      right: 11%;
+      top: 50%;
+      width: clamp(170px, 28%, 240px);
+      aspect-ratio: 1;
+      transform: translateY(-50%);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 34% 30%, #fff4d8 0%, #e4c586 24%, #8d692c 62%, #1d150a 96%);
+      box-shadow:
+        inset -16px -18px 34px rgba(10, 7, 3, 0.78),
+        inset 10px 10px 24px rgba(255, 245, 220, 0.45),
+        0 0 70px rgba(228, 197, 134, 0.35);
+      animation: floatOrb 6s ease-in-out infinite;
+    }
+    .fo-ring {
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      width: clamp(250px, 42%, 340px);
+      aspect-ratio: 1;
+      transform: translateY(-50%) rotateX(70deg) rotateZ(-18deg);
+      border-radius: 50%;
+      border: 1.5px solid rgba(244, 226, 189, 0.45);
+      box-shadow: 0 0 24px rgba(228, 197, 134, 0.24), inset 0 0 20px rgba(228, 197, 134, 0.16);
+    }
+    .fo-ring-2 {
+      width: clamp(210px, 35%, 285px);
+      right: 8.5%;
+      transform: translateY(-50%) rotateX(68deg) rotateZ(24deg);
+      border-color: rgba(228, 197, 134, 0.28);
+    }
+    @keyframes floatOrb {
+      0%, 100% { transform: translateY(-50%); }
+      50% { transform: translateY(-54%); }
+    }
+
+    /* Pure SVG Holographic Globe (Scene 05) */
+    .pure-3d-df {
+      position: absolute;
+      inset: 0;
+      transition: opacity 0.4s ease;
+      background:
+        radial-gradient(56% 72% at 75% 48%, rgba(228, 197, 134, 0.26), rgba(164, 124, 52, 0.08) 48%, transparent 74%),
+        linear-gradient(130deg, #130f09 0%, #090806 100%);
+    }
+    .scene.is-hybrid .pure-3d-df { opacity: 0; }
+    .df-globe-svg {
+      position: absolute;
+      right: 4%;
+      top: 50%;
+      width: clamp(220px, 42%, 340px);
+      height: auto;
+      transform: translateY(-50%);
+      filter: drop-shadow(0 0 28px rgba(228, 197, 134, 0.35));
+    }
+    .spin-slow { transform-origin: 180px 180px; animation: spinSlow 24s linear infinite; }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .hybrid-fg {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .hybrid-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hybrid-content {
+      max-width: 54%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    @media (max-width: 680px) { .hybrid-content { max-width: 100%; } }
+    .pillar-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 4px;
+    }
+    .pillar-btns button {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(228, 197, 134, 0.3);
+      background: rgba(16, 13, 8, 0.72);
+      backdrop-filter: blur(8px);
+      color: var(--ink-2);
+      font: 500 0.74rem/1 var(--sans);
+      transition: all 0.2s;
+    }
+    .pillar-btns button.is-on {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #0b0906;
+      font-weight: 600;
+    }
+    .pillar-detail {
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(228, 197, 134, 0.26);
+      background: rgba(14, 11, 7, 0.8);
+      backdrop-filter: blur(10px);
+      font: 400 0.78rem/1.55 var(--sans);
+      color: var(--ink-2);
+    }
+    .pillar-detail strong { color: var(--gold-hi); display: block; margin-bottom: 2px; }
+    .hybrid-note {
+      font: 400 0.72rem/1.3 var(--sans);
+      color: var(--ink-3);
+    }
+  </style>
+</head>
+<body>
+  <canvas class="dust" id="dust" aria-hidden="true"></canvas>
+
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <!-- Pure vector NeuralFin square mark -->
+        <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true">
+          <defs>
+            <linearGradient id="mG" x1="12%" y1="18%" x2="88%" y2="86%">
+              <stop offset="0%" stop-color="#C8AE68"/>
+              <stop offset="40%" stop-color="#B08D47"/>
+              <stop offset="85%" stop-color="#DBC165"/>
+              <stop offset="100%" stop-color="#E5D18A"/>
+            </linearGradient>
+          </defs>
+          <rect width="512" height="512" rx="114" fill="url(#mG)"/>
+          <path fill="#04242F" d="M78 136 H149.5 V191 H245.5 L362.5 327.5 V136 H434 V376 H362.5 V327.5 H265.5 L149.5 192.5 V376 H78 Z"/>
+        </svg>
+        <div class="brand-text">
+          <h1 data-t="top.title">代码化视觉分层策略 · 交互演示</h1>
+          <p data-t="top.sub">点选右上角「简 / 繁 / EN」可实时见证 5 个画面的文字与数据零图片切换</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <a class="pill-link" href="/aigeneration" data-t="top.back">← 返回正式落地页</a>
+        <div class="langs" role="group" aria-label="Language">
+          <button type="button" data-lang="zh-Hans" class="is-on">简</button>
+          <button type="button" data-lang="zh-Hant">繁</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs" id="sceneTabs" role="tablist">
+      <button class="tab-btn is-on" data-scene="s1"><b>01</b><span data-t="tab.1">NeuralFin</span><span class="chip-tag" data-t="tag.pure">纯代码 UI</span></button>
+      <button class="tab-btn" data-scene="s2"><b>02</b><span data-t="tab.2">德林证券</span><span class="chip-tag" data-t="tag.pure">纯代码 UI</span></button>
+      <button class="tab-btn" data-scene="s3"><b>03</b><span>ARTi</span><span class="chip-tag" data-t="tag.pure">纯代码 UI</span></button>
+      <button class="tab-btn" data-scene="s4"><b>04</b><span data-t="tab.4">德林家族办公室</span><span class="chip-tag" data-t="tag.hybrid">混合方案</span></button>
+      <button class="tab-btn" data-scene="s5"><b>05</b><span data-t="tab.5">德林数字金融</span><span class="chip-tag" data-t="tag.hybrid">混合方案</span></button>
+    </nav>
+
+    <section class="showcase">
+      <div class="canvas-shell">
+
+        <!-- ==================== SCENE 01: NEURALFIN ==================== -->
+        <div class="scene is-on" id="scene-s1">
+          <div class="s1-grid">
+            <div class="s1-left">
+              <div class="scene-brand">NEURALFIN · 01</div>
+              <h2 class="scene-h" data-t="s1.h">全球投资观点，汇聚于此</h2>
+              <p class="scene-p" data-t="s1.p">点击切换 5 大全球市场，曲线、报价与 AI 投资社区观点全部实时渲染，零位图、4K 无限锐利。</p>
+              <div class="market-pills" id="s1Markets">
+                <button type="button" data-mk="us" class="is-on" data-t="mk.us">美股</button>
+                <button type="button" data-mk="hk" data-t="mk.hk">港股</button>
+                <button type="button" data-mk="cn" data-t="mk.cn">A股</button>
+                <button type="button" data-mk="jp" data-t="mk.jp">日股</button>
+                <button type="button" data-mk="crypto" data-t="mk.crypto">加密资产</button>
+              </div>
+            </div>
+
+            <div class="phone-frame">
+              <div class="phone-notch"></div>
+              <div class="phone-head">
+                <div><span class="ticker-sym" id="s1Sym">NVDA</span><span class="ticker-name" id="s1Name">NVIDIA Corp.</span></div>
+                <span class="ticker-chg" id="s1Chg">+3.42%</span>
+              </div>
+              <div class="ticker-price" id="s1Price">$148.62</div>
+              <div class="chart-box">
+                <svg viewBox="0 0 260 80" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="cFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#e4c586" stop-opacity="0.38"/>
+                      <stop offset="100%" stop-color="#e4c586" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <path id="s1Area" fill="url(#cFill)" d="M0 62 L38 56 L78 58 L118 42 L156 46 L196 26 L230 22 L260 12 L260 80 L0 80 Z"/>
+                  <path id="s1Line" fill="none" stroke="#f4e0b8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M0 62 L38 56 L78 58 L118 42 L156 46 L196 26 L230 22 L260 12"/>
+                </svg>
+              </div>
+              <div class="comm-card">
+                <div class="comm-top">
+                  <span data-t="s1.commTag">✦ AI 投资社区 · 热议观点</span>
+                  <span id="s1CommMeta">94% 共识</span>
+                </div>
+                <div class="comm-body" id="s1CommBody">数据中心资本开支周期仍在扩张，关注下季毛利率指引与估值分位。</div>
+              </div>
+              <div class="phone-bar">
+                <span class="ai-pill" data-t="s1.aiBtn">✦ ARTi 一键研报</span>
+                <span class="buy-pill" data-t="s1.tradeBtn">极速下单 →</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SCENE 02: DL SECURITIES ==================== -->
+        <div class="scene" id="scene-s2">
+          <svg class="s2-ribbon" viewBox="0 0 900 600" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="ribG" x1="0%" y1="0%" x2="100%" y2="80%">
+                <stop offset="0%" stop-color="#9e7a3a" stop-opacity="0.1"/>
+                <stop offset="35%" stop-color="#f2ddb4" stop-opacity="0.5"/>
+                <stop offset="70%" stop-color="#c9a255" stop-opacity="0.32"/>
+                <stop offset="100%" stop-color="#f8e8c8" stop-opacity="0.12"/>
+              </linearGradient>
+            </defs>
+            <path d="M-40 430 C 180 280, 320 510, 560 310 C 720 175, 810 220, 940 90" fill="none" stroke="url(#ribG)" stroke-width="56" stroke-linecap="round"/>
+            <path d="M-30 480 C 210 340, 360 540, 610 345 C 760 225, 840 250, 950 155" fill="none" stroke="url(#ribG)" stroke-width="18" stroke-linecap="round" opacity="0.65"/>
+          </svg>
+
+          <div class="s2-wrap">
+            <div class="s2-head">
+              <div>
+                <div class="scene-brand">DL SECURITIES · 02</div>
+                <h2 class="scene-h" style="margin-top:6px" data-t="s2.h">三档现金奖赏</h2>
+              </div>
+              <div class="lock-badge" data-t="s2.lock">锁定期：2 个月 · 限前 1,000 名</div>
+            </div>
+
+            <div class="tiers" id="s2Tiers">
+              <button type="button" class="tier" data-tier="0">
+                <span class="tier-lv"><span>TIER 01</span></span>
+                <span class="tier-dep"><span data-t="s2.dep">入金</span> <b>HK$10,000</b></span>
+                <span class="tier-amt">HK$888</span>
+              </button>
+              <button type="button" class="tier" data-tier="1">
+                <span class="tier-lv"><span>TIER 02</span></span>
+                <span class="tier-dep"><span data-t="s2.dep">入金</span> <b>HK$50,000</b></span>
+                <span class="tier-amt">HK$1,588</span>
+              </button>
+              <button type="button" class="tier is-active" data-tier="2">
+                <span class="tier-lv"><span>TIER 03</span><span class="tier-crown" data-t="s2.top">最高赏</span></span>
+                <span class="tier-dep"><span data-t="s2.dep">入金</span> <b>HK$100,000</b></span>
+                <span class="tier-amt">HK$2,288</span>
+              </button>
+            </div>
+
+            <div class="s2-foot">
+              <span id="s2Detail"><strong>已选 Tier 03：</strong>净入金达 HK$100,000 并维持 2 个月，即享最高 HK$2,288 现金奖赏。</span>
+              <span style="color:var(--gold);font-family:var(--mono);font-size:0.7rem" data-t="s2.hint">点击切换档位</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SCENE 03: ARTi 9-ANALYST ==================== -->
+        <div class="scene" id="scene-s3">
+          <div class="s3-wrap">
+            <div class="s3-top">
+              <div>
+                <div class="scene-brand">ARTi RESEARCH ENGINE · 03</div>
+                <div class="s3-tickers" id="s3Tickers" style="margin-top:8px">
+                  <button type="button" data-tk="NVDA" class="is-on">NVDA</button>
+                  <button type="button" data-tk="0700.HK">0700.HK</button>
+                  <button type="button" data-tk="AAPL">AAPL</button>
+                  <button type="button" data-tk="BTC">BTC</button>
+                </div>
+              </div>
+              <div class="s3-consensus" id="s3Consensus">7/9 看多 · 2 位存在分歧</div>
+            </div>
+
+            <div class="analysts" id="s3Grid"></div>
+
+            <div class="premise-box" id="s3Premise"></div>
+          </div>
+        </div>
+
+        <!-- ==================== SCENE 04: FAMILY OFFICE (HYBRID) ==================== -->
+        <div class="scene is-hybrid" id="scene-s4">
+          <div class="hybrid-bg">
+            <div class="pure-3d-fo">
+              <div class="fo-ring"></div>
+              <div class="fo-ring fo-ring-2"></div>
+              <div class="fo-orb"></div>
+            </div>
+            <img class="hybrid-photo" src="/aigeneration/assets/ads/ad-family.jpg" alt="" />
+            <div class="hybrid-scrim"></div>
+          </div>
+
+          <div class="hybrid-fg">
+            <div class="hybrid-top">
+              <div class="scene-brand">DL FAMILY OFFICE · 04</div>
+              <div class="mode-switch" data-target="scene-s4">
+                <button type="button" data-mode="hybrid" class="is-on" data-t="mode.hybrid">混合方案（推荐）</button>
+                <button type="button" data-mode="pure" data-t="mode.pure">纯代码光影</button>
+              </div>
+            </div>
+
+            <div class="hybrid-content">
+              <h2 class="scene-h" data-t="s4.h">AI 财富管理</h2>
+              <p class="scene-p" data-t="s4.p">多元配置，洞察全局。3D 氛围底图提供电影级金属光泽，上方三语排版与交互卡片 100% 由代码实时叠加。</p>
+              <div class="pillar-btns" id="s4Pillars">
+                <button type="button" data-p="0" class="is-on" data-t="s4.b0">资产配置</button>
+                <button type="button" data-p="1" data-t="s4.b1">投资组合</button>
+                <button type="button" data-p="2" data-t="s4.b2">风险管理</button>
+              </div>
+              <div class="pillar-detail" id="s4Detail"></div>
+            </div>
+
+            <div class="hybrid-note" data-t="s4.note">点右上角按钮，实时对比「3D 氛围底图 + 代码三语层」与「纯代码 CSS 光学雕塑」</div>
+          </div>
+        </div>
+
+        <!-- ==================== SCENE 05: DIGITAL FINANCE (HYBRID) ==================== -->
+        <div class="scene is-hybrid" id="scene-s5">
+          <div class="hybrid-bg">
+            <div class="pure-3d-df">
+              <svg class="df-globe-svg" viewBox="0 0 360 360" aria-hidden="true">
+                <defs>
+                  <radialGradient id="gGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#f6e4bc" stop-opacity="0.34"/>
+                    <stop offset="65%" stop-color="#c9a050" stop-opacity="0.1"/>
+                    <stop offset="100%" stop-color="#c9a050" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <circle cx="180" cy="180" r="165" fill="url(#gGlow)"/>
+                <g class="spin-slow" fill="none" stroke="#e4c586" stroke-width="1">
+                  <circle cx="180" cy="180" r="118" stroke-opacity="0.6"/>
+                  <ellipse cx="180" cy="180" rx="118" ry="42" stroke-opacity="0.38"/>
+                  <ellipse cx="180" cy="180" rx="118" ry="82" stroke-opacity="0.28"/>
+                  <ellipse cx="180" cy="180" rx="46" ry="118" stroke-opacity="0.45"/>
+                  <ellipse cx="180" cy="180" rx="88" ry="118" stroke-opacity="0.32"/>
+                  <line x1="62" y1="180" x2="298" y2="180" stroke-opacity="0.35"/>
+                  <line x1="180" y1="62" x2="180" y2="298" stroke-opacity="0.35"/>
+                </g>
+                <circle cx="122" cy="146" r="4" fill="#fff0cc"/>
+                <circle cx="238" cy="162" r="4.5" fill="#fff0cc"/>
+                <circle cx="195" cy="236" r="3.5" fill="#e4c586"/>
+              </svg>
+            </div>
+            <img class="hybrid-photo" src="/aigeneration/assets/ads/ad-digital.jpg?v=20261214q" alt="" />
+            <div class="hybrid-scrim"></div>
+          </div>
+
+          <div class="hybrid-fg">
+            <div class="hybrid-top">
+              <div class="scene-brand">DL DIGITAL FINANCE · 05</div>
+              <div class="mode-switch" data-target="scene-s5">
+                <button type="button" data-mode="hybrid" class="is-on" data-t="mode.hybrid">混合方案（推荐）</button>
+                <button type="button" data-mode="pure" data-t="mode.pure">纯代码全息</button>
+              </div>
+            </div>
+
+            <div class="hybrid-content">
+              <h2 class="scene-h" data-t="s5.h">AI 数字资产</h2>
+              <p class="scene-p" data-t="s5.p">探索数字资产新视野。保留电影级金属币与全息光晕，把文字与业务卡片升级为实时三语代码层。</p>
+              <div class="pillar-btns" id="s5Pillars">
+                <button type="button" data-p="0" class="is-on" data-t="s5.b0">RWA 代币化</button>
+                <button type="button" data-p="1" data-t="s5.b1">数字黄金 XAUt</button>
+                <button type="button" data-p="2" data-t="s5.b2">比特币资管</button>
+              </div>
+              <div class="pillar-detail" id="s5Detail"></div>
+            </div>
+
+            <div class="hybrid-note" data-t="s5.note">虚拟资产服务仅限专业投资者。</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Strategy Inspector -->
+      <aside class="inspector" id="inspector"></aside>
+    </section>
+  </div>
+
+<script>
+(function () {
+  "use strict";
+
+  var lang = "zh-Hans";
+  var activeScene = "s1";
+  var s1Market = "us";
+  var s2Tier = 2;
+  var s3Ticker = "NVDA";
+  var s3Agent = 0;
+  var s4Pillar = 0;
+  var s5Pillar = 0;
+
+  var T = {
+    "zh-Hans": {
+      "top.title": "代码化视觉分层策略 · 交互演示",
+      "top.sub": "点选右上角「简 / 繁 / EN」可实时见证 5 个画面的文字与数据零图片切换",
+      "top.back": "← 返回正式落地页",
+      "tab.1": "NeuralFin", "tab.2": "德林证券", "tab.4": "德林家族办公室", "tab.5": "德林数字金融",
+      "tag.pure": "纯代码 UI", "tag.hybrid": "混合方案",
+      "mode.hybrid": "混合方案（推荐）", "mode.pure": "纯代码光影",
+      "s1.h": "全球投资观点，汇聚于此",
+      "s1.p": "点击切换 5 大全球市场，曲线、报价与 AI 投资社区观点全部实时渲染，零位图、4K 无限锐利。",
+      "mk.us": "美股", "mk.hk": "港股", "mk.cn": "A股", "mk.jp": "日股", "mk.crypto": "加密资产",
+      "s1.commTag": "✦ AI 投资社区 · 热议观点",
+      "s1.aiBtn": "✦ ARTi 一键研报", "s1.tradeBtn": "极速下单 →",
+      "s2.h": "三档现金奖赏", "s2.lock": "锁定期：2 个月 · 限前 1,000 名",
+      "s2.dep": "入金", "s2.top": "最高赏", "s2.hint": "点击切换档位",
+      "s4.h": "AI 财富管理", "s4.p": "多元配置，洞察全局。3D 氛围底图提供电影级金属光泽，上方三语排版与交互卡片 100% 由代码实时叠加。",
+      "s4.b0": "资产配置", "s4.b1": "投资组合", "s4.b2": "风险管理",
+      "s4.note": "点右上角按钮，实时对比「3D 氛围底图 + 代码三语层」与「纯代码 CSS 光学雕塑」",
+      "s5.h": "AI 数字资产", "s5.p": "探索数字资产新视野。保留电影级金属币与全息光晕，把文字与业务卡片升级为实时三语代码层。",
+      "s5.b0": "RWA 代币化", "s5.b1": "数字黄金 XAUt", "s5.b2": "比特币资管",
+      "s5.note": "虚拟资产服务仅限专业投资者。"
+    },
+    "zh-Hant": {
+      "top.title": "代碼化視覺分層策略 · 互動演示",
+      "top.sub": "點選右上角「簡 / 繁 / EN」可即時見證 5 個畫面的文字與數據零圖片切換",
+      "top.back": "← 返回正式落地頁",
+      "tab.1": "NeuralFin", "tab.2": "德林證券", "tab.4": "德林家族辦公室", "tab.5": "德林數字金融",
+      "tag.pure": "純代碼 UI", "tag.hybrid": "混合方案",
+      "mode.hybrid": "混合方案（推薦）", "mode.pure": "純代碼光影",
+      "s1.h": "全球投資觀點，匯聚於此",
+      "s1.p": "點擊切換 5 大全球市場，曲線、報價與 AI 投資社群觀點全部即時渲染，零點陣圖、4K 無限銳利。",
+      "mk.us": "美股", "mk.hk": "港股", "mk.cn": "A股", "mk.jp": "日股", "mk.crypto": "加密資產",
+      "s1.commTag": "✦ AI 投資社群 · 熱議觀點",
+      "s1.aiBtn": "✦ ARTi 一鍵研報", "s1.tradeBtn": "極速下單 →",
+      "s2.h": "三檔現金獎賞", "s2.lock": "鎖定期：2 個月 · 限前 1,000 名",
+      "s2.dep": "入金", "s2.top": "最高賞", "s2.hint": "點擊切換檔位",
+      "s4.h": "AI 財富管理", "s4.p": "多元配置，洞察全局。3D 氛圍底圖提供電影級金屬光澤，上方三語排版與互動卡片 100% 由代碼即時疊加。",
+      "s4.b0": "資產配置", "s4.b1": "投資組合", "s4.b2": "風險管理",
+      "s4.note": "點右上角按鈕，即時對比「3D 氛圍底圖 + 代碼三語層」與「純代碼 CSS 光學雕塑」",
+      "s5.h": "AI 數字資產", "s5.p": "探索數字資產新視野。保留電影級金屬幣與全息光暈，把文字與業務卡片升級為即時三語代碼層。",
+      "s5.b0": "RWA 代幣化", "s5.b1": "數字黃金 XAUt", "s5.b2": "比特幣資管",
+      "s5.note": "虛擬資產服務僅限專業投資者。"
+    },
+    "en": {
+      "top.title": "Tiered Code-Visual Strategy · Interactive Demo",
+      "top.sub": "Switch 简 / 繁 / EN at top-right to see instant zero-image trilingual rendering across all 5 visuals",
+      "top.back": "← Back to Live Page",
+      "tab.1": "NeuralFin", "tab.2": "DL Securities", "tab.4": "Family Office", "tab.5": "Digital Finance",
+      "tag.pure": "Pure Code UI", "tag.hybrid": "Hybrid 3D+Code",
+      "mode.hybrid": "Hybrid (Recommended)", "mode.pure": "Pure CSS/SVG",
+      "s1.h": "Global investing insights, gathered here",
+      "s1.p": "Tap any of the 5 global markets — quotes, SVG curves and AI community signals update live at 4K sharpness with 0 KB image weight.",
+      "mk.us": "US", "mk.hk": "HK", "mk.cn": "A-Shares", "mk.jp": "Japan", "mk.crypto": "Crypto",
+      "s1.commTag": "✦ AI Community · Trending View",
+      "s1.aiBtn": "✦ Ask ARTi", "s1.tradeBtn": "Trade Now →",
+      "s2.h": "Three-Tier Cash Reward", "s2.lock": "2-Month Lock-in · First 1,000 Clients",
+      "s2.dep": "Deposit", "s2.top": "Top Tier", "s2.hint": "Tap any tier",
+      "s4.h": "AI Wealth Management", "s4.p": "Allocate across the full picture. Photorealistic 3D backdrop provides depth while trilingual typography and cards render crisp in code.",
+      "s4.b0": "Allocation", "s4.b1": "Portfolio", "s4.b2": "Risk Control",
+      "s4.note": "Toggle top-right to compare Hybrid (3D backdrop + Code) vs Pure CSS Optical Sculpture.",
+      "s5.h": "AI Digital Assets", "s5.p": "A wider view of digital assets. Preserves 3D metallic sheen while making every heading and product pill live & trilingual.",
+      "s5.b0": "RWA Tokenization", "s5.b1": "Digital Gold XAUt", "s5.b2": "Bitcoin Mandate",
+      "s5.note": "Virtual asset services are for professional investors only."
+    }
+  };
+
+  var MARKETS = {
+    us: {
+      sym: "NVDA", name: "NVIDIA Corp.", price: "$148.62", chg: "+3.42%",
+      line: "M0 62 L38 56 L78 58 L118 42 L156 46 L196 26 L230 22 L260 12",
+      meta: { "zh-Hans": "94% 看多共识", "zh-Hant": "94% 看多共識", "en": "94% Bullish" },
+      body: {
+        "zh-Hans": "数据中心资本开支周期仍在扩张，社区重点追踪下季毛利率指引与估值分位。",
+        "zh-Hant": "數據中心資本開支週期仍在擴張，社群重點追蹤下季毛利率指引與估值分位。",
+        "en": "Hyperscaler AI CapEx remains elevated; community tracking gross-margin guidance and forward multiples."
+      }
+    },
+    hk: {
+      sym: "0700.HK", name: "Tencent Holdings", price: "HK$442.80", chg: "+2.15%",
+      line: "M0 58 L42 62 L85 48 L128 50 L170 36 L214 28 L260 18",
+      meta: { "zh-Hans": "88% 关注回购", "zh-Hant": "88% 關注回購", "en": "88% Buyback Focus" },
+      body: {
+        "zh-Hans": "现金流充裕叠加持续回购计划，视频号与 AI 广告投放效率成为核心催化。",
+        "zh-Hant": "現金流充裕疊加持續回購計劃，視頻號與 AI 廣告投放效率成為核心催化。",
+        "en": "Strong free cash flow and ongoing buybacks paired with AI-driven ad monetization gains."
+      }
+    },
+    cn: {
+      sym: "600519.SH", name: "Kweichow Moutai", price: "¥1,618.00", chg: "+1.28%",
+      line: "M0 50 L44 54 L90 46 L136 48 L182 38 L224 34 L260 28",
+      meta: { "zh-Hans": "81% 价值派", "zh-Hant": "81% 價值派", "en": "81% Value Consensus" },
+      body: {
+        "zh-Hans": "分红率提升强化防御属性，社区关注批价企稳节奏与渠道库存出清。",
+        "zh-Hant": "分紅率提升強化防禦屬性，社群關注批價企穩節奏與渠道庫存出清。",
+        "en": "Higher dividend payout ratio supports defensive appeal as channel inventory normalizes."
+      }
+    },
+    jp: {
+      sym: "7203.T", name: "Toyota Motor", price: "¥2,985", chg: "+1.94%",
+      line: "M0 64 L40 52 L88 55 L132 44 L178 39 L220 30 L260 20",
+      meta: { "zh-Hans": "85% 汇率联动", "zh-Hant": "85% 匯率聯動", "en": "85% FX Watch" },
+      body: {
+        "zh-Hans": "混动车型全球渗透率超预期，日股治理改革与回购持续吸引外资配置。",
+        "zh-Hant": "混動車型全球滲透率超預期，日股治理改革與回購持續吸引外資配置。",
+        "en": "Hybrid demand outperforms globally while Tokyo corporate governance reforms draw foreign inflows."
+      }
+    },
+    crypto: {
+      sym: "BTC / USD", name: "Bitcoin Spot", price: "$98,420", chg: "+4.68%",
+      line: "M0 66 L36 60 L74 44 L116 50 L158 32 L202 24 L260 10",
+      meta: { "zh-Hans": "机构净流入", "zh-Hant": "機構淨流入", "en": "ETF Net Inflows" },
+      body: {
+        "zh-Hans": "现货 ETF 连续净流入与全球流动性预期共振，关注关键阻力位波动率放大。",
+        "zh-Hant": "現貨 ETF 連續淨流入與全球流動性預期共振，關注關鍵阻力位波動率放大。",
+        "en": "Spot ETF inflows align with easing global liquidity; watch implied volatility near resistance."
+      }
+    }
+  };
+
+  var TIERS_COPY = {
+    "zh-Hans": [
+      "<strong>已选 Tier 01：</strong>净入金达 HK$10,000 并维持 2 个月，即享 HK$888 现金奖赏（相当于 8.88% 即时奖赏率）。",
+      "<strong>已选 Tier 02：</strong>净入金达 HK$50,000 并维持 2 个月，即享 HK$1,588 现金奖赏，适用美/港/A/日多市场。",
+      "<strong>已选 Tier 03（最高档）：</strong>净入金达 HK$100,000 并维持 2 个月，即享最高 HK$2,288 现金奖赏。"
+    ],
+    "zh-Hant": [
+      "<strong>已選 Tier 01：</strong>淨入金達 HK$10,000 並維持 2 個月，即享 HK$888 現金獎賞（相當於 8.88% 即時獎賞率）。",
+      "<strong>已選 Tier 02：</strong>淨入金達 HK$50,000 並維持 2 個月，即享 HK$1,588 現金獎賞，適用美/港/A/日多市場。",
+      "<strong>已選 Tier 03（最高檔）：</strong>淨入金達 HK$100,000 並維持 2 個月，即享最高 HK$2,288 現金獎賞。"
+    ],
+    "en": [
+      "<strong>Tier 01 Selected:</strong> Net deposit HK$10,000 with 2-month lock-in unlocks HK$888 cash reward.",
+      "<strong>Tier 02 Selected:</strong> Net deposit HK$50,000 with 2-month lock-in unlocks HK$1,588 cash reward.",
+      "<strong>Tier 03 (Top Tier):</strong> Net deposit HK$100,000 with 2-month lock-in unlocks the maximum HK$2,288 reward."
+    ]
+  };
+
+  var ARTI_AGENTS = {
+    "zh-Hans": ["宏观策略", "基本面", "估值模型", "技术结构", "事件催化", "市场情绪", "资金流向", "产业链", "风控审计"],
+    "zh-Hant": ["宏觀策略", "基本面", "估值模型", "技術結構", "事件催化", "市場情緒", "資金流向", "產業鏈", "風控審計"],
+    "en": ["Macro", "Fundamentals", "Valuation", "Technicals", "Catalysts", "Sentiment", "Fund Flow", "Supply Chain", "Risk Audit"]
+  };
+
+  var ARTI_DATA = {
+    "NVDA": {
+      cons: { "zh-Hans": "7/9 看多 · 2 位提示估值/风控分歧", "zh-Hant": "7/9 看多 · 2 位提示估值/風控分歧", "en": "7/9 Bullish · 2 Valuation/Risk Dissents" },
+      scores: [86, 94, 58, 84, 88, 79, 91, 92, 52],
+      stances: ["bull", "bull", "neu", "bull", "bull", "bull", "bull", "bull", "bear"],
+      premises: {
+        "zh-Hans": [
+          "前提：美债利率维持区间震荡，云厂商 AI 资本开支未见削减；若长端利率突破 5.2% 则逻辑失效。",
+          "前提：Blackwell 架构良率按期爬坡、数据中心营收保持高双位数增速。",
+          "分歧提示：当前远期 PE 处于历史 78% 分位，安全边际收窄，容错率低于基本面预期。",
+          "前提：周线级别多头排列保持完好，回踩 20 日均线承接有效。",
+          "前提：下季财报指引与主权 AI 订单落地提供向上催化。",
+          "前提：机构与散户讨论热度均衡，尚未触发极端过热阈值。",
+          "前提：被动 ETF 与主动科技基金连续 6 周净流入。",
+          "前提：CoWoS 封装产能扩产顺利，上游 HBM 供应瓶颈持续缓解。",
+          "风险证伪点：若单一客户占比超 25% 且自研芯片替代加速，盈利弹性将显著下修。"
+        ],
+        "zh-Hant": [
+          "前提：美債利率維持區間震盪，雲廠商 AI 資本開支未見削減；若長端利率突破 5.2% 則邏輯失效。",
+          "前提：Blackwell 架構良率按期爬坡、數據中心營收保持高雙位數增速。",
+          "分歧提示：當前遠期 PE 處於歷史 78% 分位，安全邊際收窄，容錯率低於基本面預期。",
+          "前提：週線級別多頭排列保持完好，回踩 20 日均線承接有效。",
+          "前提：下季財報指引與主權 AI 訂單落地提供向上催化。",
+          "前提：機構與散戶討論熱度均衡，尚未觸發極端過熱閾值。",
+          "前提：被動 ETF 與主動科技基金連續 6 週淨流入。",
+          "前提：CoWoS 封裝產能擴產順利，上游 HBM 供應瓶頸持續緩解。",
+          "風險證偽點：若單一客戶佔比超 25% 且自研芯片替代加速，盈利彈性將顯著下修。"
+        ],
+        "en": [
+          "Premise: Yields stay range-bound and hyperscaler AI CapEx holds; breaks if 10Y exceeds 5.2%.",
+          "Premise: Blackwell yield ramp stays on schedule with high double-digit data-center growth.",
+          "Dissent: Forward P/E sits at 78th historical percentile — thinner margin of safety.",
+          "Premise: Weekly uptrend intact with clean support along the 20-day moving average.",
+          "Premise: Upcoming earnings guidance and sovereign AI orders act as upside catalysts.",
+          "Premise: Balanced institutional and retail positioning without extreme froth.",
+          "Premise: Six consecutive weeks of net inflows across passive and active tech funds.",
+          "Premise: CoWoS packaging capacity expands as upstream HBM bottlenecks ease.",
+          "Risk Flag: Customer concentration >25% plus faster custom ASIC adoption would compress margins."
+        ]
+      }
+    },
+    "0700.HK": {
+      cons: { "zh-Hans": "6/9 看多 · 3 位中性观望", "zh-Hant": "6/9 看多 · 3 位中性觀望", "en": "6/9 Bullish · 3 Neutral" },
+      scores: [70, 88, 90, 76, 82, 66, 84, 78, 68],
+      stances: ["neu", "bull", "bull", "bull", "bull", "neu", "bull", "bull", "neu"],
+      premises: {
+        "zh-Hans": Array(9).fill("交叉验证结论：低估值叠加千亿回购提供强底部支撑；宏观消费修复节奏决定估值扩张上限。"),
+        "zh-Hant": Array(9).fill("交叉驗證結論：低估值疊加千億回購提供強底部支撐；宏觀消費修復節奏決定估值擴張上限。"),
+        "en": Array(9).fill("Cross-check: Deep valuation support + buybacks anchor downside; macro recovery sets rerating ceiling.")
+      }
+    },
+    "AAPL": {
+      cons: { "zh-Hans": "5/9 看多 · 4 位分歧", "zh-Hant": "5/9 看多 · 4 位分歧", "en": "5/9 Bullish · 4 Split" },
+      scores: [74, 82, 54, 78, 80, 72, 76, 64, 58],
+      stances: ["bull", "bull", "bear", "bull", "bull", "neu", "bull", "neu", "neu"],
+      premises: {
+        "zh-Hans": Array(9).fill("交叉验证结论：服务业务高毛利稳定现金流，但硬件换机周期与估值溢价存在明显分歧。"),
+        "zh-Hant": Array(9).fill("交叉驗證結論：服務業務高毛利穩定現金流，但硬件換機週期與估值溢價存在明顯分歧。"),
+        "en": Array(9).fill("Cross-check: High-margin services anchor cash flow, while hardware upgrade cycle vs. multiple splits analysts.")
+      }
+    },
+    "BTC": {
+      cons: { "zh-Hans": "6/9 看多 · 3 位提示高波动", "zh-Hant": "6/9 看多 · 3 位提示高波動", "en": "6/9 Bullish · 3 Volatility Warnings" },
+      scores: [84, 76, 62, 88, 85, 90, 92, 70, 44],
+      stances: ["bull", "bull", "neu", "bull", "bull", "bull", "bull", "neu", "bear"],
+      premises: {
+        "zh-Hans": Array(9).fill("交叉验证结论：ETF 机构买盘与减半后供给收缩共振，风控分析师提示杠杆资金费率偏高。"),
+        "zh-Hant": Array(9).fill("交叉驗證結論：ETF 機構買盤與減半後供給收縮共振，風控分析師提示槓桿資金費率偏高。"),
+        "en": Array(9).fill("Cross-check: ETF inflows and post-halving supply tightness align; Risk Audit flags elevated funding rates.")
+      }
+    }
+  };
+
+  var PILLARS_S4 = {
+    "zh-Hans": [
+      { t: "全球多元资产配置", d: "横跨权益、固收、私募与另类资产，按家族周期动态再平衡。" },
+      { t: "全权 / 非全权定制组合", d: "统一归口收益归因与税务架构，一屏穿透所有托管账户。" },
+      { t: "跨代风险与治理", d: "结合家族宪章、信托隔离与压力测试，守住财富代际韧性。" }
+    ],
+    "zh-Hant": [
+      { t: "全球多元資產配置", d: "橫跨權益、固收、私募與另類資產，按家族週期動態再平衡。" },
+      { t: "全權 / 非全權定制組合", d: "統一歸口收益歸因與稅務架構，一屏穿透所有託管賬戶。" },
+      { t: "跨代風險與治理", d: "結合家族憲章、信託隔離與壓力測試，守住財富代際韌性。" }
+    ],
+    "en": [
+      { t: "Global Multi-Asset Allocation", d: "Equities, fixed income, private markets & alternatives rebalanced across generations." },
+      { t: "Discretionary & Advisory Portfolios", d: "Consolidated performance attribution across all custodian banks in one view." },
+      { t: "Succession & Risk Governance", d: "Trust structures, family charters and stress testing built for multi-decade resilience." }
+    ]
+  };
+
+  var PILLARS_S5 = {
+    "zh-Hans": [
+      { t: "RWA 现实资产代币化", d: "在证监会框架下探索 DLTower、私募股权等真实资产上链与合规流通。" },
+      { t: "数字黄金 XAUt", d: "与 Tether、Antalpha 合作布局实物黄金锚定数字资产，兼具避险与链上流动性。" },
+      { t: "比特币挖矿与资管", d: "北美与中东等低电价矿场布局，构建机构级数字资产配置组合。" }
+    ],
+    "zh-Hant": [
+      { t: "RWA 現實資產代幣化", d: "在證監會框架下探索 DLTower、私募股權等真實資產上鏈與合規流通。" },
+      { t: "數字黃金 XAUt", d: "與 Tether、Antalpha 合作佈局實物黃金錨定數字資產，兼具避險與鏈上流動性。" },
+      { t: "比特幣挖礦與資管", d: "北美與中東等低電價礦場佈局，構建機構級數字資產配置組合。" }
+    ],
+    "en": [
+      { t: "RWA Tokenization", d: "Bringing real-world assets such as DLTower and private equity on-chain under SFC compliance." },
+      { t: "Digital Gold XAUt", d: "Partnering with Tether & Antalpha to combine physical gold backing with 24/7 liquidity." },
+      { t: "Bitcoin Mining & Management", d: "Institutional mining across the US, Oman & Paraguay forming structured digital portfolios." }
+    ]
+  };
+
+  var INSPECTOR = {
+    s1: {
+      badge: { "zh-Hans": "第 1 层 · 纯 HTML/CSS/SVG 代码", "zh-Hant": "第 1 層 · 純 HTML/CSS/SVG 代碼", "en": "Tier 1 · Pure HTML/CSS/SVG" },
+      title: { "zh-Hans": "01 NeuralFin · 实时 App 界面", "zh-Hant": "01 NeuralFin · 即時 App 介面", "en": "01 NeuralFin · Live App UI" },
+      desc: {
+        "zh-Hans": "原海报中的手机界面直接用纯代码还原。点击左侧 5 大市场，走势曲线、价格和社区观点即时联动，且自动跟随顶部简/繁/EN 切换。",
+        "zh-Hant": "原海報中的手機介面直接用純代碼還原。點擊左側 5 大市場，走勢曲線、價格和社群觀點即時聯動，且自動跟隨頂部簡/繁/EN 切換。",
+        "en": "Replaces static phone mockups with live code: switch markets, see instant SVG curves, and auto-translate across all 3 locales."
+      },
+      m1v: "0 KB", m1k: { "zh-Hans": "图片体积", "zh-Hant": "圖片體積", "en": "Image Size" },
+      m2v: "4K+", m2k: { "zh-Hans": "任意缩放锐利度", "zh-Hant": "任意縮放銳利度", "en": "Vector Sharpness" },
+      tips: {
+        "zh-Hans": ["无需为简/繁/英各做 3 张设计稿", "扫码即秒开，省去 ~200KB JPG 下载", "可真实点击体验产品，提高下载转化率"],
+        "zh-Hant": ["無需為簡/繁/英各做 3 張設計稿", "掃碼即秒開，省去 ~200KB JPG 下載", "可真實點擊體驗產品，提高下載轉化率"],
+        "en": ["Zero localized bitmap maintenance", "Instant QR load without 200KB JPG wait", "Interactive preview lifts app download conversion"]
+      }
+    },
+    s2: {
+      badge: { "zh-Hans": "第 1 层 · 纯 HTML/CSS/SVG 代码", "zh-Hant": "第 1 層 · 純 HTML/CSS/SVG 代碼", "en": "Tier 1 · Pure HTML/CSS/SVG" },
+      title: { "zh-Hans": "02 德林证券 · 现金奖赏阶梯", "zh-Hant": "02 德林證券 · 現金獎賞階梯", "en": "02 DL Securities · Cash Reward Tiers" },
+      desc: {
+        "zh-Hans": "把原静态奖赏海报升级为「SVG 流光丝带 + 可交互三档金卡」。以后若要改活动金额或档位，改一行数字即可上线，不用找设计师重出图。",
+        "zh-Hant": "把原靜態獎賞海報升級為「SVG 流光絲帶 + 可互動三檔金卡」。以後若要改活動金額或檔位，改一行數字即可上線，不用找設計師重出圖。",
+        "en": "Upgrades the static promo poster into SVG champagne ribbons + clickable reward cards — update numbers in seconds without redesign."
+      },
+      m1v: "0 KB", m1k: { "zh-Hans": "图片体积", "zh-Hant": "圖片體積", "en": "Image Size" },
+      m2v: "100%", m2k: { "zh-Hans": "三语实时联动", "zh-Hant": "三語即時聯動", "en": "Live Trilingual" },
+      tips: {
+        "zh-Hans": ["手机端小屏文字依然超大清晰（不会像海报缩成一团）", "点选档位直接展示对应收益与锁定期说明", "促销期数字随时 10 秒热改，免重新出图"],
+        "zh-Hant": ["手機端小屏文字依然超大清晰（不會像海報縮成一團）", "點選檔位直接展示對應收益與鎖定期說明", "促銷期數字隨時 10 秒熱改，免重新出圖"],
+        "en": ["Crisp mobile typography (no shrunk poster text)", "Click each tier to inspect lock-in details", "Swap campaign amounts in 10 seconds"]
+      }
+    },
+    s3: {
+      badge: { "zh-Hans": "第 1 层 · 纯 HTML/CSS/SVG 代码", "zh-Hant": "第 1 層 · 純 HTML/CSS/SVG 代碼", "en": "Tier 1 · Pure HTML/CSS/SVG" },
+      title: { "zh-Hans": "03 ARTi · 九位分析师终端", "zh-Hant": "03 ARTi · 九位分析師終端", "en": "03 ARTi · 9-Analyst Matrix" },
+      desc: {
+        "zh-Hans": "最能体现 ARTi 差异化价值的交互展示：点击任意标的与任意一位分析师，立刻展开它的核心前提与证伪条件，比静态图更有说服力。",
+        "zh-Hant": "最能體現 ARTi 差異化價值的互動展示：點擊任意標的與任意一位分析師，立刻展開它的核心前提與證偽條件，比靜態圖更有說服力。",
+        "en": "Makes ARTi's core promise tangible: click any ticker and any of the 9 AI analysts to inspect premises, dissents and invalidation rules."
+      },
+      m1v: "9 Agents", m1k: { "zh-Hans": "交互节点", "zh-Hant": "互動節點", "en": "Interactive Nodes" },
+      m2v: "0 KB", m2k: { "zh-Hans": "图片体积", "zh-Hant": "圖片體積", "en": "Image Size" },
+      tips: {
+        "zh-Hans": ["一眼看懂「九个分析师交叉验证、不藏分歧」", "后续甚至可直接接入真实 ARTi API 输出当日真研报", "极客金融终端质感，契合高端投资人群审美"],
+        "zh-Hant": ["一眼看懂「九個分析師交叉驗證、不藏分歧」", "後續甚至可直接接入真實 ARTi API 輸出當日真研報", "極客金融終端質感，契合高端投資人群審美"],
+        "en": ["Demonstrates cross-checking & visible dissent instantly", "Can later plug straight into live ARTi API", "Institutional terminal aesthetic with zero image weight"]
+      }
+    },
+    s4: {
+      badge: { "zh-Hans": "第 2 层 · 混合方案（3D 底图 + 代码层）", "zh-Hant": "第 2 層 · 混合方案（3D 底圖 + 代碼層）", "en": "Tier 2 · Hybrid 3D Backdrop + Code" },
+      title: { "zh-Hans": "04 德林家族办公室 · 混合方案", "zh-Hant": "04 德林家族辦公室 · 混合方案", "en": "04 Family Office · Hybrid Layer" },
+      desc: {
+        "zh-Hans": "点击画面右上角开关，可直接对比「3D 氛围底图 + 代码排版」与「纯 CSS 光学雕塑」。混合方案保留真实 3D 材质光影，同时让文字支持三语和交互。",
+        "zh-Hant": "點擊畫面右上角開關，可直接對比「3D 氛圍底圖 + 代碼排版」與「純 CSS 光學雕塑」。混合方案保留真實 3D 材質光影，同時讓文字支援三語和互動。",
+        "en": "Toggle top-right on the canvas to compare Hybrid vs Pure CSS. Hybrid keeps photorealistic 3D optics while rendering all text and pills live in code."
+      },
+      m1v: "~45 KB", m1k: { "zh-Hans": "去字 WebP 氛围底", "zh-Hant": "去字 WebP 氛圍底", "en": "Textless WebP" },
+      m2v: "60 fps", m2k: { "zh-Hans": "微信移动端零卡顿", "zh-Hant": "微信移動端零卡頓", "en": "Smooth Mobile" },
+      tips: {
+        "zh-Hans": ["比硬写 Three.js/WebGL 省电 90%，微信扫码不发热", "底图去掉写死的繁体字后，三语排版全部由代码控制", "点击下方 3 个业务胶囊即可展开定制方案预览"],
+        "zh-Hant": ["比硬寫 Three.js/WebGL 省電 90%，微信掃碼不發熱", "底圖去掉寫死的繁體字後，三語排版全部由代碼控制", "點擊下方 3 個業務膠囊即可展開定制方案預覽"],
+        "en": ["90% lighter on battery than Three.js/WebGL in WeChat", "One clean textless 3D backdrop serves all 3 languages", "Interactive pillars replace static bullet lists"]
+      }
+    },
+    s5: {
+      badge: { "zh-Hans": "第 2 层 · 混合方案（3D 底图 + 代码层）", "zh-Hant": "第 2 層 · 混合方案（3D 底圖 + 代碼層）", "en": "Tier 2 · Hybrid 3D Backdrop + Code" },
+      title: { "zh-Hans": "05 德林数字金融 · 混合方案", "zh-Hant": "05 德林數字金融 · 混合方案", "en": "05 Digital Finance · Hybrid Layer" },
+      desc: {
+        "zh-Hans": "发光网格地球与金属硬币适合保留 3D 渲染底图质感（也可切右上角看纯 SVG 旋转全息球体），同时将业务标题、RWA/XAUt/BTC 标签做成三语交互层。",
+        "zh-Hant": "發光網格地球與金屬硬幣適合保留 3D 渲染底圖質感（也可切右上角看純 SVG 旋轉全息球體），同時將業務標題、RWA/XAUt/BTC 標籤做成三語互動層。",
+        "en": "Keeps the glowing 3D globe & metallic depth (or toggle top-right to see the pure SVG spinning globe), with live trilingual RWA/XAUt/BTC overlays."
+      },
+      m1v: "~50 KB", m1k: { "zh-Hans": "去字 WebP 氛围底", "zh-Hant": "去字 WebP 氛圍底", "en": "Textless WebP" },
+      m2v: "3 Lang", m2k: { "zh-Hans": "文字全代码叠加", "zh-Hant": "文字全代碼疊加", "en": "Code Text Overlay" },
+      tips: {
+        "zh-Hans": ["兼顾电影级金属折射与移动端秒开体验", "合规提示与业务卖点全代码维护，随时可改", "整体视觉与正式页暖黑金氛围浑然一体"],
+        "zh-Hant": ["兼顧電影級金屬折射與移動端秒開體驗", "合規提示與業務賣點全代碼維護，隨時可改", "整體視覺與正式頁暖黑金氛圍渾然一體"],
+        "en": ["Balances cinema-grade lighting with fast mobile loads", "Compliance notes & product pills stay editable in code", "Matches the warm obsidian-and-gold palette seamlessly"]
+      }
+    }
+  };
+
+  function renderText() {
+    var dict = T[lang];
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-t]").forEach(function (el) {
+      var v = dict[el.getAttribute("data-t")];
+      if (v != null) el.textContent = v;
+    });
+    renderS1();
+    renderS2();
+    renderS3();
+    renderS4();
+    renderS5();
+    renderInspector();
+  }
+
+  function renderS1() {
+    var m = MARKETS[s1Market];
+    document.getElementById("s1Sym").textContent = m.sym;
+    document.getElementById("s1Name").textContent = m.name;
+    document.getElementById("s1Price").textContent = m.price;
+    document.getElementById("s1Chg").textContent = m.chg;
+    document.getElementById("s1Line").setAttribute("d", m.line);
+    document.getElementById("s1Area").setAttribute("d", m.line + " L260 80 L0 80 Z");
+    document.getElementById("s1CommMeta").textContent = m.meta[lang];
+    document.getElementById("s1CommBody").textContent = m.body[lang];
+  }
+
+  function renderS2() {
+    document.querySelectorAll("#s2Tiers .tier").forEach(function (b, idx) {
+      b.classList.toggle("is-active", idx === s2Tier);
+    });
+    document.getElementById("s2Detail").innerHTML = TIERS_COPY[lang][s2Tier];
+  }
+
+  function renderS3() {
+    var d = ARTI_DATA[s3Ticker];
+    var names = ARTI_AGENTS[lang];
+    document.getElementById("s3Consensus").textContent = d.cons[lang];
+    var stanceLabel = {
+      "zh-Hans": { bull: "看多", neu: "中性", bear: "分歧" },
+      "zh-Hant": { bull: "看多", neu: "中性", bear: "分歧" },
+      "en": { bull: "Bull", neu: "Hold", bear: "Risk" }
+    }[lang];
+    var grid = document.getElementById("s3Grid");
+    grid.innerHTML = names.map(function (nm, i) {
+      var st = d.stances[i];
+      var sc = d.scores[i];
+      return '<button type="button" class="agent-card' + (i === s3Agent ? ' is-on' : '') + '" data-ag="' + i + '">' +
+        '<div class="ag-head"><span class="ag-name">' + nm + '</span><span class="ag-stance st-' + st + '">' + stanceLabel[st] + '</span></div>' +
+        '<div class="ag-bar"><i style="width:' + sc + '%"></i></div>' +
+        '<div class="ag-mini">' + sc + '/100</div>' +
+      '</button>';
+    }).join("");
+    grid.querySelectorAll(".agent-card").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        s3Agent = Number(btn.getAttribute("data-ag"));
+        renderS3();
+      });
+    });
+    document.getElementById("s3Premise").innerHTML = "<b>" + names[s3Agent] + " · " + s3Ticker + "：</b>" + d.premises[lang][s3Agent];
+  }
+
+  function renderS4() {
+    var p = PILLARS_S4[lang][s4Pillar];
+    document.getElementById("s4Detail").innerHTML = "<strong>" + p.t + "</strong>" + p.d;
+  }
+
+  function renderS5() {
+    var p = PILLARS_S5[lang][s5Pillar];
+    document.getElementById("s5Detail").innerHTML = "<strong>" + p.t + "</strong>" + p.d;
+  }
+
+  function renderInspector() {
+    var info = INSPECTOR[activeScene];
+    var el = document.getElementById("inspector");
+    el.innerHTML =
+      '<span class="insp-badge">' + info.badge[lang] + '</span>' +
+      '<h3 class="insp-title">' + info.title[lang] + '</h3>' +
+      '<p class="insp-desc">' + info.desc[lang] + '</p>' +
+      '<div class="insp-metrics">' +
+        '<div class="metric"><b>' + info.m1v + '</b><span>' + info.m1k[lang] + '</span></div>' +
+        '<div class="metric"><b>' + info.m2v + '</b><span>' + info.m2k[lang] + '</span></div>' +
+      '</div>' +
+      '<ul class="insp-tips">' + info.tips[lang].map(function (t) { return "<li>" + t + "</li>"; }).join("") + '</ul>';
+  }
+
+  // Wire controls
+  document.querySelectorAll(".langs button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      lang = b.getAttribute("data-lang");
+      document.querySelectorAll(".langs button").forEach(function (x) { x.classList.toggle("is-on", x === b); });
+      renderText();
+    });
+  });
+
+  document.querySelectorAll("#sceneTabs .tab-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      activeScene = b.getAttribute("data-scene");
+      document.querySelectorAll("#sceneTabs .tab-btn").forEach(function (x) { x.classList.toggle("is-on", x === b); });
+      document.querySelectorAll(".scene").forEach(function (s) { s.classList.toggle("is-on", s.id === "scene-" + activeScene); });
+      renderInspector();
+    });
+  });
+
+  document.querySelectorAll("#s1Markets button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      s1Market = b.getAttribute("data-mk");
+      document.querySelectorAll("#s1Markets button").forEach(function (x) { x.classList.toggle("is-on", x === b); });
+      renderS1();
+    });
+  });
+
+  document.querySelectorAll("#s2Tiers .tier").forEach(function (b) {
+    b.addEventListener("click", function () {
+      s2Tier = Number(b.getAttribute("data-tier"));
+      renderS2();
+    });
+  });
+
+  document.querySelectorAll("#s3Tickers button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      s3Ticker = b.getAttribute("data-tk");
+      document.querySelectorAll("#s3Tickers button").forEach(function (x) { x.classList.toggle("is-on", x === b); });
+      renderS3();
+    });
+  });
+
+  document.querySelectorAll("#s4Pillars button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      s4Pillar = Number(b.getAttribute("data-p"));
+      document.querySelectorAll("#s4Pillars button").forEach(function (x) { x.classList.toggle("is-on", x === b); });
+      renderS4();
+    });
+  });
+
+  document.querySelectorAll("#s5Pillars button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      s5Pillar = Number(b.getAttribute("data-p"));
+      document.querySelectorAll("#s5Pillars button").forEach(function (x) { x.classList.toggle("is-on", x === b); });
+      renderS5();
+    });
+  });
+
+  document.querySelectorAll(".mode-switch").forEach(function (sw) {
+    var target = document.getElementById(sw.getAttribute("data-target"));
+    sw.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var mode = b.getAttribute("data-mode");
+        sw.querySelectorAll("button").forEach(function (x) { x.classList.toggle("is-on", x === b); });
+        target.classList.toggle("is-hybrid", mode === "hybrid");
+      });
+    });
+  });
+
+  // Warm gold ambient dust
+  (function initDust() {
+    var c = document.getElementById("dust");
+    var ctx = c && c.getContext("2d");
+    if (!ctx) return;
+    var w = 0, h = 0, dots = [];
+    function resize() {
+      w = c.width = window.innerWidth;
+      h = c.height = window.innerHeight;
+      dots = Array.from({ length: 30 }, function () {
+        return { x: Math.random()*w, y: Math.random()*h, r: 0.6 + Math.random()*1.2, vy: -(0.06 + Math.random()*0.18), a: 0.12 + Math.random()*0.3, tw: Math.random()*6.28 };
+      });
+    }
+    function loop() {
+      ctx.clearRect(0, 0, w, h);
+      dots.forEach(function (d) {
+        d.y += d.vy; d.tw += 0.01;
+        if (d.y < -10) { d.y = h + 10; d.x = Math.random()*w; }
+        ctx.globalAlpha = d.a * (0.5 + 0.5*Math.sin(d.tw));
+        ctx.fillStyle = "#e4c586";
+        ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, 6.283); ctx.fill();
+      });
+      requestAnimationFrame(loop);
+    }
+    resize(); window.addEventListener("resize", resize); requestAnimationFrame(loop);
+  })();
+
+  renderText();
+})();
+</script>
+</body>
+</html>
