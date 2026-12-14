@@ -708,8 +708,8 @@ html[lang="en"] .hero-title {
   align-items: center;
   gap: 10px;
   align-self: flex-start;
-  min-height: 34px;
-  padding: 5px 16px 5px 6px;
+  min-height: 52px;
+  padding: 8px 20px 8px 8px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.025);
@@ -717,20 +717,18 @@ html[lang="en"] .hero-title {
 .rk-logo {
   display: block;
   width: auto;
-  height: 19px;
+  height: 36px;
   opacity: 0.96;
 }
-.rk-logo-nf { height: 10px; }
-.rk-logo-arti { height: 16px; }
 .rk-num {
   display: grid;
   place-items: center;
-  width: 22px;
-  height: 22px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   background: rgba(224, 191, 122, 0.15);
   color: var(--gold-hi);
-  font: 500 0.68rem/1 var(--mono);
+  font: 500 0.72rem/1 var(--mono);
   font-variant-numeric: tabular-nums;
 }
 .rk-text {
@@ -978,52 +976,46 @@ html[lang="en"] .hero-title {
 .rp-tiers {
   list-style: none;
   margin: auto 0 1.4cqw;
-  padding: 1.4cqw 0 0;
+  padding: 1.2cqw 0 0;
   display: flex;
   flex-direction: column;
-  gap: 2cqw;
+  gap: 1.7cqw;
 }
 .rp-tier {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
   align-items: center;
-  gap: 2.6cqw;
-  padding: 1.6cqw 6.6cqw 1.7cqw 6.2cqw;
+  gap: 3cqw;
+  padding: 1.7cqw 4.2cqw 1.9cqw;
   border-radius: 1.1cqw;
   isolation: isolate;
   transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.rp-tier-1 { margin-right: 15cqw; }
-.rp-tier-2 { margin-right: 7.5cqw; }
-.rp-tier-3 { margin-right: 0; }
 .rp-tier::before {
   content: "";
   position: absolute;
-  inset: -1.6% 0;
+  inset: 0;
   z-index: -1;
-  border-radius: 7px 30px 30px 7px / 7px 48% 48% 7px;
+  border-radius: inherit;
   background-image:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 36%, rgba(110, 74, 20, 0.22) 100%),
-    linear-gradient(102deg,
-      #241a08 0%,
-      #6b4c1e 5%,
-      #b0863d 11%,
-      #d9b273 20%,
-      #edcd96 32%,
-      #e8c68e 46%,
-      #dcb97b 58%,
-      #cda25f 70%,
-      #b88c46 82%,
-      #966f30 91%,
-      #3d2b10 100%);
+    linear-gradient(180deg, rgba(244, 226, 189, 0.16), rgba(244, 226, 189, 0) 44%, rgba(0, 0, 0, 0.34) 100%),
+    linear-gradient(100deg,
+      #120d06 0%,
+      #2a1c0a 12%,
+      #4a3512 32%,
+      #6b4c1a 50%,
+      #4a3512 68%,
+      #241a0b 88%,
+      #100b05 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 253, 246, 0.86),
-    inset 0 -1px 0 rgba(46, 30, 6, 0.3),
-    0 8px 20px -10px rgba(0, 0, 0, 0.9);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 4.5%, #000 95.5%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 4.5%, #000 95.5%, transparent 100%);
-  transform: skewX(-6.5deg) rotate(-1.5deg);
+    inset 0 1px 0 rgba(240, 217, 166, 0.62),
+    inset 0 -1px 0 rgba(240, 217, 166, 0.18),
+    inset 0 0 0 1px rgba(224, 191, 122, 0.3),
+    0 12px 26px -16px rgba(0, 0, 0, 0.9);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%);
+  transform: skewX(-5deg);
 }
 .rp-tier::after {
   content: "";
@@ -1031,29 +1023,19 @@ html[lang="en"] .hero-title {
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background-image: linear-gradient(104deg, transparent 30%, rgba(255, 255, 255, 0.22) 50%, transparent 70%);
+  background-image: linear-gradient(104deg, transparent 32%, rgba(244, 226, 189, 0.1) 50%, transparent 68%);
   background-size: 260% 100%;
   background-position: 118% 0;
   animation: rpSheen 8.5s ease-in-out infinite;
-  transform: skewX(-6.5deg) rotate(-1.5deg);
+  transform: skewX(-5deg);
   pointer-events: none;
 }
 .rp-tier-1::after { animation-delay: -2.4s; }
-.rp-tier-2::before,
-.rp-tier-2::after { transform: skewX(-5.5deg) rotate(-0.7deg); }
-.rp-tier-3::before,
-.rp-tier-3::after { transform: skewX(-4.5deg) rotate(0.1deg); }
 .rp-tier-2::after { animation-delay: -5s; }
-.rp-tier-3::before {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 252, 242, 0.72),
-    inset 0 -1px 0 rgba(28, 18, 4, 0.6),
-    0 10px 26px -10px rgba(0, 0, 0, 0.9),
-    0 0 26px -6px rgba(224, 191, 122, 0.35);
-}
 .rp-tier-3::after { animation-delay: -7.6s; }
 @keyframes rpSheen {
-  0%, 46% { background-position: 122% 0; }
+  0%,
+  46% { background-position: 122% 0; }
   100% { background-position: -45% 0; }
 }
 .rp-tier:hover { transform: translateY(-2px) scale(1.008); }
@@ -1062,17 +1044,16 @@ html[lang="en"] .hero-title {
 .rp-v {
   display: flex;
   flex-direction: column;
-  gap: 0.25cqw;
+  gap: 0.6cqw;
   min-width: 0;
 }
 .rp-k { align-items: flex-start; }
 .rp-v { align-items: flex-end; text-align: right; }
 .rp-k i,
 .rp-v i {
-  font: 700 2.25cqw/1.1 var(--sans);
-  letter-spacing: 0.16em;
-  color: rgba(36, 22, 2, 0.8);
-  text-shadow: 0 1px 0 rgba(255, 250, 232, 0.5);
+  font: 700 2.15cqw/1.1 var(--sans);
+  letter-spacing: 0.18em;
+  color: rgba(224, 191, 122, 0.72);
   font-style: normal;
 }
 .rp-k b,
@@ -1081,22 +1062,27 @@ html[lang="en"] .hero-title {
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   letter-spacing: 0.01em;
-  color: #241603;
-  text-shadow: 0 1px 0 rgba(255, 248, 226, 0.6), 0 0 1px rgba(36, 22, 3, 0.4);
+  color: #f4ead1;
   white-space: nowrap;
 }
-.rp-k b { font-size: 3.15cqw; color: #2c1c04; }
-.rp-v b { font-size: 3.4cqw; }
+.rp-k b { font-size: 3cqw; color: #cdbf9f; }
+.rp-v b {
+  font-size: 3.4cqw;
+  background: linear-gradient(96deg, #ddb873 0%, #fbeecd 46%, #e3c184 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
 .rp-v em { font-style: normal; }
 .rp-tier-2 .rp-v b { font-size: 3.9cqw; }
-.rp-tier-3 .rp-k b { font-size: 3.35cqw; }
-.rp-tier-3 .rp-v b { font-size: 5cqw; }
+.rp-tier-3 .rp-k b { font-size: 3.2cqw; }
+.rp-tier-3 .rp-v b { font-size: 4.8cqw; }
 
 .rp-sep {
   width: 1.5px;
-  height: 4.8cqw;
+  height: 5cqw;
   border-radius: 1px;
-  background: linear-gradient(180deg, transparent, rgba(36, 22, 2, 0.42) 14%, rgba(36, 22, 2, 0.42) 86%, transparent);
+  background: linear-gradient(180deg, transparent, rgba(224, 191, 122, 0.5) 16%, rgba(224, 191, 122, 0.5) 84%, transparent);
 }
 
 .rp-foot {
@@ -1121,24 +1107,20 @@ html[lang="en"] .hero-title {
 /* Small poster: lift the type so labels stay readable on phones */
 @container (max-width: 430px) {
   .rp-k i,
-  .rp-v i { font-size: 2.85cqw; }
-  .rp-k b { font-size: 3.5cqw; }
-  .rp-v b { font-size: 3.9cqw; }
-  .rp-tier-2 .rp-v b { font-size: 4.5cqw; }
-  .rp-tier-3 .rp-k b { font-size: 3.9cqw; }
-  .rp-tier-3 .rp-v b { font-size: 5.7cqw; }
+  .rp-v i { font-size: 3cqw; }
+  .rp-k b { font-size: 4.4cqw; }
+  .rp-v b { font-size: 5.2cqw; }
+  .rp-tier-2 .rp-v b { font-size: 5.9cqw; }
+  .rp-tier-3 .rp-k b { font-size: 4.8cqw; }
+  .rp-tier-3 .rp-v b { font-size: 7.4cqw; }
+  .rp-tier { padding: 3.2cqw 4.4cqw 3.4cqw; gap: 3cqw; }
+  .rp-tiers { gap: 2.4cqw; }
+  .rp-sep { height: 6.4cqw; }
   .rp-lock b { font-size: 3.2cqw; }
   .rp-lock svg { width: 3.3cqw; height: 3.3cqw; }
   .rp-lock-sep { height: 3.3cqw; }
   .rp-terms { font-size: 2.3cqw; }
   .rp-limit { font-size: 2.65cqw; }
-  .rp-tier-1 { margin-right: 11cqw; }
-  .rp-tier-2 { margin-right: 5.5cqw; }
-  .rp-tier { padding: 2.4cqw 5.4cqw 2.5cqw 5cqw; }
-  .rp-tiers { gap: 2.2cqw; }
-  .reward-poster { aspect-ratio: auto; }
-  .rp-inner { height: auto; }
-  .rp-sep { height: 3.9cqw; }
 }
 
 /* ==================== ROOM 03: ARTi LANDING CARD (/12/v1#arti) ==================== */
@@ -1968,6 +1950,9 @@ dialog.modal::backdrop {
   /* Mobile reading order: narrative first, then the visual card */
   .room-side { order: 0; }
   .side-stage { gap: 8px; }
+  /* Poster grows with its content on mobile (3:2 clips the footer) */
+  .reward-poster { aspect-ratio: auto; }
+  .rp-inner { height: auto; min-height: 0; }
   .ad-shot { border-radius: 16px; }
   .side-caption { padding: 0 2px; }
   .side-quote { font-size: 0.78rem; }
@@ -1975,8 +1960,9 @@ dialog.modal::backdrop {
 
   .room-main { gap: 12px; }
   .room-head { gap: 8px; }
-  .room-kicker { padding: 4px 10px 4px 5px; gap: 6px; }
-  .rk-num { width: 20px; height: 20px; font-size: 0.64rem; }
+  .room-kicker { padding: 6px 14px 6px 6px; gap: 8px; min-height: 42px; }
+  .rk-logo { height: 28px; }
+  .rk-num { width: 24px; height: 24px; font-size: 0.66rem; }
   .rk-text { font-size: 0.72rem; }
 
   .room h2 {
