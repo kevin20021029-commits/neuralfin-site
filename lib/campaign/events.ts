@@ -46,7 +46,6 @@ export const AIG_EVENTS = [
   "nfaig_cta_click",
   "nfaig_qr_view",
   "nfaig_leave",
-  "nfaig_lead",
 ] as const;
 export type AigEventName = (typeof AIG_EVENTS)[number];
 

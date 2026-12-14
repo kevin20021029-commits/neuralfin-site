@@ -121,24 +121,6 @@
     fitHero();
   }
 
-  /* ------------------------------------------------------ lead capture */
-
-  (function leadToggle() {
-    var open = document.getElementById("leadOpen");
-    var form = document.getElementById("leadForm");
-    if (!open || !form) return;
-    open.addEventListener("click", function () {
-      var showing = !form.hidden;
-      form.hidden = showing;
-      open.setAttribute("aria-expanded", showing ? "false" : "true");
-      open.classList.toggle("is-open", !showing);
-      if (!showing) {
-        var input = document.getElementById("leadPhone");
-        if (input) setTimeout(function () { input.focus({ preventScroll: true }); }, 60);
-      }
-    });
-  })();
-
   /* ---------------------------------------------------------- countdown */
 
   var target = new Date(CONFIG.upgradeAt).getTime();

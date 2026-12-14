@@ -269,65 +269,6 @@
     io.observe(qr);
   }
 
-  /* ---------- lead form (identity, consent-based) ---------- */
-
-  var form = document.getElementById("leadForm");
-  if (form) {
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var phone = document.getElementById("leadPhone");
-      var consent = document.getElementById("leadConsent");
-      var msg = document.getElementById("leadMsg");
-      var btn = form.querySelector(".lead-submit");
-      var dict = (window.I18N && window.I18N[currentLang()]) || null;
-      var t = function (key, fallback) {
-        return (dict && dict.s && dict.s[key]) || fallback;
-      };
-
-      var value = (phone && phone.value ? phone.value : "").replace(/[\s\-()]/g, "");
-      if (!/^\+?\d{6,15}$/.test(value)) {
-        if (msg) msg.textContent = t("lead.bad", "号码格式不对，请检查后再试。");
-        if (phone) phone.focus();
-        return;
-      }
-      if (!consent || !consent.checked) {
-        if (msg) msg.textContent = t("lead.noConsent", "需要先勾选同意。");
-        return;
-      }
-
-      if (msg) msg.textContent = t("lead.sending", "提交中…");
-      if (btn) btn.disabled = true;
-
-      fetch("/api/aigeneration/lead", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          phone: value,
-          consent: true,
-          lang: document.documentElement.getAttribute("lang") || "zh-Hans",
-          session_id: sessionId(),
-          vid: visitorId(),
-          href: location.href,
-          ref: document.referrer || "",
-        }),
-      })
-        .then(function (r) {
-          if (!r.ok) throw new Error("http_" + r.status);
-          if (msg) msg.textContent = t("lead.ok", "已收到，我们会联系你。");
-          form.classList.add("is-done");
-          send("nfaig_lead", { n: 1 });
-        })
-        .catch(function () {
-          if (msg) msg.textContent = t("lead.fail", "提交失败，请稍后再试。");
-          if (btn) btn.disabled = false;
-        });
-    });
-  }
-
-  function currentLang() {
-    return document.documentElement.getAttribute("lang") || "zh-Hans";
-  }
-
   /* expose for app.js / debugging */
   window.NF_TRACK = { session: sessionId, visitor: visitorId, send: send };
 })();

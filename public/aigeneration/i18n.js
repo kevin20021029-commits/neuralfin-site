@@ -97,19 +97,7 @@ window.NF_I18N = {
       "rail.up": "升级",
       "rail.year": "终点",
       "tile.open": "展开",
-      "qr.t": "扫一下，在手机上打开",
-      "lead.open": "留个手机号，活动结束后联系我们",
-      "lead.phone": "手机号",
-      "lead.ph": "手机号",
-      "lead.submit": "提交",
-      "lead.consent": "我同意 NeuralFin 为本次活动的后续联系使用该号码。",
-      "lead.note": "仅用于本次活动联系，不转交第三方；可随时要求查阅或删除。",
-      "lead.privacy": "隐私政策",
-      "lead.ok": "已收到，我们会联系你。",
-      "lead.bad": "号码格式不对，请检查后再试。",
-      "lead.noConsent": "需要先勾选同意。",
-      "lead.fail": "提交失败，请稍后再试。",
-      "lead.sending": "提交中…"
+      "qr.t": "扫一下，在手机上打开"
     }
   },
   "zh-Hant": {
@@ -210,19 +198,7 @@ window.NF_I18N = {
       "rail.up": "升級",
       "rail.year": "終點",
       "tile.open": "展開",
-      "qr.t": "掃一下，在手機上打開",
-      "lead.open": "留個手機號，活動結束後聯絡我們",
-      "lead.phone": "手機號",
-      "lead.ph": "手機號",
-      "lead.submit": "提交",
-      "lead.consent": "我同意 NeuralFin 為本次活動的後續聯絡使用該號碼。",
-      "lead.note": "僅用於本次活動聯絡，不轉交第三方；可隨時要求查閱或刪除。",
-      "lead.privacy": "隱私政策",
-      "lead.ok": "已收到，我們會聯絡你。",
-      "lead.bad": "號碼格式不對，請檢查後再試。",
-      "lead.noConsent": "需要先勾選同意。",
-      "lead.fail": "提交失敗，請稍後再試。",
-      "lead.sending": "提交中…"
+      "qr.t": "掃一下，在手機上打開"
     }
   },
   "en": {
@@ -323,19 +299,7 @@ window.NF_I18N = {
       "rail.up": "Upgrade",
       "rail.year": "End",
       "tile.open": "Open",
-      "qr.t": "Scan to open on your phone",
-      "lead.open": "Leave a number and we will follow up after the event",
-      "lead.phone": "Phone number",
-      "lead.ph": "Phone number",
-      "lead.submit": "Send",
-      "lead.consent": "I agree that NeuralFin may use this number to contact me about this event.",
-      "lead.note": "Used only to follow up on this event, never shared. Ask us to access or delete it any time.",
-      "lead.privacy": "Privacy policy",
-      "lead.ok": "Got it. We will be in touch.",
-      "lead.bad": "That number does not look right. Please check it.",
-      "lead.noConsent": "Please tick the consent box first.",
-      "lead.fail": "Could not send. Please try again.",
-      "lead.sending": "Sending…"
+      "qr.t": "Scan to open on your phone"
     }
   }
 };

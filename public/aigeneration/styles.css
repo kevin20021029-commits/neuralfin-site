@@ -1045,17 +1045,7 @@ html[lang="zh-Hant"] .stop-cd b { font-weight: 400; }
   .cd-u em { display: none; }
 }
 
-/* ---------- /aigeneration: QR hand-off + consent-based lead capture ---------- */
-
-.sr-only {
-  position: absolute;
-  width: 1px; height: 1px;
-  padding: 0; margin: -1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
-}
+/* ---------- /aigeneration: QR hand-off ---------- */
 
 .qr-block {
   margin-top: clamp(16px, 2.4vh, 26px);
@@ -1113,105 +1103,6 @@ html[lang="zh-Hant"] .stop-cd b { font-weight: 400; }
   overflow-wrap: anywhere;
 }
 
-.lead-open {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--ink-2);
-  font: 400 11.5px/1.5 var(--sans);
-  cursor: pointer;
-  text-align: left;
-  transition: color 0.2s var(--ease);
-}
-.lead-open:hover,
-.lead-open:focus-visible { color: var(--gold-hi); }
-.lead-open svg { flex: none; opacity: 0.7; transition: transform 0.2s var(--ease); }
-.lead-open.is-open svg { transform: rotate(90deg); }
-
-.lead-form {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-top: 2px;
-}
-
-.lead-field {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  background: rgba(255, 255, 255, 0.03);
-  padding: 4px 4px 4px 12px;
-}
-.lead-field:focus-within { border-color: rgba(224, 191, 122, 0.55); }
-
-.lead-field input {
-  flex: 1;
-  min-width: 0;
-  height: 34px;
-  border: 0;
-  background: none;
-  color: var(--ink);
-  font: 400 13px/1 var(--sans);
-  outline: none;
-}
-.lead-field input::placeholder { color: var(--ink-3); }
-
-.lead-submit {
-  flex: none;
-  height: 34px;
-  padding: 0 16px;
-  border: 0;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #e8cf9b, #c9a86a);
-  color: #16110a;
-  font: 600 12px/1 var(--sans);
-  letter-spacing: 0.02em;
-  cursor: pointer;
-  transition: filter 0.2s var(--ease), opacity 0.2s var(--ease);
-}
-.lead-submit:hover { filter: brightness(1.06); }
-.lead-submit:disabled { opacity: 0.6; cursor: default; }
-
-.lead-consent {
-  display: flex;
-  align-items: flex-start;
-  gap: 7px;
-  font: 400 10px/1.55 var(--sans);
-  color: var(--ink-2);
-  cursor: pointer;
-}
-.lead-consent input {
-  flex: none;
-  width: 13px;
-  height: 13px;
-  margin: 2px 0 0;
-  accent-color: #d9b878;
-}
-
-.lead-note {
-  margin: 0;
-  font: 400 9.5px/1.6 var(--sans);
-  color: var(--ink-3);
-}
-.lead-note a { color: rgba(224, 191, 122, 0.8); text-decoration: none; }
-.lead-note a:hover { text-decoration: underline; }
-
-.lead-msg {
-  margin: 0;
-  min-height: 0;
-  font: 400 10.5px/1.5 var(--sans);
-  color: var(--gold-hi);
-}
-.lead-msg:empty { display: none; }
-.lead-form.is-done .lead-field,
-.lead-form.is-done .lead-consent { display: none; }
-
 @media (max-width: 899px) {
   .qr-block { max-width: none; }
   .qr-img { width: 76px; height: 76px; }
@@ -1222,4 +1113,10 @@ html[lang="zh-Hant"] .stop-cd b { font-weight: 400; }
   .qr-block { margin-top: 12px; }
   .qr-img { width: 64px; height: 64px; }
   .qr-copy b { font-size: 11.5px; }
+}
+
+/* Hero: keep the title and download button off the page edge, nudge them inward.
+   Desktop only — on phones the nowrap title already fills the width. */
+@media (min-width: 900px) {
+  .hero { padding-left: clamp(18px, 2.6vw, 60px); }
 }

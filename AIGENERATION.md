@@ -1,7 +1,7 @@
-# /aigeneration — 活动落地页 + 行为监控
+# /aigeneration — 活动落地页 + 匿名行为监控
 
-线上地址：**https://www.neuralfin.ai/aigeneration**
-看板地址：**https://www.neuralfin.ai/aigeneration-admin**（沿用 `/backend` 的密码）
+线上页面：**https://www.neuralfin.ai/aigeneration**
+看板：**https://nbti.neuralfin.ai/dashboard → 左侧「站点 → AI Generation」**
 
 ---
 
@@ -18,26 +18,33 @@
 
 已用 OpenCV 解码回读验证，内容与上表一致。
 
-**为什么可以"以后不改"**：
-二维码里只有 `neuralfin.ai/aigeneration` 这一个路径，页面内容、样式、文案以后随便改，二维码都不用重印。
-`?src=qr` 只是归因标记，让看板能区分"扫码来的"和"别的方式来的"，不影响打开。
+**为什么可以“以后不改”**：二维码里只有 `neuralfin.ai/aigeneration` 这一个路径，
+页面内容、样式、文案以后随便改，二维码都不用重印。`?src=qr` 只是归因标记，
+让看板能区分“扫码来的”和“别的方式来的”，不影响打开。
 
 **如果以后真要换落地页**：不要改二维码，在服务器上给 `/aigeneration` 加一条 301 跳到新地址即可。
 
 ---
 
-## 2. 上线前必须做的一步（留资表）
+## 2. 看板（nbti.neuralfin.ai/dashboard）
 
-留资功能写入独立的 `aigeneration_leads` 表。表还不存在时，表单会提示"提交失败"，
-其余功能不受影响。
+左侧「站点」分组新增 **AI Generation**，数据来源与 NBTI 站点完全隔离：
 
-到 Supabase → SQL Editor 执行一次：
+- 只读 `events` 表里 `nfaig_*` 前缀的事件，不读 `page_view / test_completed / persona_result`。
+- 页面上**没有任何人格、题库、注册或身份信息**，也不采集联系方式。
+- 自带日期筛选：今日 / 近 7 天 / 近 30 天 / 近 90 天 / 全部，或手填 `起始日 — 结束日`，
+  按上海自然日（`+08:00`）切分。默认最近 7 天。
+- 指标：访问会话、独立访客、浏览量、平均活跃时长、只看就走比例、展开板块比例、
+  点击下载/外链比例、二维码曝光比例。
+- 分布：转化漏斗、日趋势、来源、设备、系统、浏览器、语言、国家/城市、时段、
+  板块展开次数与平均停留、滚动深度、点击去向。
+- **最近访客行为**：每个匿名会话一行，展示来源、设备、地区与行为路径（最多 60 条）。
 
-```
-db/aigeneration_leads.sql
-```
+登录沿用看板自己的 `dash-login` 令牌；看板 API 只接受 `X-Dash-Token` 请求头。
 
-（可重复执行，已存在的表不会被改动。）
+> 旧的 `www.neuralfin.ai/aigeneration-admin` 页面、`/api/aigeneration/stats` 和
+> `/api/aigeneration/lead` 已删除。Supabase 里若还留着 `aigeneration_leads` 表，
+> 不再有任何代码写入；需要的话手动 `drop table public.aigeneration_leads;`。
 
 ---
 
@@ -56,85 +63,63 @@ db/aigeneration_leads.sql
 
 ### 不采集
 
-- 姓名、手机号、邮箱（除非访客自己在留资框里填并勾选同意）
+- **姓名、手机号、邮箱——页面上没有留资表单，也没有任何联系方式入口**
 - IP 地址、精确定位
 - Cookie、跨站标识、设备指纹（canvas / 字体 / GPU 探针）
 - 键盘输入内容、剪贴板
+- 人格结果、答题内容
 
 浏览器开启 Do Not Track 时，整个追踪脚本不加载。
 
-### 与 12/one 完全隔离
+### 与 12/one、NBTI 完全隔离
 
 `/aigeneration` 用 `nfaig_*` 事件前缀，`/12/one` 的看板只读 `nf2027_*`，
-两边数据不会互相污染。
+NBTI 站点读自己的 `page_view` 等事件，三边数据不会互相污染。
 
 ### 事件清单
 
 `nfaig_view` · `nfaig_scroll` · `nfaig_heartbeat` · `nfaig_room_open` ·
-`nfaig_room_close` · `nfaig_cta_click` · `nfaig_qr_view` · `nfaig_leave` · `nfaig_lead`
+`nfaig_room_close` · `nfaig_cta_click` · `nfaig_qr_view` · `nfaig_leave`
 
 ---
 
-## 4. 留资（唯一涉及个人资料的部分）
+## 4. 本地验证
 
-页面上是一个可展开的小表单，不是弹窗、不挡内容：
-
-- 必填手机号 + 必勾同意，两者缺一不提交
-- 写入 `aigeneration_leads`，**不和行为事件混表**
-- 同一号码重复提交会刷新 `consent_at`，不会堆重复行
-- 表只对 service role 开放（RLS 打开，无 anon 权限）
-
-对应《个人资料（私隐）条例》要满足的事，目前页面已写明：用途（本次活动跟进）、
-不转交第三方、可要求查阅或删除，并链接到隐私政策。
-
-**还需要你补的两件事**：
-
-1. 保留期限。建议在活动结束后 12 个月内删除，可定期执行：
-   `delete from aigeneration_leads where consent_at < now() - interval '12 months';`
-2. 删除请求的处理人。目前只能由运维用 service role 按号码删除，没有自助入口。
-
----
-
-## 5. 看板
-
-`/aigeneration-admin`，密码与 `/backend` 相同（`DASH_PASSWORD`）。
-
-- 顶部切换 今日 / 近 7 天 / 近 30 天 / 全部
-- 指标：会话、独立访客、平均活跃时长、只看就走比例、二维码曝光、展开板块、点击下载、留资
-- 转化漏斗：访问 → 展开板块 → 点击下载/外链 → 留资
-- 来源、设备、系统、浏览器、地区、语言、时段分布
-- 板块展开次数与平均停留、滚动深度
-- **最近访客行为**：每个会话一条时间线（看到了什么、点了什么、停留多久）
-- 最近留资（号码打码显示）
-
-数据缓存 30 秒，页面每 60 秒自动刷新。
-
----
-
-## 6. 本地验证
+页面：
 
 ```bash
+cd neuralfin-site
 npx next dev -p 4191
-# 页面（dev 不套 vercel rewrite，要带 index.html）
+# dev 不套 vercel rewrite，要带 index.html
 open http://localhost:4191/aigeneration/index.html
-# 看板
-open http://localhost:4191/aigeneration-admin/index.html
 ```
 
-改完文案或样式，记得把 `index.html` 里的 `?v=` 版本号加一，否则老访客吃缓存。
+看板：
+
+- `dashboard.html` 是静态页，`api/aig-stats.js` 是 Vercel 函数；
+  本地要同时起静态服务和函数（`vercel dev` 或自建 server 转调 handler）。
+- 函数依赖环境变量 `SUPABASE_URL`、`SUPABASE_SECRET_KEY`（或 `SUPABASE_SERVICE_KEY`）、`DASH_TOKEN`。
+- 直接调接口自测：
+
+```bash
+curl -s "https://nbti.neuralfin.ai/api/aig-stats?from=2026-12-01&to=2026-12-14" \
+  -H "X-Dash-Token: $DASH_TOKEN"
+```
+
+改完落地页文案或样式，记得把 `index.html` 里的 `?v=` 版本号加一，否则老访客吃缓存。
 
 ---
 
-## 7. 文件清单
+## 5. 文件清单
 
 ```
-public/aigeneration/            页面本体 + 二维码 + 5 张图
-public/aigeneration-admin/      看板（纯静态）
-app/api/aigeneration/lead/      留资写入（限流 10 次/分钟/IP）
-app/api/aigeneration/stats/     看板数据（需登录）
-lib/backend/aigeneration.ts     聚合逻辑
+public/aigeneration/            落地页 + 二维码 + 5 张图
+public/aigeneration/track.js    匿名埋点（cookieless，DNT 短路）
+app/api/track/route.ts          埋点写入入口（nfaig_* 与 nf2027_* 共用）
+lib/campaign/events.ts          nfaig_* 事件白名单
 lib/campaign/ua.ts              UA → 设备/系统/浏览器
-lib/campaign/events.ts          nfaig_* 事件白名单（与 nf2027_* 并列）
-app/api/track/route.ts          统一埋点入口（两个事件族共用）
-db/aigeneration_leads.sql       留资表建表语句
+
+NBTIMVP16（nbti.neuralfin.ai）
+dashboard.html                  看板外壳 + AI Generation 视图（viewAig）
+api/aig-stats.js                AI Generation 聚合接口（需 X-Dash-Token）
 ```
