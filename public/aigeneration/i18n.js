@@ -112,6 +112,10 @@ window.NF_I18N = {
       "rail.dls": "德林证券",
       "rail.fo": "德林家族办公室",
       "rail.df": "德林数字金融",
+      "rail.s.nf": "NeuralFin",
+      "rail.s.dls": "证券",
+      "rail.s.fo": "家办",
+      "rail.s.df": "数字金融",
 
       "dlm.kicker": "DOWNLOAD NEURALFIN",
       "dlm.title": "选择下载方式",
@@ -241,6 +245,10 @@ window.NF_I18N = {
       "rail.dls": "德林證券",
       "rail.fo": "德林家族辦公室",
       "rail.df": "德林數字金融",
+      "rail.s.nf": "NeuralFin",
+      "rail.s.dls": "證券",
+      "rail.s.fo": "家辦",
+      "rail.s.df": "數字金融",
 
       "dlm.kicker": "DOWNLOAD NEURALFIN",
       "dlm.title": "選擇下載方式",
@@ -370,6 +378,10 @@ window.NF_I18N = {
       "rail.dls": "DL Securities",
       "rail.fo": "Family Office",
       "rail.df": "Digital Finance",
+      "rail.s.nf": "NeuralFin",
+      "rail.s.dls": "Broker",
+      "rail.s.fo": "Family",
+      "rail.s.df": "Digital",
 
       "dlm.kicker": "DOWNLOAD NEURALFIN",
       "dlm.title": "Choose how to install",

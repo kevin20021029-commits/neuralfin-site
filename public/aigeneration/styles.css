@@ -1167,6 +1167,7 @@ html[lang="en"] .hero-title {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.rail button .rl-short { display: none; }
 .rail button:hover {
   color: var(--ink);
   background: rgba(255, 255, 255, 0.045);
@@ -1378,95 +1379,335 @@ dialog.modal::backdrop {
 
 /* ==================== MOBILE & TABLET (< 900px, QR SCAN FIRST) ==================== */
 @media (max-width: 899px) {
-  :root { --gutter: var(--pad); }
-  .nav { height: 56px; }
-  .group-lock img { height: 32px; }
-
-  .stage {
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding-bottom: 24px;
+  :root {
+    --pad: 16px;
+    --gutter: 16px;
+    --radius-card: 18px;
   }
-  .stage::-webkit-scrollbar { display: none; }
 
-  .hero { padding: 18px 0 24px; }
-  .hero-title { font-size: clamp(2.5rem, 1.7rem + 5.5vw, 3.5rem); }
+  /* Natural full-page scroll on overview (no bottom-bar chopping), locked 100dvh when a room is open */
+  html, body { height: auto; min-height: 100%; }
+  body { overflow-y: auto; overflow-x: hidden; }
+  body:has(.app.is-open) { overflow: hidden; height: 100%; }
+
+  .app {
+    height: auto;
+    min-height: 100svh;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+  .app.is-open {
+    height: 100svh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  /* Top bar */
+  .nav {
+    position: sticky;
+    top: 0;
+    height: 54px;
+    background: rgba(7, 9, 7, 0.78);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(224, 191, 122, 0.08);
+    gap: 8px;
+  }
+  .group-lock img { height: 28px; }
+  .nav-right { gap: 6px; }
+  .nav-back {
+    height: 29px;
+    padding: 0 10px 0 7px;
+    gap: 4px;
+    font-size: 0.73rem;
+  }
+  .nav-back svg { width: 12px; height: 12px; }
+  .langs { padding: 2px; gap: 1px; }
+  .langs button {
+    min-width: 24px;
+    height: 23px;
+    padding: 0 6px;
+    font-size: 0.68rem;
+  }
+
+  /* Stage & Hero */
+  .stage {
+    flex: 1 0 auto;
+    overflow: visible;
+    padding: 6px var(--gutter) 18px;
+  }
+  .hero {
+    padding: 12px 0 18px;
+  }
+  .hero-title {
+    font-size: clamp(2.15rem, 1.4rem + 4.8vw, 2.85rem);
+    line-height: 1.08;
+  }
+  html[lang="en"] .hero-title {
+    font-size: clamp(2rem, 1.3rem + 4.2vw, 2.6rem);
+  }
   .hero-actions {
-    margin-top: 22px;
+    margin-top: 16px;
     flex-direction: column;
     align-items: stretch;
+    gap: 9px;
   }
-  .hero-actions .btn { width: 100%; height: 48px; }
+  .hero-dl {
+    width: 100%;
+    height: 46px;
+    font-size: 0.9rem;
+  }
+  .btn-promo {
+    width: 100%;
+    height: 40px;
+    font-size: 0.8rem;
+    padding: 0 14px;
+  }
 
+  /* Overview Bento Cards */
   .panel { flex: none; overflow: visible; }
   .map {
     height: auto;
     grid-template-columns: 1fr;
     grid-template-rows: none;
-    gap: 12px;
+    gap: 11px;
   }
 
+  /* 01 Flagship Card: clean side-by-side split on mobile so hero + card 01 + card 02 peek fit cleanly */
   .mcard-nf {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto;
+    grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
+    grid-template-rows: 1fr;
+    min-height: 172px;
   }
+  .mcard-nf-left {
+    padding: 16px 2px 15px 16px;
+    gap: 8px;
+  }
+  .nf-mark { width: 21px; height: 21px; border-radius: 5px; }
+  .nf-word { height: 12px; }
+  .mcard-nf .mcard-copy { gap: 5px; }
+  .mcard-nf .mcard-title {
+    font-size: clamp(1.06rem, 0.92rem + 0.9vw, 1.24rem);
+    line-height: 1.26;
+    text-wrap: balance;
+  }
+  .mcard-nf .mcard-sub { font-size: 0.78rem; }
+  .mcard-nf .mcard-foot { padding-top: 2px; justify-content: flex-start; }
+  .mcard-cta-inline { font-size: 0.74rem; }
+
   .mcard-art {
-    order: -1;
-    aspect-ratio: 16 / 10;
-    padding: 12px 16px 4px;
+    order: 0;
+    aspect-ratio: auto;
+    padding: 10px 8px 10px 0;
   }
   .mcard-art img {
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
-    mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 100%);
   }
-  .mcard-nf-left { padding: 12px 18px 16px; gap: 10px; }
-  .mcard-sub-item { padding: 18px 18px 16px; gap: 12px; }
+  .mcard-art-index {
+    top: 10px;
+    right: 10px;
+    padding: 3px 7px;
+    font-size: 0.62rem;
+  }
 
-  .app.is-open .stage { overflow: hidden; padding-bottom: 0; }
-  .app.is-open .panel { flex: 1 1 auto; overflow: hidden; }
+  /* 02-05 Compact Sub-Cards */
+  .mcard-sub-item {
+    padding: 15px 16px 14px;
+    gap: 9px;
+  }
+  .mcard-head { gap: 10px; }
+  .mcard-logo-box {
+    height: 36px;
+    padding: 4px 8px;
+    border-radius: 10px;
+  }
+  .mcard-logo-box img { height: 24px; max-width: 68px; }
+  .mcard-logo-box.is-wide img { height: 17px; max-width: 72px; }
+  .mcard-head-meta {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 7px;
+  }
+  .mcard-num { font-size: 0.66rem; }
+  .mcard-tag { font-size: 0.78rem; }
+  .mcard-go { width: 28px; height: 28px; font-size: 0.82rem; }
+
+  .mcard-copy { gap: 4px; margin: 0; }
+  .mcard-title { font-size: 1.18rem; line-height: 1.24; }
+  .mcard-sub { font-size: 0.8rem; line-height: 1.5; }
+  .mcard-foot.is-end { justify-content: flex-start; padding-top: 2px; }
+  .mcard-reward { font-size: 0.7rem; padding: 4px 10px; }
+
+  /* Footer: natural bottom on overview, hidden inside open rooms so no triple-stacked bottom bar */
+  .foot {
+    height: auto;
+    padding: 14px var(--gutter) calc(16px + env(safe-area-inset-bottom, 0px));
+    margin-top: 4px;
+    font-size: 0.7rem;
+  }
+  .app.is-open .foot { display: none; }
+
+  /* Open Room Layout */
+  .app.is-open .stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    padding: 4px var(--gutter) 0;
+  }
+  .app.is-open .panel {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 calc(100% - 26px), transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 calc(100% - 26px), transparent 100%);
+  }
   .room {
     overflow-y: auto;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
     justify-content: flex-start;
-    padding: 8px 0 28px;
+    padding: 6px 0 38px;
     scrollbar-width: none;
   }
   .room::-webkit-scrollbar { display: none; }
-  .room-grid { flex: none; justify-content: flex-start; gap: 20px; }
+
+  .room-grid {
+    flex: none;
+    justify-content: flex-start;
+    gap: 16px;
+  }
   .room-side { order: -1; }
-  .room-cta { width: 100%; }
+  .side-stage { gap: 8px; }
+  .ad-shot { border-radius: 16px; }
+  .side-caption { padding: 0 2px; }
+  .side-quote { font-size: 0.78rem; }
+  .side-meta { font-size: 0.62rem; }
 
-  .landing { padding: 16px 16px 14px; gap: 10px; }
-  .landing-chips { gap: 8px; }
-  .chip { min-height: 40px; font-size: 0.78rem; padding: 7px 8px; }
-  .landing-input { height: 46px; padding: 0 6px 0 14px; }
-  .landing-input span { font-size: 0.8rem; }
-  .landing-input b { width: 32px; height: 32px; }
+  .room-main { gap: 12px; }
+  .room-head { gap: 8px; }
+  .room-kicker { padding: 4px 10px 4px 5px; gap: 6px; }
+  .rk-num { width: 20px; height: 20px; font-size: 0.64rem; }
+  .rk-text { font-size: 0.72rem; }
 
-  .code-stage { aspect-ratio: auto; min-height: 310px; }
-  .hybrid-body { max-width: 100%; }
+  .room h2 {
+    font-size: clamp(1.62rem, 1.25rem + 2.4vw, 2.05rem);
+    line-height: 1.18;
+  }
+  .room-lede {
+    font-size: 0.84rem;
+    line-height: 1.62;
+  }
+
+  /* Move CTA button above the 3 detail bullets on mobile so users see primary action right away */
+  .room-cta {
+    order: 2;
+    width: 100%;
+    height: 44px;
+    margin-top: 2px;
+    font-size: 0.88rem;
+  }
+  .feats {
+    order: 3;
+    gap: 10px;
+    margin-top: 4px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .feats li { gap: 11px; }
+  .feat-ico { width: 32px; height: 32px; border-radius: 9px; }
+  .feat-ico svg { width: 15px; height: 15px; }
+  .feat-body { gap: 2px; }
+  .feat-body b { font-size: 0.84rem; }
+  .feat-body span { font-size: 0.77rem; line-height: 1.48; }
+
+  /* Room 03 ARTi Landing Card on Mobile */
+  .landing {
+    border-radius: 16px;
+    padding: 15px 14px 13px;
+    gap: 9px;
+  }
+  .win-brand { font-size: 0.78rem; gap: 6px; }
+  .win-brand img { width: 17px; height: 17px; }
+  .win-brand em { font-size: 0.94rem; }
+  .win-live { font-size: 0.68rem; }
+  .landing-h {
+    font-size: clamp(1.36rem, 1.1rem + 1.6vw, 1.62rem);
+    line-height: 1.22;
+  }
+  .landing-sub { font-size: 0.74rem; line-height: 1.5; text-wrap: pretty; }
+  .landing-chips { gap: 7px; margin-top: 2px; }
+  .chip {
+    min-height: 38px;
+    font-size: 0.74rem;
+    padding: 6px 7px;
+    border-radius: 9px;
+  }
+  .landing-input {
+    height: 44px;
+    padding: 0 6px 0 13px;
+    border-radius: 11px;
+  }
+  .landing-input span { font-size: 0.77rem; }
+  .landing-input b { width: 30px; height: 30px; font-size: 0.9rem; }
+  .landing-note { font-size: 0.7rem; }
+
+  /* Room 04 & 05 Hybrid Stage on Mobile: crisp compact card without dark dead space */
+  .code-stage {
+    aspect-ratio: auto;
+    min-height: 0;
+    border-radius: 16px;
+  }
+  .hybrid-stage { padding: 15px 15px 14px; }
+  .hybrid-fg { gap: 10px; }
+  .stage-brand { font-size: 0.64rem; }
+  .hybrid-body { max-width: 100%; gap: 8px; margin: 0; }
+  .hybrid-h { font-size: 1.38rem; }
+  .hybrid-p { font-size: 0.77rem; line-height: 1.5; max-width: 30ch; }
+  .hybrid-pills { gap: 6px; }
+  .hybrid-pills button { padding: 6px 10px; font-size: 0.7rem; }
+  .hybrid-detail { padding: 9px 11px; font-size: 0.74rem; line-height: 1.48; }
+
   .hybrid-photo {
     left: auto;
-    right: 0;
-    width: 165%;
+    right: -6%;
+    width: 135%;
     max-width: none;
-    object-position: 100% 42%;
-    -webkit-mask-image: linear-gradient(112deg, transparent 0%, transparent 28%, rgba(0, 0, 0, 0.72) 60%, #000 100%);
-    mask-image: linear-gradient(112deg, transparent 0%, transparent 28%, rgba(0, 0, 0, 0.72) 60%, #000 100%);
+    object-position: 92% 30%;
+    opacity: 0.88;
+    -webkit-mask-image: linear-gradient(125deg, transparent 0%, transparent 32%, rgba(0, 0, 0, 0.7) 64%, #000 100%);
+    mask-image: linear-gradient(125deg, transparent 0%, transparent 32%, rgba(0, 0, 0, 0.7) 64%, #000 100%);
+  }
+  .hybrid-df .hybrid-photo {
+    object-position: 95% 20%;
   }
   .hybrid-scrim {
     background:
-      linear-gradient(108deg, #0b0d0a 0%, rgba(11, 13, 10, 0.88) 42%, rgba(11, 13, 10, 0.32) 78%, rgba(11, 13, 10, 0.14) 100%),
-      linear-gradient(0deg, #0b0d0a 0%, rgba(11, 13, 10, 0.65) 38%, transparent 72%);
+      linear-gradient(112deg, #0b0d0a 0%, rgba(11, 13, 10, 0.88) 46%, rgba(11, 13, 10, 0.34) 78%, rgba(11, 13, 10, 0.12) 100%),
+      linear-gradient(0deg, #0b0d0a 0%, rgba(11, 13, 10, 0.72) 32%, transparent 68%);
   }
 
-  .rail { height: 50px; gap: 2px; padding: 4px; margin-bottom: 6px; }
-  .rail button { height: 40px; gap: 0; padding: 0 4px; }
+  /* Bottom Floating Rail Dock: zero truncation, clean single bottom bar with iOS safe-area */
+  .rail {
+    height: 48px;
+    width: calc(100% - 24px);
+    gap: 2px;
+    padding: 4px;
+    margin: 2px auto calc(10px + env(safe-area-inset-bottom, 0px));
+    background: rgba(11, 14, 11, 0.9);
+  }
+  .rail button {
+    height: 38px;
+    gap: 0;
+    padding: 0 4px;
+  }
   .rail button b { display: none; }
-  .rail button span { font-size: 0.72rem; }
+  .rail button .rl-full { display: none; }
+  .rail button .rl-short {
+    display: inline;
+    font-size: 0.74rem;
+    letter-spacing: 0.01em;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

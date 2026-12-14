@@ -15,6 +15,7 @@
   var currentLang = "zh-Hans";
   var active = null;
   var savedRect = null;
+  var savedScrollY = 0;
   var lastFocus = null;
   var closeTimer = 0;
   var openResetTimer = 0;
@@ -193,9 +194,11 @@
     var firstOpen = !app.classList.contains("is-open");
     if (firstOpen) {
       lastFocus = document.activeElement;
+      savedScrollY = window.scrollY || window.pageYOffset || 0;
       savedRect = tiles[key] ? tiles[key].getBoundingClientRect() : null;
       if (tiles[key]) tiles[key].style.transform = "";
       app.classList.add("is-open");
+      if (window.innerWidth < 900) window.scrollTo(0, 0);
       if (navClose) navClose.hidden = false;
     }
 
@@ -271,6 +274,9 @@
         }
       });
       try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+      if (window.innerWidth < 900 && savedScrollY > 0) {
+        window.scrollTo(0, savedScrollY);
+      }
       if (lastFocus && lastFocus.focus) {
         try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
       }
