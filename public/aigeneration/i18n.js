@@ -96,8 +96,7 @@ window.NF_I18N = {
       "rail.play": "趣玩",
       "rail.up": "升级",
       "rail.year": "终点",
-      "tile.open": "展开",
-      "qr.t": "扫一下，在手机上打开"
+      "tile.open": "展开"
     }
   },
   "zh-Hant": {
@@ -197,8 +196,7 @@ window.NF_I18N = {
       "rail.play": "趣玩",
       "rail.up": "升級",
       "rail.year": "終點",
-      "tile.open": "展開",
-      "qr.t": "掃一下，在手機上打開"
+      "tile.open": "展開"
     }
   },
   "en": {
@@ -298,8 +296,7 @@ window.NF_I18N = {
       "rail.play": "Play",
       "rail.up": "Upgrade",
       "rail.year": "End",
-      "tile.open": "Open",
-      "qr.t": "Scan to open on your phone"
+      "tile.open": "Open"
     }
   }
 };

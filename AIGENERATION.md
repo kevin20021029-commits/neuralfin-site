@@ -5,18 +5,17 @@
 
 ---
 
-## 1. 二维码（已定稿，不要再改）
+## 1. 二维码（仅线下印刷；页面已不展示）
 
 | 项目 | 值 |
 |---|---|
 | 编码内容 | `https://www.neuralfin.ai/aigeneration?src=qr` |
 | 印刷用矢量 | `public/aigeneration/assets/qr-print.svg`（24 倍缩放，纯黑 #000 底白） |
 | 屏显 / 备用位图 | `public/aigeneration/assets/qr.png`（1800×1800） |
-| 页内展示 | `public/aigeneration/assets/qr.svg`（84px 白底卡片） |
 | 纠错等级 | H（约 30% 污损仍可读） |
 | 静区 | 4 模块 |
 
-已用 OpenCV 解码回读验证，内容与上表一致。
+已用 OpenCV 解码回读验证，内容与上表一致。页面上的二维码卡片与“扫一下，在手机上打开”文案已删除，印刷文件仍保留。
 
 **为什么可以“以后不改”**：二维码里只有 `neuralfin.ai/aigeneration` 这一个路径，
 页面内容、样式、文案以后随便改，二维码都不用重印。`?src=qr` 只是归因标记，
@@ -35,7 +34,7 @@
 - 自带日期筛选：今日 / 近 7 天 / 近 30 天 / 近 90 天 / 全部，或手填 `起始日 — 结束日`，
   按上海自然日（`+08:00`）切分。默认最近 7 天。
 - 指标：访问会话、独立访客、浏览量、平均活跃时长、只看就走比例、展开板块比例、
-  点击下载/外链比例、二维码曝光比例。
+  点击下载/外链比例、滚动过半比例。
 - 分布：转化漏斗、日趋势、来源、设备、系统、浏览器、语言、国家/城市、时段、
   板块展开次数与平均停留、滚动深度、点击去向。
 - **最近访客行为**：每个匿名会话一行，展示来源、设备、地区与行为路径（最多 60 条）。
@@ -57,7 +56,7 @@
 | 入口 | 来源站（referrer 域名）、`utm_*`、`?src=`、落地路径 |
 | 设备 | 手机/平板/桌面、系统、浏览器、是否微信等内置浏览器、屏幕尺寸、视口、DPR、内存、CPU 核数 |
 | 环境 | 语种、时区、网络类型、深浅色 |
-| 行为 | 页面访问、滚动 25/50/75/100%、展开/关闭板块及停留时长、点击下载或外链、看到二维码、心跳（20 秒一次活跃时长）、离开 |
+| 行为 | 页面访问、滚动 25/50/75/100%、展开/关闭板块及停留时长、点击下载或外链、心跳（20 秒一次活跃时长）、离开 |
 | 地区 | 国家 / 城市（来自 Vercel 边缘请求头，**不落 IP**） |
 | 回访 | 一个随机访客编号（localStorage），无法反查身份 |
 
@@ -79,7 +78,7 @@ NBTI 站点读自己的 `page_view` 等事件，三边数据不会互相污染�
 ### 事件清单
 
 `nfaig_view` · `nfaig_scroll` · `nfaig_heartbeat` · `nfaig_room_open` ·
-`nfaig_room_close` · `nfaig_cta_click` · `nfaig_qr_view` · `nfaig_leave`
+`nfaig_room_close` · `nfaig_cta_click` · `nfaig_leave`
 
 ---
 
@@ -96,13 +95,14 @@ open http://localhost:4191/aigeneration/index.html
 
 看板：
 
-- `dashboard.html` 是静态页，`api/aig-stats.js` 是 Vercel 函数；
+- `dashboard.html` 是静态页，AI Generation 聚合逻辑在共享模块 `api/_aig-stats.js`，
+  由 `api/stats.js?mode=aig` 分派（Hobby 版 12 个函数上限已满，不能再加路由）；
   本地要同时起静态服务和函数（`vercel dev` 或自建 server 转调 handler）。
 - 函数依赖环境变量 `SUPABASE_URL`、`SUPABASE_SECRET_KEY`（或 `SUPABASE_SERVICE_KEY`）、`DASH_TOKEN`。
 - 直接调接口自测：
 
 ```bash
-curl -s "https://nbti.neuralfin.ai/api/aig-stats?from=2026-12-01&to=2026-12-14" \
+curl -s "https://nbti.neuralfin.ai/api/stats?mode=aig&from=2026-12-01&to=2026-12-14" \
   -H "X-Dash-Token: $DASH_TOKEN"
 ```
 
@@ -113,7 +113,7 @@ curl -s "https://nbti.neuralfin.ai/api/aig-stats?from=2026-12-01&to=2026-12-14" 
 ## 5. 文件清单
 
 ```
-public/aigeneration/            落地页 + 二维码 + 5 张图
+public/aigeneration/            落地页 + 图片素材
 public/aigeneration/track.js    匿名埋点（cookieless，DNT 短路）
 app/api/track/route.ts          埋点写入入口（nfaig_* 与 nf2027_* 共用）
 lib/campaign/events.ts          nfaig_* 事件白名单
@@ -121,5 +121,5 @@ lib/campaign/ua.ts              UA → 设备/系统/浏览器
 
 NBTIMVP16（nbti.neuralfin.ai）
 dashboard.html                  看板外壳 + AI Generation 视图（viewAig）
-api/aig-stats.js                AI Generation 聚合接口（需 X-Dash-Token）
+api/_aig-stats.js               AI Generation 聚合逻辑（经 /api/stats?mode=aig 调用）
 ```

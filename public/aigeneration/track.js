@@ -251,24 +251,6 @@
     }).observe(room, { attributes: true, attributeFilter: ["class"] });
   });
 
-  /* the QR only matters if it was actually on screen */
-  var qr = document.getElementById("qrCard");
-  if (qr && "IntersectionObserver" in window) {
-    var seen = false;
-    var io = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (seen || !entry.isIntersecting) return;
-          seen = true;
-          send("nfaig_qr_view", { n: 1 });
-          io.disconnect();
-        });
-      },
-      { threshold: 0.6 }
-    );
-    io.observe(qr);
-  }
-
   /* expose for app.js / debugging */
   window.NF_TRACK = { session: sessionId, visitor: visitorId, send: send };
 })();
