@@ -42,6 +42,20 @@ const AIG_NUM = new Set([
   "mem",
   "cores",
   "n",
+  "px",
+  "py",
+  "rtt",
+  "downlink",
+  "touch",
+  "reduced",
+  "android",
+  "after_ms",
+  "ttfb",
+  "dcl",
+  "load",
+  "fcp",
+  "lcp",
+  "streams",
 ]);
 
 const AIG_STR: Record<string, number> = {
@@ -56,7 +70,99 @@ const AIG_STR: Record<string, number> = {
   conn: 16,
   color: 16,
   ts: 24,
+  // client environment / device hints
+  langs: 120,
+  display: 16,
+  net_type: 16,
+  uad: 120,
+  uadm: 4,
+  uadp: 32,
+  hw_model: 64,
+  plat_ver: 32,
+  arch: 24,
+  bitness: 8,
+  // ad attribution (current click + first touch)
+  gclid: 120,
+  fbclid: 120,
+  ft_path: 200,
+  ft_ref: 80,
+  ft_src: 32,
+  ft_us: 64,
+  ft_um: 64,
+  ft_uc: 64,
+  ft_gclid: 120,
+  ft_fbclid: 120,
+  ft_ts: 24,
+  // click heatmap / download funnel / room sequence
+  ty: 16,
+  lbl: 60,
+  store: 16,
+  via: 16,
+  seq: 120,
+  // server-derived (headers win over body)
+  region: 64,
+  continent: 8,
+  tz_geo: 64,
+  postal: 16,
+  lat: 16,
+  lon: 16,
+  accept_lang: 200,
+  referer: 600,
+  ch_ua: 200,
+  ch_mobile: 4,
+  ch_platform: 40,
+  ch_model: 64,
+  ch_platv: 32,
+  ch_arch: 24,
+  ch_bitness: 8,
+  model: 64,
+  osv: 16,
+  bv: 16,
+  asn: 16,
+  asn_org: 80,
 };
+
+// ASN / network org is not sent by Vercel — resolve it from ipinfo.io with a
+// short timeout and an in-memory cache. Failure never blocks the event.
+const NET_TTL_MS = 6 * 3600_000;
+const netCache = new Map<string, { asn: string; org: string; exp: number }>();
+const IPINFO_TOKEN = process.env.IPINFO_TOKEN ?? "";
+
+async function lookupNet(ip: string): Promise<{ asn?: string; asn_org?: string }> {
+  if (!ip || ip === "unknown" || /^(127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|::1|fc|fd)/i.test(ip)) return {};
+  const now = Date.now();
+  const cached = netCache.get(ip);
+  if (cached && cached.exp > now) {
+    return { asn: cached.asn || undefined, asn_org: cached.org || undefined };
+  }
+  const remember = (asn: string, org: string, ttl: number) => {
+    if (netCache.size > 5000) netCache.clear();
+    netCache.set(ip, { asn, org, exp: Date.now() + ttl });
+  };
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    const ctrl = new AbortController();
+    timer = setTimeout(() => ctrl.abort(), 1200);
+    const url = `https://ipinfo.io/${encodeURIComponent(ip)}/json${IPINFO_TOKEN ? `?token=${encodeURIComponent(IPINFO_TOKEN)}` : ""}`;
+    const res = await fetch(url, { signal: ctrl.signal, headers: { accept: "application/json" } });
+    clearTimeout(timer);
+    if (!res.ok) {
+      remember("", "", 5 * 60_000);
+      return {};
+    }
+    const data = (await res.json()) as { org?: unknown };
+    const raw = typeof data.org === "string" ? data.org : "";
+    const m = /^(AS\d+)\s+(.*)$/.exec(raw);
+    const asn = m ? m[1] : "";
+    const org = clip(m ? m[2] : raw, 80) ?? "";
+    remember(asn, org, NET_TTL_MS);
+    return { asn: asn || undefined, asn_org: org || undefined };
+  } catch {
+    if (timer) clearTimeout(timer);
+    remember("", "", 5 * 60_000);
+    return {};
+  }
+}
 
 function rateLimited(ip: string): boolean {
   const now = Date.now();
@@ -102,9 +208,9 @@ function fromUrl(raw: unknown): Record<string, string> {
   out.path = clip(url.pathname, 200) ?? "";
   const src = url.searchParams.get("src");
   if (src) out.src = clip(src, 32) ?? "";
-  for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) {
+  for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid"]) {
     const value = url.searchParams.get(key);
-    if (value) out[key] = clip(value, 64) ?? "";
+    if (value) out[key] = clip(value, key === "gclid" || key === "fbclid" ? 120 : 64) ?? "";
   }
   return out;
 }
@@ -165,6 +271,9 @@ export async function POST(request: NextRequest) {
   params.os = ua.os;
   params.browser = ua.browser;
   if (ua.webview) params.webview = ua.webview;
+  if (ua.model) params.model = ua.model;
+  if (ua.osv) params.osv = ua.osv;
+  if (ua.bv) params.bv = ua.bv;
 
   if (isCampaign) {
     const room = typeof body.room === "string" && (ROOMS as readonly string[]).includes(body.room) ? body.room : undefined;
@@ -187,6 +296,32 @@ export async function POST(request: NextRequest) {
     }
     Object.assign(params, fromUrl(body.href));
     Object.assign(params, fromReferrer(body.ref));
+
+    // Server-observed signals (headers win over anything the client claimed).
+    const h = request.headers;
+    const headerMap: [string, string][] = [
+      ["region", "x-vercel-ip-country-region"],
+      ["continent", "x-vercel-ip-continent"],
+      ["tz_geo", "x-vercel-ip-timezone"],
+      ["lat", "x-vercel-ip-latitude"],
+      ["lon", "x-vercel-ip-longitude"],
+      ["postal", "x-vercel-ip-postal-code"],
+      ["accept_lang", "accept-language"],
+      ["referer", "referer"],
+      ["ch_ua", "sec-ch-ua"],
+      ["ch_mobile", "sec-ch-ua-mobile"],
+      ["ch_platform", "sec-ch-ua-platform"],
+      ["ch_model", "sec-ch-ua-model"],
+      ["ch_platv", "sec-ch-ua-platform-version"],
+      ["ch_arch", "sec-ch-ua-arch"],
+      ["ch_bitness", "sec-ch-ua-bitness"],
+    ];
+    for (const [key, header] of headerMap) {
+      const value = decodeHeader(h.get(header), key === "referer" || key === "accept_lang" || key === "ch_ua" ? 600 : 80);
+      const max = AIG_STR[key];
+      if (value) params[key] = clip(value, max);
+    }
+    Object.assign(params, await lookupNet(ipOf(request)));
   }
 
   const page = (PAGES as readonly string[]).includes(String(body.page))

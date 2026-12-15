@@ -45,6 +45,12 @@ export const AIG_EVENTS = [
   "nfaig_room_close",
   "nfaig_cta_click",
   "nfaig_leave",
+  "nfaig_env",
+  "nfaig_perf",
+  "nfaig_click",
+  "nfaig_dl_modal",
+  "nfaig_dl_store",
+  "nfaig_dl_exit",
 ] as const;
 export type AigEventName = (typeof AIG_EVENTS)[number];
 

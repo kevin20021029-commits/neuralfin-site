@@ -468,9 +468,18 @@
     return /Android|HarmonyOS|OpenHarmony/i.test(navigator.userAgent);
   }
 
+  // track.js is deferred and loads after this file — look it up at call time.
+  function dlTrack(method, a, b) {
+    var t = window.NF_TRACK;
+    if (t && typeof t[method] === "function") {
+      try { t[method](a, b); } catch (e) {}
+    }
+  }
+
   function openDlm() {
     if (!dlm) return;
     var android = isAndroid();
+    dlTrack("dlModal", { via: "button", android: android });
     if (dlmIos) dlmIos.hidden = android;
     if (dlmPlay) {
       dlmPlay.classList.toggle("btn-gold", android);
@@ -494,6 +503,7 @@
     link.addEventListener("click", function (e) {
       e.preventDefault();
       if (isIOS()) {
+        dlTrack("dlStore", "app_store", "direct");
         window.location.href = DL_IOS;
         return;
       }
@@ -505,10 +515,12 @@
     dlm.addEventListener("close", function () { dlm.returnValue = ""; });
   }
 
+  var DL_STORES = { dlmIos: "app_store", dlmPlay: "google_play", dlmApk: "apk" };
   ["dlmIos", "dlmPlay", "dlmApk"].forEach(function (id) {
     var link = document.getElementById(id);
     if (!link) return;
     link.addEventListener("click", function () {
+      dlTrack("dlStore", DL_STORES[id], "modal");
       window.setTimeout(function () {
         if (dlm && dlm.open) dlm.close();
       }, 300);
