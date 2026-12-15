@@ -41,6 +41,10 @@ body {
     var(--bg);
   color: var(--ink);
   font-family: var(--sans);
+  /* Cormorant Garamond defaults to old-style figures (small, descending digits);
+     lining figures keep numbers in serif headings/comparisons legible. */
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overscroll-behavior: none;
@@ -1064,7 +1068,7 @@ html[lang="en"] .hero-title {
 .rp-k b,
 .rp-v b {
   font-family: var(--serif);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
   font-weight: 600;
   letter-spacing: 0.01em;
   color: #f4ead1;
