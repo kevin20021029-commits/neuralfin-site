@@ -628,8 +628,68 @@
     });
   }
 
+  /* Mobile sticky download bar: appears once the hero has scrolled away,
+     hides while a room is open (or when the viewport becomes desktop). */
+  function initSticky() {
+    var bar = document.getElementById("mSticky");
+    if (!bar || !app) return;
+    var btn = bar.querySelector(".msticky-btn");
+    var mq = window.matchMedia("(max-width: 899px)");
+    var lastOn = false;
+    var ticking = false;
+    var trigger = 260;
+
+    function scrollY() {
+      return window.pageYOffset || document.documentElement.scrollTop || 0;
+    }
+
+    function measure() {
+      var hero = document.querySelector(".hero");
+      if (hero && mq.matches) {
+        var r = hero.getBoundingClientRect();
+        var heroBottom = r.bottom + scrollY();
+        trigger = Math.max(110, Math.min(220, Math.round(heroBottom - 140)));
+      }
+    }
+
+    function apply(on) {
+      if (on === lastOn) return;
+      lastOn = on;
+      bar.classList.toggle("is-on", on);
+      bar.setAttribute("aria-hidden", on ? "false" : "true");
+      if (btn) btn.tabIndex = on ? 0 : -1;
+    }
+
+    function evaluate() {
+      ticking = false;
+      var on = mq.matches && !app.classList.contains("is-open") && scrollY() > trigger;
+      apply(on);
+    }
+
+    function schedule() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(evaluate);
+    }
+
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", function () { measure(); schedule(); }, { passive: true });
+    window.addEventListener("load", function () { measure(); schedule(); });
+    if (mq.addEventListener) mq.addEventListener("change", function () { measure(); schedule(); });
+    else if (mq.addListener) mq.addListener(function () { measure(); schedule(); });
+
+    if (window.MutationObserver) {
+      new MutationObserver(evaluate).observe(app, { attributes: true, attributeFilter: ["class"] });
+    }
+
+    if (btn) btn.tabIndex = -1;
+    measure();
+    evaluate();
+  }
+
   initDust();
   initTilt();
+  initSticky();
 
   /* -------------------------------------------------------------- boot */
 
