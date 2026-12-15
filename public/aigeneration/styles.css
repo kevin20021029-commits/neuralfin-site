@@ -2182,6 +2182,15 @@ dialog.modal::backdrop {
   }
   .msticky-btn svg { flex: none; }
 
+  /* narrow phones (≤374px): keep the HK$2,288 amount from being ellipsized */
+  @media (max-width: 374px) {
+    .msticky-in { padding: 6px 6px 6px 13px; gap: 8px; }
+    .msticky-copy { gap: 3px; }
+    .msticky-k { font-size: 0.52rem; letter-spacing: 0.13em; }
+    .msticky-t { font-size: 0.72rem; }
+    .msticky-btn { height: 40px; padding: 0 11px; gap: 5px; font-size: 0.74rem; }
+  }
+
   /* let the footer scroll clear of the bar */
   .foot {
     height: auto;

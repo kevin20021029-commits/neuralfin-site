@@ -306,8 +306,8 @@ window.NF_I18N = {
       "qr.t": "Scan with your phone camera to get the NeuralFin app",
       "qr.s": "Available on iOS & Android",
       "msticky.k": "DEPOSIT OFFER",
-      "msticky.t": "Up to HK$2,288 reward",
-      "msticky.cta": "Download NeuralFin",
+      "msticky.t": "Up to HK$2,288",
+      "msticky.cta": "Download app",
 
       "card.dls.tag": "DL Securities",
       "card.dls.badge": "Up to HK$2,288",
