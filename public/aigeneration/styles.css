@@ -613,6 +613,11 @@ html[lang="en"] .hero-title {
   overflow: hidden;
   text-wrap: pretty;
 }
+.mcard-lic {
+  font: 400 0.66rem/1.45 var(--sans);
+  letter-spacing: 0.02em;
+  color: var(--ink-3);
+}
 
 .mcard-foot {
   display: flex;
@@ -1906,6 +1911,7 @@ dialog.modal::backdrop {
   .mcard-copy { gap: 4px; margin: 0; }
   .mcard-title { font-size: 1.18rem; line-height: 1.24; }
   .mcard-sub { font-size: 0.8rem; line-height: 1.5; }
+  .mcard-lic { font-size: 0.62rem; }
   .mcard-foot.is-end { justify-content: flex-start; padding-top: 2px; }
   .mcard-reward { font-size: 0.7rem; padding: 4px 10px; }
 
