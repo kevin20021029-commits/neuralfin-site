@@ -2203,3 +2203,34 @@ dialog.modal::backdrop {
     .msticky, .msticky.is-on { transition: none; }
   }
 }
+
+/* ==================== TOP-LEFT BRAND LOCKUP ====================
+   Desktop: single horizontal row (DL Securities | NeuralFin × ARTi)
+   Mobile:  stacked like the brand reference (DL Securities over NeuralFin × ARTi) */
+.group-lock .brand-row { display: inline-flex; align-items: center; }
+.group-lock .brand-stack { display: none; }
+
+/* desktop row */
+.group-lock .brand-dls { height: clamp(27px, 4dvh, 34px); }
+.group-lock .brand-sep {
+  flex: none; width: 1px; height: clamp(18px, 2.8dvh, 24px);
+  background: rgba(224, 191, 122, 0.28);
+  margin: 0 clamp(10px, 1.2vw, 15px);
+}
+.group-lock .brand-row .brand-nf { height: clamp(24px, 3.4dvh, 30px); }
+.group-lock .brand-x {
+  flex: none; font: 400 0.72rem/1 var(--sans); color: var(--gold); opacity: 0.85; margin: 0 7px;
+}
+.group-lock .brand-row .brand-arti { height: clamp(17px, 2.4dvh, 21px); }
+
+/* mobile stacked (matches the reference proportions: NF icon slightly larger than ARTi,
+   ARTi wordmark taller than NEURALFIN, row ~0.4x of the DL icon) */
+@media (max-width: 899px) {
+  .group-lock .brand-row { display: none; }
+  .group-lock .brand-stack { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .group-lock .brand-dls-group { height: 32px; }
+  .group-lock .brand-subrow { display: inline-flex; align-items: center; gap: 5px; }
+  .group-lock .brand-stack .brand-nf { height: 14px; }
+  .group-lock .brand-stack .brand-x { font-size: 0.5rem; margin: 0 1px; }
+  .group-lock .brand-stack .brand-arti { height: 12.5px; }
+}
