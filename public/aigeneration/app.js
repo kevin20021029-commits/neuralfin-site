@@ -12,7 +12,7 @@
   var rooms = {};
   var tiles = {};
   var railBtns = {};
-  var currentLang = "zh-Hans";
+  var currentLang = "zh-Hant";
   var active = null;
   var savedRect = null;
   var savedScrollY = 0;
@@ -78,12 +78,12 @@
   function renderHybridStages() {
     var foEl = document.getElementById("foDetail");
     if (foEl) {
-      var fp = (FO_PILLARS[currentLang] || FO_PILLARS["zh-Hans"])[foPillar];
+      var fp = (FO_PILLARS[currentLang] || FO_PILLARS["zh-Hant"])[foPillar];
       foEl.innerHTML = "<strong>" + fp.t + "</strong>" + fp.d;
     }
     var dfEl = document.getElementById("dfDetail");
     if (dfEl) {
-      var dp = (DF_PILLARS[currentLang] || DF_PILLARS["zh-Hans"])[dfPillar];
+      var dp = (DF_PILLARS[currentLang] || DF_PILLARS["zh-Hant"])[dfPillar];
       dfEl.innerHTML = "<strong>" + dp.t + "</strong>" + dp.d;
     }
   }
@@ -95,15 +95,11 @@
       var saved = localStorage.getItem(LANG_KEY);
       if (saved && I18N[saved]) return saved;
     } catch (e) {}
-    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
-    var first = String(list[0] || "").toLowerCase();
-    if (first.indexOf("zh") === 0) return /hant|hk|tw|mo/.test(first) ? "zh-Hant" : "zh-Hans";
-    if (first.indexOf("en") === 0) return "en";
-    return "zh-Hans";
+    return "zh-Hant";
   }
 
   function applyLang(lang) {
-    if (!I18N[lang]) lang = "zh-Hans";
+    if (!I18N[lang]) lang = "zh-Hant";
     currentLang = lang;
     var dict = I18N[lang];
 
