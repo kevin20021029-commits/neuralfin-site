@@ -267,7 +267,7 @@
       if (tiles[k]) tiles[k].setAttribute("aria-expanded", k === key ? "true" : "false");
     });
 
-    try { history.replaceState(null, "", "#" + key); } catch (e) {}
+    try { history.replaceState(null, "", location.pathname + location.search + "#" + key); } catch (e) {}
 
     var room = rooms[key];
     room.scrollTop = 0;
