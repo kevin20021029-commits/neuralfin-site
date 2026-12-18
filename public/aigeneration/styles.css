@@ -770,6 +770,14 @@ html[lang="en"] .hero-title {
   max-width: 44ch;
   text-wrap: pretty;
 }
+.room-lede a {
+  color: var(--gold-hi);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(224, 191, 122, 0.5);
+}
+.room-lede a:hover { text-decoration-color: var(--gold-hi); }
 
 .feats {
   list-style: none;
